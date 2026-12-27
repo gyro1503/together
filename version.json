@@ -1,0 +1,11 @@
+{
+ "version": "1.2.0",
+ "notes": "Звуки, панель управления, обновления",
+ "files": {
+  "index.html": "961f6606ea1a986ca5d93fa8d5536bb50400ad3347fe7b62f151ac1ee83cf5ee",
+  "main.js": "7c56c2f2215d6a5563069379578d9accd9027e942006fc5b788bbae2b1964fe8",
+  "preload.js": "99f5fbeab84d450faa73ddb2db7599c0a459479c445c5f287537aefa274a429a",
+  "package.json": "5082cc627912aabde3f01f490faac73e1edc20d37a9594919069ee665d8d56ff",
+  "sounds.js": "07b816632d6ce1e5c90a002c07e632bd4d527af299d4986dd77abd2e2be33598"
+ }
+}
