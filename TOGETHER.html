@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOGETHER</title>
+<style>
+  :root{--a:#9d4edd;--b:#c77dff;--c:#7b2cbf;--top:#3b1470;--bg:#0b0612;--panel:#1a0d2e;--hover:#3c1a6b}
+  body[data-theme="sunset"]{--a:#ff7a45;--b:#ffb86b;--c:#d9480f;--top:#6b1f2a;--bg:#14070a;--panel:#2e100f;--hover:#6b2a1a}
+  body[data-theme="ocean"]{--a:#22b8cf;--b:#66d9e8;--c:#0b7285;--top:#0b3d5c;--bg:#040d14;--panel:#0a2030;--hover:#12435e}
+  body[data-theme="matrix"]{--a:#37b24d;--b:#69db7c;--c:#2b8a3e;--top:#0d3b1e;--bg:#030a05;--panel:#0a1f10;--hover:#16502a}
+  body[data-theme="rose"]{--a:#f06595;--b:#faa2c1;--c:#c2255c;--top:#6b1747;--bg:#14060e;--panel:#2e0d20;--hover:#6b1c45}
+  :root{color-scheme:dark}
+  body[data-theme="picture"]{background-size:cover!important;background-position:center!important}
+  details{margin:12px 0;border:1px solid var(--a);border-radius:10px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 85%,transparent)}
+  summary{cursor:pointer;font-weight:700;font-size:18px}
+  #together,#countdown{font-size:19px;font-weight:700;text-shadow:0 0 10px var(--a)}
+  #events li{margin:6px 0;overflow-wrap:anywhere} #events button{padding:2px 8px}
+  #board{width:100%;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+  #note,#evText,#words,#roomName,#friend{flex:1} input[type=color]{padding:3px;width:52px;height:36px}
+
+  body{margin:0;background:#14161c;color:#eee;font:15px system-ui,sans-serif}
+  main{max-width:720px;margin:auto;padding:16px}
+  video{width:100%;background:#000;border-radius:10px}
+  #me{width:200px;transform:scaleX(-1)}
+  input,button,select{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #444;background:#222632;color:#eee}
+  button{cursor:pointer} button:disabled{opacity:.4;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+  #status{color:#9fd39f} [hidden]{display:none!important}
+
+  /* фиолетовый неон */
+  body{background:radial-gradient(circle at 50% -10%,var(--top),var(--bg) 65%) fixed;min-height:100vh;color:#f0e6ff}
+  h2{font-size:28px;text-align:center;color:#fff;text-shadow:0 0 6px var(--b),0 0 18px var(--a),0 0 40px var(--c)}
+  input,button,select{background:var(--panel);border:1px solid var(--a);color:#f0e6ff;box-shadow:0 0 8px color-mix(in srgb,var(--c) 53%,transparent);transition:.2s}
+  button:hover:enabled{background:var(--hover);box-shadow:0 0 16px var(--b)}
+  input:focus,select:focus{outline:none;box-shadow:0 0 16px var(--b)}
+  video{border:1px solid var(--a);box-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}
+  #status{color:#d8b4fe;text-align:center} #myId{color:#e0aaff;text-shadow:0 0 10px var(--a)}
+  #flags{position:fixed;top:6px;left:6px;font-weight:700;z-index:2;text-shadow:0 0 6px #000}
+  /* маленькое окно поверх игры */
+  body.mini{min-height:0;overflow:hidden;background:var(--bg);-webkit-app-region:drag}
+  body.mini main{padding:0;max-width:none}
+  body.mini main>*:not(#stage):not(#incoming){display:none}
+  body.mini video{border-radius:0;box-shadow:none}
+  body.mini #them{width:100vw;height:100vh;object-fit:cover}
+  body.mini #me{position:fixed;right:6px;bottom:6px;width:28vw}
+  body.mini #incoming{position:fixed;inset:0;align-content:center;justify-content:center;background:color-mix(in srgb,var(--bg) 93%,transparent);z-index:3;-webkit-app-region:no-drag}
+  #back{display:none}
+  body.mini #back{display:block;position:fixed;top:6px;right:6px;z-index:2;padding:4px 10px;-webkit-app-region:no-drag}
+  #log{max-height:180px;overflow-y:auto;margin-top:10px;padding:0 10px;border:1px solid var(--a);border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
+  #log:empty{display:none} #log p{margin:6px 0} #log b{color:#e0aaff}
+  #text{flex:1}
+  #toast{display:none}
+  body.mini #toast:not([hidden]){display:block;position:fixed;left:6px;bottom:6px;max-width:62vw;max-height:50vh;overflow:hidden;padding:6px 9px;border-radius:8px;background:color-mix(in srgb,var(--panel) 93%,transparent);border:1px solid var(--a);z-index:2;overflow-wrap:anywhere}
+  /* надписи на фоне */
+  #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none}
+  #bg span{position:absolute;white-space:nowrap;font-size:26px;font-weight:800;color:color-mix(in srgb,var(--b) 33%,transparent);text-shadow:0 0 12px var(--a)}
+  body.mini #bg{display:none}
+  /* идёт чужая демонстрация: экран крупно, камера маленькая */
+  body.watching #them{width:240px;display:block;margin-top:8px}
+  body.mini.watching #shared{display:block;width:100vw;height:100vh;object-fit:contain}
+  body.mini.watching #them{position:fixed;left:6px;top:28px;width:30vw;height:auto;margin:0;z-index:1}
+  /* заставка при запуске */
+  #splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,var(--top),var(--bg) 70%);animation:splashOut .6s 2.6s forwards}
+  #splash h1{margin:10px 0;font-size:min(11vw,72px);letter-spacing:.12em;color:#fff;text-shadow:0 0 8px var(--b),0 0 24px var(--a),0 0 56px var(--c)}
+  #splash i{display:inline-block;font-style:normal;opacity:0;animation:letterIn .5s forwards}
+  #splash .heart{font-size:72px;filter:drop-shadow(0 0 22px var(--a));animation:beat .9s ease-in-out infinite}
+  #splash .line{height:3px;width:0;border-radius:3px;background:var(--b);box-shadow:0 0 16px var(--a);animation:grow 1.6s .5s forwards}
+  @keyframes letterIn{from{opacity:0;transform:translateY(24px) scale(1.6);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes beat{50%{transform:scale(1.18)}}
+  @keyframes grow{to{width:min(60vw,420px)}}
+  @keyframes splashOut{to{opacity:0;visibility:hidden}}
+  /* новое управление */
+  main{padding-bottom:130px}
+  .big{display:block;width:100%;padding:14px;font-size:19px;font-weight:700;margin:10px 0;background:linear-gradient(90deg,var(--c),var(--a));border-radius:14px}
+  .big:hover:enabled{background:linear-gradient(90deg,var(--a),var(--b))}
+  #stage{position:relative}
+  #stage video{display:block}
+  #stage #them{aspect-ratio:16/9;object-fit:cover}
+  #stage #me{position:absolute;right:10px;bottom:10px;width:28%;max-width:220px}
+  #stage #me:not(.has){display:none}
+  #dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:8px;border-radius:22px;border:1px solid var(--a);background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--c) 70%,transparent);z-index:4}
+  #dock button{width:96px;min-height:74px;padding:6px 4px;border-radius:16px;font-size:12px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  #dock button::before{content:attr(data-icon);font-size:26px;line-height:1}
+  #dock button.off,#dock #end{background:#5c1220;border-color:#ff5c77}
+  #dock button.active{background:var(--c);box-shadow:0 0 18px var(--b)}
+  @media(max-width:560px){#dock button{width:62px}}
+  /* маленькое окно: маленькие значки без подписей */
+  body.mini main>#stage{display:contents}
+  body.mini #stage #them{aspect-ratio:auto}
+  body.mini #stage #me{position:fixed;right:6px;left:auto;top:36px;bottom:auto;width:26vw}
+  body.mini #dock{bottom:4px;gap:4px;padding:3px;opacity:.85;-webkit-app-region:no-drag}
+  body.mini #dock button{width:34px;min-height:30px;font-size:0;gap:0;padding:2px;border-radius:9px}
+  body.mini #dock button::before{font-size:16px}
+  body.mini #dock #pip{display:none}
+  body.mini #toast{bottom:46px!important}
+  #sounds{position:fixed;top:0;right:0;bottom:104px;width:188px;box-sizing:border-box;padding:12px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-left:1px solid var(--a);border-bottom:1px solid var(--a);z-index:3}
+  #soundList{display:flex;flex-direction:column;gap:6px}
+  #soundList div{display:flex;gap:4px} #soundList button:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #sounds label{font-size:13px} #volume{width:100%;box-sizing:border-box;margin:4px 0;padding:0} #sounds{overflow-x:hidden}
+  body.sounds main{margin:0 196px 0 0}
+  body.mini #sounds,body.mini #dock #soundBtn{display:none}
+  #roomTitle{text-align:center;font-weight:700;color:var(--b)}
+  #rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  #rooms div{display:flex;gap:3px} #rooms button.active{background:var(--c);box-shadow:0 0 16px var(--b)}
+  /* пасхалка */
+  #egg{position:fixed;left:8px;bottom:8px;z-index:5;padding:2px;background:none;border:0;box-shadow:none;font-size:18px;opacity:.18}
+  #egg:hover:enabled{opacity:.5;background:none;box-shadow:none}
+  #wish{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #wish .fly{position:absolute;left:14px;bottom:14px;font-size:30px;animation:fly 1.8s ease-in-out forwards;filter:drop-shadow(0 0 16px var(--a))}
+  @keyframes fly{60%{left:46%;bottom:56%;transform:scale(2.6) rotate(-10deg)}85%{left:46%;bottom:45%;transform:scale(3.4)}100%{left:46%;bottom:45%;transform:scale(4.6);opacity:0}}
+  #wish i{position:absolute;left:50%;top:50%;font-style:normal;font-size:20px;animation:burst .9s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+  #wish p{max-width:80%;margin:0;padding:18px 24px;text-align:center;font-size:21px;font-weight:700;border-radius:18px;border:1px solid var(--b);background:var(--panel);box-shadow:0 0 30px var(--a);animation:pop .4s ease-out}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  body.mini #egg,body.mini #wish{display:none}
+  .vol input[type=range],.vol meter{flex:1;min-width:120px} .vol meter{height:14px}
+  #peerVolumeText{min-width:48px;text-align:right}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><span style="left:3%;top:4%;transform:rotate(-14deg)">Gyro</span><span style="left:75%;top:8%;transform:rotate(12deg)">00Jorani00</span><span style="left:61%;top:17%;transform:rotate(-8deg)">Gyro</span><span style="left:80%;top:27%;transform:rotate(10deg)">Gyro</span><span style="left:34%;top:59%;transform:rotate(-9deg)">Давид+Ника=&lt;3</span><span style="left:68%;top:58%;transform:rotate(8deg)">Gyro</span><span style="left:52%;top:68%;transform:rotate(-6deg)">00Jorani00</span><span style="left:4%;top:86%;transform:rotate(10deg)">00Jorani00</span><span style="left:62%;top:86%;transform:rotate(-12deg)">Давид+Ника=&lt;3</span><span style="left:20%;top:92%;transform:rotate(-5deg)">Gyro</span><span style="left:75%;top:95%;transform:rotate(8deg)">00Jorani00</span><span style="left:44%;top:96%;transform:rotate(-7deg)">Gyro</span></div>
+<div id="splash" title="Нажми, чтобы пропустить"><div class="heart">💜</div><h1><i style="animation-delay:0.25s">T</i><i style="animation-delay:0.34s">O</i><i style="animation-delay:0.43s">G</i><i style="animation-delay:0.52s">E</i><i style="animation-delay:0.61s">T</i><i style="animation-delay:0.70s">H</i><i style="animation-delay:0.79s">E</i><i style="animation-delay:0.88s">R</i></h1><div class="line"></div></div>
+<div id="flags"></div>
+<div id="toast" hidden></div>
+<button id="back" onclick="window.overlay.toggle()">← Назад</button>
+<main>
+  <h2>TOGETHER</h2>
+  <div id="roomTitle"></div>
+  <p id="status">Подключаюсь к серверу…</p>
+  <div class="row" id="incoming" hidden>
+    <b>Тебя ждут в комнате! <small id="who"></small></b>
+    <button id="accept">Войти (включит мою камеру)</button>
+    <button id="decline">Не сейчас</button>
+  </div>
+  <button id="call" class="big" disabled>Войти в комнату</button>
+  <div id="stage">
+    <video id="shared" autoplay playsinline muted hidden></video>
+    <video id="them" autoplay playsinline></video>
+    <video id="me" autoplay playsinline muted></video>
+  </div>
+  <div class="row vol">🔈 Собеседник <input type="range" id="peerVolume" min="0" max="300" value="100"><span id="peerVolumeText"></span></div>
+  <div class="row">🎙️ Шумоподавление <select id="noise"><option value="off">Выключено</option><option value="normal">Обычное</option><option value="strong">Сильное</option></select></div>
+  <div id="gateRow" hidden>
+    <div class="row vol">Твой голос <meter id="level" min="0" max="100"></meter></div>
+    <div class="row vol">Порог <input type="range" id="threshold" min="2" max="60" value="12"></div>
+    <small>Всё, что тише порога, не отправляется. Поставь порог чуть выше шума комнаты.</small>
+  </div>
+  <div id="log"></div>
+  <form class="row" id="send"><input id="text" placeholder="Написать сообщение…" maxlength="1000" autocomplete="off"><button>Отправить</button></form>
+  <details open><summary>💜 Наше время</summary>
+    <p id="together"></p>
+    <div class="row">Знакомы с <input type="date" id="since"></div>
+    <p id="countdown"></p>
+    <div class="row">Встреча <input type="datetime-local" id="meet"></div>
+    <b>Наши даты и события</b>
+    <ul id="events"></ul>
+    <form class="row" id="addEvent"><input type="date" id="evDate" required><input id="evText" maxlength="100" placeholder="Что было или будет" required><button>Добавить</button></form>
+  </details>
+  <details><summary>🎨 Общая доска</summary>
+    <div class="row">Цвет <input type="color" id="color" value="#9d4edd">Толщина <input type="range" id="size" min="2" max="24" value="5"><label><input type="checkbox" id="eraser"> ластик</label></div>
+    <div class="row"><input id="note" maxlength="60" placeholder="Заметка или смайлик, потом щёлкни по доске"></div>
+    <canvas id="board" width="800" height="450"></canvas>
+    <div class="row"><button id="photo">Моё фото на доску</button><button id="clear">Очистить</button></div>
+  </details>
+  <details id="codes"><summary>🌐 Мои серверы</summary>
+    <div id="rooms"></div>
+  <div class="row">Твой код: <b id="myId">…</b><button id="copy">Копировать</button></div>
+    <div class="row"><input id="roomName" maxlength="30" placeholder="Название сервера"><input id="friend" placeholder="Код второго человека"><button id="saveRoom">Сохранить</button></div>
+  </details>
+  <details><summary>⚙️ Настройки</summary>
+  <div class="row" id="updates"><button id="check">Проверить обновления</button><span id="version"></span><span id="updateText"></span></div>
+  <div class="row">Камера: <select id="cams"><option value="">по умолчанию</option></select><button id="test">Проверить камеру</button></div>
+  <div class="row">Фон: <select id="theme"><option value="violet">Фиолетовый неон</option><option value="sunset">Закат</option><option value="ocean">Океан</option><option value="matrix">Матрица</option><option value="rose">Розовый</option><option value="picture">Своя картинка</option></select><button id="pick">Выбрать картинку</button><input type="file" id="file" accept="image/*" hidden></div>
+  <div class="row">Надписи на фоне: <input id="words" maxlength="200" placeholder="через запятую"><button id="noWords">Убрать надписи</button></div>
+  <p id="hint">Клавиши (когда это окно активно): M — микрофон, V — камера, P — окно поверх игры, S — показать экран, Q — выйти из комнаты.</p>
+  </details>
+</main>
+<aside id="sounds" hidden>
+  <b>🔊 Звуки</b>
+  <div id="soundList"></div>
+  <button id="addSound">+ Свой звук</button><input type="file" id="soundFile" accept="audio/*" multiple hidden>
+  <label>Громкость <input type="range" id="volume" min="0" max="100" value="60"></label>
+  <label><input type="checkbox" id="deaf"> не слышать чужие</label>
+</aside>
+<button id="egg" aria-label="сердечко">🤍</button>
+<nav id="dock">
+  <button id="soundBtn" data-icon="🔊">Звуки</button>
+  <button id="mic" data-icon="🎙️">Выкл. микрофон</button>
+  <button id="cam" data-icon="📷">Выкл. камеру</button>
+  <button id="screen" data-icon="🖥️">Показать экран</button>
+  <button id="pip" data-icon="🗗">Окно поверх игры</button>
+  <button id="end" data-icon="🚪">Выйти из комнаты</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const say = t => $('status').textContent = t;
+let stream = null, current = null, pending = null;
+let screenOut = null, screenIn = null;
+let screenStream = null, sharing = false;
+let chat = null, toastTimer = 0;
+let inRoom = false, joining = false, live = false, dialAt = 0, pendingAt = 0, quietUntil = 0;
+
+let id = null;
+try { id = localStorage.getItem('vid-id'); } catch (e) {}
+if (!id) {
+  id = 'v-' + [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2,'0')).join('');
+  try { localStorage.setItem('vid-id', id); } catch (e) {}
+}
+
+const peer = new Peer(id);
+peer.on('open', i => { $('myId').textContent = i; $('call').disabled = false; if (!inRoom) say('Готово. Нажми «Войти в комнату», когда захочешь.'); });
+peer.on('error', e => {
+  if (e.type === 'peer-unavailable') { drop(); if (inRoom) waiting(); }
+  else say('Ошибка: ' + e.type);
+});
+peer.on('disconnected', () => setTimeout(() => { if (!peer.destroyed && peer.disconnected) peer.reconnect(); }, 3000));
+
+async function openCamera() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({ video: videoOptions(), audio: audioOptions() })
+    .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: audioOptions() }));
+  listCameras();
+  $('me').srcObject = stream;
+  $('cam').textContent = 'Выкл. камеру';
+  $('mic').textContent = 'Выкл. микрофон';
+}
+
+function audioOptions() {
+  return { echoCancellation: true, autoGainControl: true, noiseSuppression: $('noise').value !== 'off' };
+}
+
+function videoOptions() {
+  const v = { width: 640, height: 360 };
+  if ($('cams').value) v.deviceId = { exact: $('cams').value };
+  return v;
+}
+
+async function listCameras() {
+  const all = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.deviceId);
+  if (!all.length) return;
+  const used = stream && stream.getVideoTracks()[0]?.getSettings().deviceId;
+  const keep = used || $('cams').value;
+  $('cams').replaceChildren(...all.map((d, i) => new Option(d.label || 'Камера ' + (i + 1), d.deviceId)));
+  if (all.some(d => d.deviceId === keep)) $('cams').value = keep;
+}
+listCameras();
+
+$('cams').onchange = async () => {
+  if (!stream) return;
+  const mine = stream;
+  try {
+    const track = (await navigator.mediaDevices.getUserMedia({ video: videoOptions() })).getVideoTracks()[0];
+    if (stream !== mine) return track.stop();
+    const old = stream.getVideoTracks()[0];
+    track.enabled = old.enabled;
+    const sender = current?.peerConnection?.getSenders().find(x => x.track === old);
+    if (sender) await sender.replaceTrack(track);
+    stream.removeTrack(old); old.stop(); stream.addTrack(track);
+    $('me').srcObject = stream;
+  } catch (e) { say('Не получилось включить эту камеру.'); }
+};
+
+let friend = '';
+try { friend = localStorage.getItem('vid-friend') || ''; } catch (e) {}
+$('friend').value = friend;
+
+function saveFriend(code) { if (code !== friend) { $('log').replaceChildren(); useRoom(code); } }
+
+const waiting = () => say('Ты в комнате, камера включена. Ждём второго: связь соединится сама.');
+
+// разорвать только соединение, из комнаты не выходить
+function drop() {
+  setTimeout(() => applyVolume());
+  stopShare(); hideShared();
+  const c = current; current = null; live = false;
+  $('them').srcObject = null;
+  const t = chat; chat = null;
+  if (t) t.close();
+  if (c) c.close();
+}
+
+function leaveRoom() {
+  inRoom = false; drop(); $('friend').disabled = false;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('me').srcObject = null;
+  if (document.pictureInPictureElement) document.exitPictureInPicture();
+}
+
+function wire(call) {
+  current = call;
+  call.on('stream', s => { if (current !== call) return; queueMicrotask(applyVolume); if (!live) notify('join', 'Вы соединились, твоя камера включена.'); live = true; $('them').srcObject = s; say('Вы вместе. Твоя камера включена.'); });
+  call.on('close', () => { if (current === call) { drop(); if (inRoom) waiting(); } });
+}
+
+function answer(call) {
+  drop(); wire(call); call.answer(stream);
+  setChat(peer.connect(call.peer));
+}
+
+function setChat(c) {
+  if (!c) return;
+  if (chat && chat !== c) chat.close();
+  chat = c;
+  const sync = () => { if (chat === c) { c.send({ us }); c.send({ board }); syncSounds(); } };
+  if (c.open) sync(); else c.on('open', sync);
+  c.on('data', d => {
+    if (chat !== c) return;
+    if (d && d.screen === 'off') return hideShared();
+    if (d && d.us) return mergeUs(d.us);
+    if (d && d.sound) return receiveSound(d.sound);
+    if (d && d.lib) return receiveLib(d.lib);
+    if (d && d.addSound) return addShared(d.addSound);
+    if (d && d.delSound) return removeSound(d.delSound);
+    if (d && d.board) return mergeBoard(d.board);
+    if (typeof d !== 'string') return;
+    addMessage('Собеседник', d.slice(0, 1000)); beep(); notify('chat', d.slice(0, 200));
+  });
+  c.on('close', () => { if (chat === c) chat = null; });
+}
+
+// только textContent: чужой текст не должен стать разметкой
+function addMessage(who, text) {
+  const line = document.createElement('p'), name = document.createElement('b');
+  name.textContent = who + ': ';
+  line.append(name, text);
+  $('log').append(line);
+  $('log').scrollTop = $('log').scrollHeight;
+  $('toast').textContent = who + ': ' + text;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').hidden = true, 6000);
+}
+
+// чат работает только когда вы оба в комнате
+peer.on('connection', c => {
+  if (!inRoom || c.peer !== friend) return c.close();
+  setChat(c);
+});
+
+$('send').onsubmit = e => {
+  e.preventDefault();
+  const text = $('text').value.trim();
+  if (!text) return;
+  if (!chat || !chat.open) return say('Сообщение не отправлено: второго ещё нет в комнате.');
+  chat.send(text); addMessage('Ты', text); $('text').value = '';
+};
+
+// экран идёт отдельным соединением, камера продолжает передаваться
+function stopShare() {
+  if (!screenStream) return;
+  screenStream.getTracks().forEach(t => t.stop());
+  screenStream = null;
+  if (screenOut) screenOut.close();
+  screenOut = null;
+  if (chat && chat.open) chat.send({ screen: 'off' });
+  $('screen').textContent = 'Показать экран';
+}
+
+function hideShared() {
+  const c = screenIn; screenIn = null;
+  if (c) c.close();
+  $('shared').srcObject = null; $('shared').hidden = true;
+  document.body.classList.remove('watching');
+}
+
+function watch(call) {
+  hideShared(); screenIn = call;
+  call.on('stream', s => {
+    if (screenIn !== call) return;
+    $('shared').srcObject = s; $('shared').hidden = false;
+    document.body.classList.add('watching');
+  });
+  call.answer();
+}
+
+$('screen').onclick = async () => {
+  if (screenStream) return stopShare();
+  if (sharing) return;
+  if (!live) return say('Экран можно показать, когда вы оба в комнате.');
+  sharing = true;
+  try {
+    const shot = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30, width: { max: 1920 } }, audio: false });
+    if (!live) return shot.getTracks().forEach(t => t.stop());
+    screenStream = shot;
+    const track = shot.getVideoTracks()[0];
+    track.onended = stopShare;
+    screenOut = peer.call(friend, shot, { metadata: 'screen' });
+    $('screen').textContent = 'Убрать экран';
+  } catch (e) { say('Экран не показан: ' + e.name); }
+  finally { sharing = false; }
+};
+
+// двойной щелчок по видео: на весь экран
+for (const v of [$('them'), $('shared')]) v.ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen();
+
+function hidePrompt() { pending = null; $('incoming').hidden = true; }
+
+function dial() {
+  if (!inRoom || current || !peer.open) return;
+  dialAt = Date.now();
+  const call = peer.call(friend, stream);
+  if (call) wire(call);
+}
+
+async function enterRoom() {
+  if (inRoom || joining) return;
+  const code = $('friend').value.trim();
+  if (!code || code === id) { $('codes').open = true; return say('Вставь код второго человека в разделе «Мои серверы».'); }
+  joining = true;
+  try { if (!stream) await openCamera(); }
+  catch (e) { return say('Нет доступа к камере или микрофону.'); }
+  finally { joining = false; }
+  saveFriend(code);
+  inRoom = true; $('friend').disabled = true; waiting();
+  const call = pending; hidePrompt();
+  if (call && call.peer === friend) answer(call); else dial();
+}
+
+// пока мы в комнате и не соединились, пробуем снова
+setInterval(() => {
+  if (pending && Date.now() - pendingAt > 15000) hidePrompt();
+  if (!inRoom || live) return;
+  if (current && Date.now() - dialAt > 10000) drop();
+  dial();
+}, 2000);
+
+// уведомление: в приложении через значок у часов, в браузере обычное
+function notify(kind, text) {
+  if (window.overlay) return window.overlay.notify(kind, text);
+  if (window.Notification && Notification.permission === 'granted' && !document.hasFocus())
+    new Notification('TOGETHER', { body: text, tag: kind });
+}
+
+function beep() {
+  try {
+    const a = new AudioContext(), o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = 660; g.gain.value = 0.1; o.connect(g).connect(a.destination);
+    o.start(); o.stop(a.currentTime + 0.25); o.onended = () => a.close();
+  } catch (e) {}
+}
+
+$('call').onclick = () => {
+  if (!window.overlay && window.Notification && Notification.permission === 'default') Notification.requestPermission();
+  enterRoom();
+};
+
+peer.on('call', call => {
+  if (call.metadata === 'screen') return inRoom && call.peer === friend ? watch(call) : call.close();
+  if (inRoom) {
+    if (call.peer !== friend) return call.close();
+    // оба позвонили одновременно: остаётся только один вызов
+    if (current && !live && id < friend && Date.now() - dialAt < 4000) return call.close();
+    return answer(call);
+  }
+  // не в комнате: камера не включается без твоего нажатия
+  if (Date.now() < quietUntil || (pending && pending.peer !== call.peer)) return call.close();
+  if (!pending) { beep(); notify('call', 'Тебе звонят! Открой TOGETHER, чтобы зайти в комнату.'); }
+  pending = call; pendingAt = Date.now();
+  const known = rooms.find(r => r.code === call.peer);
+  $('who').textContent = call.peer === friend ? '' : known ? '(сервер: ' + known.name + ')' : '(новый код: ' + call.peer + ')';
+  $('incoming').hidden = false;
+});
+
+$('accept').onclick = () => {
+  if (!pending) return;
+  $('friend').value = pending.peer;
+  enterRoom();
+};
+$('decline').onclick = () => { quietUntil = Date.now() + 5 * 60000; if (pending) pending.close(); hidePrompt(); };
+
+$('test').onclick = async () => {
+  if (inRoom) return;
+  try { await openCamera(); say('Это проверка: тебя никто не видит. Выключить камеру: «Выйти из комнаты».'); }
+  catch (e) { say('Камера не открылась: ' + e.name); }
+};
+
+$('end').onclick = () => { leaveRoom(); say('Ты вышел из комнаты, камера выключена.'); };
+$('copy').onclick = () => navigator.clipboard.writeText(id).then(() => say('Код скопирован.'));
+$('pip').onclick = () => {
+  if (window.overlay) return window.overlay.toggle();
+  const video = $('shared').srcObject ? $('shared') : $('them').srcObject ? $('them') : $('me');
+  if (!video.srcObject) return say('Сначала нажми «Проверить камеру» или войди в комнату.');
+  video.requestPictureInPicture().catch(e => say('Не получилось открыть окно: ' + e.name));
+};
+
+function toggle(kind, button, name) {
+  const t = stream && stream.getTracks().find(x => x.kind === kind);
+  if (!t) return;
+  t.enabled = !t.enabled;
+  $(button).textContent = (t.enabled ? 'Выкл. ' : 'Вкл. ') + name;
+}
+$('cam').onclick = () => toggle('video', 'cam', 'камеру');
+$('mic').onclick = () => toggle('audio', 'mic', 'микрофон');
+
+// значки «выключено», чтобы было видно и в маленьком окне
+setInterval(() => {
+  const off = kind => stream && stream.getTracks().some(t => t.kind === kind && !t.enabled);
+  $('flags').textContent = (off('audio') ? '🔇 микрофон выкл  ' : '') + (off('video') ? '🚫 камера выкл  ' : '') + (screenStream ? '🖥 ты показываешь экран' : '');
+}, 200);
+
+// в приложении клавиши обрабатывает само приложение
+if (window.overlay) $('hint').textContent =
+  'Клавиши (работают и в игре): Ctrl+Alt+M — микрофон, Ctrl+Shift+V — камера, Ctrl+Shift+P — маленькое окно, Ctrl+Alt+S — показать экран, Ctrl+Shift+Q — выйти из комнаты.';
+
+// e.code не зависит от раскладки клавиатуры
+const keys = { KeyM: 'mic', KeyV: 'cam', KeyP: 'pip', KeyS: 'screen', KeyQ: 'end' };
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (window.overlay || !keys[e.code]) return;
+  e.preventDefault();
+  $(keys[e.code]).click();
+});
+// ===== общие данные: «Наше время» и доска =====
+const load = (key, def) => { try { return JSON.parse(localStorage.getItem(key)) || def; } catch (e) { return def; } };
+const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { say('Память программы переполнена: очисти доску.'); } };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const share = msg => { if (chat && chat.open) chat.send(msg); };
+
+const key = base => friend ? base + ':' + friend : base;
+const emptyUs = () => ({ since: { v: '', t: 0 }, meet: { v: '', t: 0 }, events: {} });
+let rooms = load('tg-rooms', []);
+let us = emptyUs(), board = { epoch: 0, ops: [] };
+
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const between = (a, b) => Math.round((b - a) / 86400000);
+
+function tick() {
+  const s = us.since.v;
+  $('together').textContent = !s ? 'Укажи дату знакомства' : day(s) > today() ? 'Эта дата ещё не наступила' : 'Мы знакомы дней: ' + between(day(s), today());
+  const left = us.meet.v ? new Date(us.meet.v) - Date.now() : NaN;
+  if (Number.isNaN(left)) $('countdown').textContent = 'Укажи дату встречи';
+  else if (left <= 0) $('countdown').textContent = 'Время встречи настало 💜';
+  else {
+    const sec = Math.floor(left / 1000);
+    $('countdown').textContent = `До встречи: ${Math.floor(sec / 86400)} д ${Math.floor(sec / 3600) % 24} ч ${Math.floor(sec / 60) % 60} мин ${sec % 60} с`;
+  }
+}
+
+function renderUs() {
+  $('since').value = us.since.v; $('meet').value = us.meet.v;
+  const list = Object.entries(us.events).filter(([, e]) => !e.del).sort((a, b) => a[1].date.localeCompare(b[1].date));
+  $('events').replaceChildren(...list.map(([key, e]) => {
+    const li = document.createElement('li'), del = document.createElement('button');
+    const d = day(e.date), now = today(), diff = between(now, d);
+    let when = diff > 0 ? 'через ' + diff + ' дн.' : diff === 0 ? 'сегодня 🎉' : -diff + ' дн. назад';
+    if (diff < 0) {
+      let next = new Date(now.getFullYear(), d.getMonth(), d.getDate());
+      if (next < now) next = new Date(now.getFullYear() + 1, d.getMonth(), d.getDate());
+      when += between(now, next) ? ', годовщина через ' + between(now, next) + ' дн.' : ', сегодня годовщина 🎉';
+    }
+    li.append(`${d.toLocaleDateString('ru')} · ${e.text} (${when}) `);
+    del.textContent = '✕';
+    del.onclick = () => { us.events[key] = { ...e, del: true, t: Date.now() }; changed(); };
+    li.append(del);
+    return li;
+  }));
+  tick();
+}
+
+function changed() { save(key('tg-us'), us); renderUs(); share({ us }); }
+$('since').onchange = () => { us.since = { v: $('since').value, t: Date.now() }; changed(); };
+$('meet').onchange = () => { us.meet = { v: $('meet').value, t: Date.now() }; changed(); };
+$('addEvent').onsubmit = e => {
+  e.preventDefault();
+  const date = $('evDate').value, text = $('evText').value.trim();
+  if (!date || !text) return;
+  us.events[uid()] = { date, text, t: Date.now() };
+  $('evText').value = ''; changed();
+};
+
+// чужие данные берём только в ожидаемом виде; побеждает более свежая правка
+function mergeUs(other) {
+  if (!other || typeof other !== 'object') return;
+  const before = JSON.stringify(us);
+  for (const [key, re] of [['since', /^(\d{4}-\d\d-\d\d)?$/], ['meet', /^(\d{4}-\d\d-\d\d(T\d\d:\d\d)?)?$/]]) {
+    const n = other[key];
+    if (n && typeof n.v === 'string' && re.test(n.v) && n.t > us[key].t) us[key] = { v: n.v, t: n.t };
+  }
+  for (const [key, e] of Object.entries(other.events || {}).slice(0, 300)) {
+    if (!/^[a-z0-9]{6,30}$/.test(key) || !e || !/^\d{4}-\d\d-\d\d$/.test(e.date) || typeof e.text !== 'string') continue;
+    if (!us.events[key] || e.t > us.events[key].t) us.events[key] = { date: e.date, text: e.text.slice(0, 100), t: e.t, del: !!e.del };
+  }
+  if (JSON.stringify(us) !== before) { save(key('tg-us'), us); renderUs(); }
+}
+
+// ----- доска -----
+const cv = $('board'), ctx = cv.getContext('2d'), images = {};
+
+function paint(op) {
+  if (op.type === 'line') {
+    ctx.strokeStyle = op.c; ctx.lineWidth = op.w; ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(op.pts[0], op.pts[1]);
+    for (let i = 0; i < op.pts.length; i += 2) ctx.lineTo(op.pts[i], op.pts[i + 1]);
+    ctx.stroke();
+  } else if (op.type === 'note') {
+    ctx.font = '20px system-ui,sans-serif';
+    const w = ctx.measureText(op.text).width + 20;
+    ctx.fillStyle = '#ffe98a'; ctx.fillRect(op.x, op.y, w, 36);
+    ctx.fillStyle = '#222'; ctx.textBaseline = 'middle'; ctx.fillText(op.text, op.x + 10, op.y + 19);
+  } else if (op.type === 'photo') {
+    let img = images[op.id];
+    if (!img) { img = images[op.id] = new Image(); img.onload = redraw; img.src = op.src; }
+    if (img.complete && img.naturalWidth) ctx.drawImage(img, 160, 45, 480, 360);
+  }
+}
+
+function redraw() {
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  board.ops.forEach(paint);
+}
+
+function addOps(ops) {
+  board.ops.push(...ops);
+  if (board.ops.length > 1500) board.ops.splice(0, board.ops.length - 1500);
+  save(key('tg-board'), board);
+}
+
+function emit(op) {
+  op.id = uid();
+  addOps([op]); paint(op);
+  share({ board: { epoch: board.epoch, ops: [op] } });
+}
+
+const num = v => Number.isFinite(v) && v > -100 && v < 1000;
+const goodOp = o => o && /^[a-z0-9]{6,30}$/.test(o.id) && (
+  o.type === 'line' ? /^#[0-9a-f]{6}$/i.test(o.c) && num(o.w) && Array.isArray(o.pts) && o.pts.length >= 2 && o.pts.length <= 100 && o.pts.every(num) :
+  o.type === 'note' ? num(o.x) && num(o.y) && typeof o.text === 'string' && o.text.length <= 60 :
+  o.type === 'photo' ? typeof o.src === 'string' && o.src.startsWith('data:image/jpeg;base64,') && o.src.length < 200000 : false);
+
+function mergeBoard(other) {
+  if (!other || !Number.isInteger(other.epoch) || other.epoch < board.epoch || !Array.isArray(other.ops)) return;
+  if (other.epoch > board.epoch) { board = { epoch: other.epoch, ops: [] }; redraw(); }
+  const have = new Set(board.ops.map(o => o.id));
+  const fresh = other.ops.slice(0, 1500).filter(o => goodOp(o) && !have.has(o.id));
+  addOps(fresh); fresh.forEach(paint);
+}
+
+let line = null;
+const point = e => {
+  const r = cv.getBoundingClientRect();
+  return [Math.round((e.clientX - r.left) * cv.width / r.width), Math.round((e.clientY - r.top) * cv.height / r.height)];
+};
+function flush(last) {
+  if (!line) return;
+  const end = line.pts.slice(-2);
+  emit({ type: 'line', c: line.c, w: line.w, pts: line.pts });
+  if (last) line = null; else line.pts = end;
+}
+cv.onpointerdown = e => {
+  const [x, y] = point(e), text = $('note').value.trim();
+  if (text) { emit({ type: 'note', x, y, text }); $('note').value = ''; return; }
+  cv.setPointerCapture(e.pointerId);
+  line = { c: $('eraser').checked ? '#ffffff' : $('color').value, w: Number($('size').value) * ($('eraser').checked ? 3 : 1), pts: [x, y] };
+};
+cv.onpointermove = e => {
+  if (!line) return;
+  const p = point(e), from = line.pts.slice(-2);
+  line.pts.push(...p);
+  paint({ type: 'line', c: line.c, w: line.w, pts: [...from, ...p] });
+  if (line.pts.length >= 20) flush(false);
+};
+cv.onpointerup = cv.onpointercancel = () => flush(true);
+
+$('clear').onclick = () => {
+  if (!confirm('Очистить доску у обоих?')) return;
+  board = { epoch: board.epoch + 1, ops: [] };
+  save(key('tg-board'), board); redraw(); share({ board });
+};
+$('photo').onclick = () => {
+  const v = $('me');
+  if (!stream || !v.videoWidth) return say('Сначала включи камеру.');
+  const c = document.createElement('canvas'); c.width = 480; c.height = 360;
+  const side = Math.min(v.videoWidth, v.videoHeight * 4 / 3);
+  c.getContext('2d').drawImage(v, (v.videoWidth - side) / 2, 0, side, side * 3 / 4, 0, 0, 480, 360);
+  emit({ type: 'photo', src: c.toDataURL('image/jpeg', 0.7) });
+};
+
+// ----- фон -----
+function setTheme(name) {
+  document.body.dataset.theme = name;
+  const picture = load('tg-picture', '');
+  document.body.style.backgroundImage = name === 'picture' && picture ? `linear-gradient(#0008,#000a),url(${picture})` : '';
+}
+$('theme').value = load('tg-theme', 'violet');
+setTheme($('theme').value);
+$('theme').onchange = () => {
+  save('tg-theme', $('theme').value);
+  if ($('theme').value === 'picture' && !load('tg-picture', '')) $('file').click();
+  setTheme($('theme').value);
+};
+$('pick').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const f = $('file').files[0];
+  if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / bmp.width);
+    const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    save('tg-picture', c.toDataURL('image/jpeg', 0.8));
+    $('theme').value = 'picture'; save('tg-theme', 'picture'); setTheme('picture');
+  } catch (e) { say('Не получилось открыть картинку.'); }
+  $('file').value = '';
+};
+
+// ----- надписи на фоне -----
+function setWords(text) {
+  const words = text.split(',').map(w => w.trim()).filter(Boolean);
+  const spans = [...$('bg').children];
+  // порядок слов по местам, чтобы одинаковые не стояли рядом
+  const order = [0, 1, 0, 0, 2, 0, 1, 1, 2, 0, 1, 0];
+  spans.forEach((el, i) => {
+    el.textContent = words.length ? words[(words.length > 3 ? i : order[i]) % words.length] : '';
+  });
+}
+let saved = null;
+try { saved = localStorage.getItem('tg-words'); } catch (e) {}
+$('words').value = saved === null ? 'Gyro, 00Jorani00, Давид+Ника=<3' : JSON.parse(saved);
+setWords($('words').value);
+$('words').oninput = () => { save('tg-words', $('words').value); setWords($('words').value); };
+$('noWords').onclick = () => { $('words').value = ''; $('words').oninput(); };
+
+// ----- панель звуков: общая для вас двоих на этом сервере -----
+let db = null, player = null, lastSound = 0;
+const openDb = new Promise(done => {
+  const r = indexedDB.open('tg', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('sounds', { keyPath: 'id' });
+  r.onsuccess = () => { db = r.result; done(); };
+  r.onerror = () => done();
+});
+const store = mode => db.transaction('sounds', mode).objectStore('sounds');
+const allSounds = () => new Promise(done => {
+  if (!db) return done([]);
+  store('readonly').getAll().onsuccess = e => done(e.target.result);
+});
+const roomSounds = async () => (await allSounds()).filter(s => s.room === friend);
+const goodId = v => typeof v === 'string' && /^[a-z0-9]{6,30}$/.test(v);
+const goodAudio = s => s && (s.data instanceof ArrayBuffer || ArrayBuffer.isView(s.data)) && s.data.byteLength <= 1000000 &&
+  typeof s.type === 'string' && s.type.startsWith('audio/') && typeof s.name === 'string';
+
+function playData(data, type) {
+  if (player) player.pause();
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const a = player = new Audio(url);
+  a.volume = Number($('volume').value) / 100;
+  a.onended = a.onpause = () => URL.revokeObjectURL(url);
+  a.play().catch(() => say('Не получилось проиграть этот звук.'));
+  setTimeout(() => a.pause(), 15000);
+}
+
+// играет у тебя и у собеседника
+function fire(sound) {
+  if (Date.now() - lastSound < 800) return;
+  lastSound = Date.now();
+  playData(sound.data, sound.type);
+  share({ sound: { name: sound.name, type: sound.type, data: sound.data } });
+}
+function receiveSound(s) {
+  if (!$('deaf').checked && goodAudio(s)) playData(s.data, s.type);
+}
+
+function soundRow(sound) {
+  const row = document.createElement('div'), play = document.createElement('button'), del = document.createElement('button');
+  play.textContent = sound.name; play.onclick = () => fire(sound);
+  del.textContent = '✕'; del.title = 'Удалить у обоих';
+  del.onclick = () => { removeSound(sound.id); share({ delSound: sound.id }); };
+  row.append(play, del);
+  return row;
+}
+async function listSounds() {
+  const list = await roomSounds();
+  $('soundList').replaceChildren(...list.map(soundRow));
+}
+
+const goneKey = () => key('tg-gone');
+function removeSound(soundId) {
+  if (!db || !goodId(soundId)) return;
+  const gone = load(goneKey(), []);
+  if (!gone.includes(soundId)) save(goneKey(), [...gone, soundId].slice(-500));
+  const r = store('readonly').get(soundId);
+  r.onsuccess = () => { if (r.result && r.result.room === friend) store('readwrite').delete(soundId).onsuccess = listSounds; };
+}
+
+async function addShared(s) {
+  const room = friend;
+  await openDb;
+  if (!db || room !== friend || !goodAudio(s) || !goodId(s.id) || load(goneKey(), []).includes(s.id)) return;
+  const have = await roomSounds();
+  if (have.length >= 60 || have.some(x => x.id === s.id)) return;
+  store('readwrite').add({ id: s.id, room, name: s.name.slice(0, 40), type: s.type, data: s.data }).onsuccess = listSounds;
+}
+
+// при соединении: говорим, что у нас есть, а собеседник присылает недостающее
+async function syncSounds() {
+  await openDb;
+  share({ lib: { have: (await roomSounds()).map(s => s.id), gone: load(goneKey(), []) } });
+}
+async function receiveLib(lib) {
+  if (!lib || !Array.isArray(lib.have) || !Array.isArray(lib.gone)) return;
+  await openDb;
+  lib.gone.slice(0, 500).forEach(removeSound);
+  const skip = new Set([...lib.have, ...lib.gone, ...load(goneKey(), [])]);
+  for (const s of await roomSounds())
+    if (!skip.has(s.id)) share({ addSound: { id: s.id, name: s.name, type: s.type, data: s.data } });
+}
+
+// убираем прежние базовые звуки и привязываем свои старые к текущему серверу
+async function tidySounds() {
+  await openDb;
+  for (const s of await allSounds()) {
+    if (s.id.startsWith('std-')) store('readwrite').delete(s.id);
+    else if (s.room === undefined && friend) store('readwrite').put({ ...s, room: friend });
+    else if (s.room === undefined) continue;
+  }
+  listSounds();
+}
+
+$('soundBtn').onclick = () => { $('sounds').hidden = !$('sounds').hidden; document.body.classList.toggle('sounds', !$('sounds').hidden); };
+$('addSound').onclick = () => {
+  if (!friend) return say('Сначала добавь сервер: раздел «Мои серверы».');
+  $('soundFile').click();
+};
+$('soundFile').onchange = async () => {
+  await openDb;
+  const room = friend;
+  for (const f of $('soundFile').files) {
+    if (!db || !f.type.startsWith('audio/') || f.size > 1000000) { say('Звук «' + f.name + '» не добавлен: нужен аудиофайл до 1 МБ.'); continue; }
+    const s = { id: uid(), name: f.name.replace(/\.[^.]+$/, '').slice(0, 40), type: f.type, data: await f.arrayBuffer() };
+    store('readwrite').put({ ...s, room }).onsuccess = listSounds;
+    if (room === friend) share({ addSound: s });
+  }
+  $('soundFile').value = '';
+};
+
+// ----- громкость собеседника: до 100% обычная, выше — с усилением -----
+let boost = null, boostFor = null;
+function applyVolume() {
+  const v = Number($('peerVolume').value) / 100, src = $('them').srcObject;
+  $('peerVolumeText').textContent = Math.round(v * 100) + '%';
+  if (boost && (v <= 1 || boostFor !== src)) { boost.ctx.close(); boost = boostFor = null; }
+  if (v > 1 && src && src.getAudioTracks().length) {
+    if (!boost) {
+      const ctx = new AudioContext(), gain = ctx.createGain(), limit = ctx.createDynamicsCompressor();
+      ctx.createMediaStreamSource(src).connect(gain).connect(limit).connect(ctx.destination);
+      boost = { ctx, gain }; boostFor = src;
+    }
+    boost.gain.gain.value = v;
+    $('them').muted = true;
+  } else {
+    $('them').muted = false;
+    $('them').volume = Math.min(v, 1);
+  }
+}
+$('peerVolume').value = load('tg-volume', 100);
+$('peerVolume').oninput = () => { save('tg-volume', Number($('peerVolume').value)); applyVolume(); };
+applyVolume();
+
+// ----- шумоподавление -----
+$('noise').value = load('tg-noise', 'normal');
+$('threshold').value = load('tg-threshold', 12);
+$('gateRow').hidden = $('noise').value !== 'strong';
+$('threshold').oninput = () => save('tg-threshold', Number($('threshold').value));
+$('noise').onchange = async () => {
+  save('tg-noise', $('noise').value);
+  $('gateRow').hidden = $('noise').value !== 'strong';
+  if (!stream) return;
+  const mine = stream, old = stream.getAudioTracks()[0];
+  try {
+    old.stop(); // иначе браузер может вернуть старые настройки
+    const track = (await navigator.mediaDevices.getUserMedia({ audio: audioOptions() })).getAudioTracks()[0];
+    if (stream !== mine) return track.stop();
+    track.enabled = old.enabled;
+    stream.removeTrack(old); stream.addTrack(track);
+    const sender = current?.peerConnection?.getSenders().find(x => x.track === old);
+    if (sender) await sender.replaceTrack(track);
+  } catch (e) { say('Не получилось переключить микрофон.'); }
+};
+
+// «сильный» режим: пока ты молчишь, звук не отправляется
+let meter = null, meterFor = null, loudAt = 0;
+async function setSending(on) {
+  const sender = current?.peerConnection?.getSenders().find(x => x.track?.kind === 'audio');
+  if (!sender) return;
+  const p = sender.getParameters();
+  if (!p.encodings?.length || p.encodings[0].active === on) return;
+  p.encodings[0].active = on;
+  try { await sender.setParameters(p); } catch (e) {}
+}
+setInterval(() => {
+  const track = stream && stream.getAudioTracks()[0];
+  if (meter && meterFor !== track) { meter.ctx.close(); meter = meterFor = null; }
+  if (!track || $('noise').value !== 'strong') { $('level').value = 0; return setSending(true); }
+  if (!meter) {
+    const ctx = new AudioContext(), node = ctx.createAnalyser();
+    node.fftSize = 1024;
+    ctx.createMediaStreamSource(new MediaStream([track])).connect(node);
+    meter = { ctx, node, data: new Float32Array(node.fftSize) }; meterFor = track;
+  }
+  meter.node.getFloatTimeDomainData(meter.data);
+  const level = Math.min(100, Math.sqrt(meter.data.reduce((a, x) => a + x * x, 0) / meter.data.length) * 400);
+  $('level').value = level;
+  if (level >= Number($('threshold').value)) loudAt = Date.now();
+  // в фоновой вкладке браузера таймеры медленные, поэтому там не глушим
+  setSending(Date.now() - loudAt < 500 || (!window.overlay && document.hidden));
+}, 40);
+
+// ----- серверы -----
+function addRoom(code, name) {
+  const old = rooms.find(r => r.code === code);
+  if (old) { if (name) old.name = name; }
+  else rooms.push({ code, name: name || 'Сервер ' + (rooms.length + 1) });
+  save('tg-rooms', rooms);
+}
+// у каждого сервера свои даты, доска и звуки
+function useRoom(code) {
+  const first = !friend;
+  friend = code; $('friend').value = code;
+  try { localStorage.setItem('vid-friend', code); } catch (e) {}
+  if (code) {
+    if (first) for (const k of ['tg-us', 'tg-board']) if (!load(key(k), null) && load(k, null)) { save(key(k), load(k, null)); localStorage.removeItem(k); }
+    addRoom(code);
+  }
+  us = load(key('tg-us'), emptyUs()); board = load(key('tg-board'), { epoch: 0, ops: [] });
+  renderUs(); redraw(); renderRooms(); tidySounds();
+}
+function pickRoom(code) {
+  if (joining || code === friend) return;
+  if (inRoom) { leaveRoom(); say('Ты вышел из прошлого сервера.'); }
+  $('log').replaceChildren();
+  useRoom(code);
+}
+function renderRooms() {
+  $('rooms').replaceChildren(...rooms.map(r => {
+    const row = document.createElement('div'), pick = document.createElement('button'), del = document.createElement('button');
+    pick.textContent = r.name; pick.onclick = () => pickRoom(r.code);
+    pick.classList.toggle('active', r.code === friend);
+    del.textContent = '✕';
+    del.onclick = () => {
+      if (!confirm('Удалить сервер «' + r.name + '»?')) return;
+      rooms = rooms.filter(x => x !== r); save('tg-rooms', rooms);
+      if (r.code === friend) { if (inRoom) leaveRoom(); $('log').replaceChildren(); friend = ''; useRoom(rooms[0] ? rooms[0].code : ''); }
+      else renderRooms();
+    };
+    row.append(pick, del);
+    return row;
+  }));
+  const now = rooms.find(r => r.code === friend);
+  $('roomTitle').textContent = now ? 'Сервер: ' + now.name : '';
+}
+$('saveRoom').onclick = () => {
+  const code = $('friend').value.trim(), name = $('roomName').value.trim().slice(0, 30);
+  if (!code || code === id) return say('Вставь код второго человека.');
+  addRoom(code, name); $('roomName').value = '';
+  if (code === friend) renderRooms(); else pickRoom(code);
+};
+useRoom(friend);
+
+// ----- пасхалка -----
+const wishes = ['Пусть сегодня всё получится ✨', 'Обними меня мысленно 🤗', 'Ты чудо, не забывай 💜', 'Время выпить водички 💧',
+  'Сегодня отличный день для пиццы 🍕', 'Пусть лут падает только легендарный 🎮', 'Кто-то по тебе скучает 🥺', 'Загадай желание прямо сейчас 🌠',
+  'С тебя комплимент второй половинке 😘', 'Пусть пинг будет низким, а чувства высокими 📶', 'Ты выигрываешь в номинации «милота» 🏆',
+  'Ложись спать вовремя. Хотя бы разок 😴', 'Скоро будет повод улыбнуться 😊', 'Один поцелуй авансом 💋', 'Вместе вы непобедимы 🤝',
+  'Котики одобряют твой выбор 🐱', 'Пусть встреча наступит быстрее ⏳', 'Пришли сейчас самую смешную рожицу 🤪', 'Сегодня можно лишнюю шоколадку 🍫', 'Ты чей-то любимый человек ❤️'];
+let lastWish = -1;
+$('egg').onclick = () => {
+  if ($('wish')) return;
+  const box = document.createElement('div'); box.id = 'wish';
+  const heart = document.createElement('div'); heart.className = 'fly'; heart.textContent = '💜';
+  box.append(heart); document.body.append(box);
+  heart.onanimationend = () => {
+    heart.remove();
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('i'), a = i / 18 * Math.PI * 2, far = 90 + Math.random() * 110;
+      p.textContent = ['💜', '✨', '💖'][i % 3];
+      p.style.setProperty('--x', Math.cos(a) * far + 'px'); p.style.setProperty('--y', Math.sin(a) * far + 'px');
+      box.append(p);
+    }
+    let n; do n = Math.floor(Math.random() * wishes.length); while (n === lastWish);
+    lastWish = n;
+    const card = document.createElement('p'); card.textContent = wishes[n];
+    box.append(card);
+    box.onclick = () => box.remove();
+    setTimeout(() => box.remove(), 6000);
+  };
+};
+
+// ----- обновления (только в приложении) -----
+if (!window.overlay) $('updates').hidden = true;
+else window.overlay.version().then(v => $('version').textContent = 'Версия ' + v);
+$('check').onclick = async () => {
+  $('check').disabled = true; $('updateText').textContent = 'Проверяю…';
+  try { $('updateText').textContent = await window.overlay.update(); }
+  catch (e) { $('updateText').textContent = 'Не получилось проверить обновления.'; }
+  $('check').disabled = false;
+};
+
+renderUs(); redraw(); setInterval(tick, 1000);
+
+$('codes').open = !friend || rooms.length > 1;
+// вид кнопок и своего видео по текущему состоянию
+setInterval(() => {
+  const off = kind => !!stream && stream.getTracks().some(t => t.kind === kind && !t.enabled);
+  $('mic').classList.toggle('off', off('audio'));
+  $('cam').classList.toggle('off', off('video'));
+  $('screen').classList.toggle('active', !!screenStream);
+  $('me').classList.toggle('has', !!stream);
+  $('call').textContent = inRoom ? '💜 Ты в комнате' : 'Войти в комнату';
+}, 200);
+
+$('splash').onclick = () => $('splash').remove();
+$('splash').addEventListener('animationend', e => { if (e.animationName === 'splashOut') $('splash').remove(); });
+</script>
+</body>
+</html>
