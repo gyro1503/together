@@ -39,7 +39,7 @@ async function update() {
   return 'Обновлено, перезапускаюсь…';
 }
 
-let win, tray, note, mini = false, normal, quitting = false;
+let chosen = null, win, tray, note, mini = false, normal, quitting = false;
 const ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHqElEQVR4XrVXaWxU1xk9775lZuzZbLOYgMGxPcYGDyYVUKsBWkzq0KhEUcAQnChqSlqVKikElbRCVfKjpU2iVC2lRBFVSNImiiOgoKgLEGhsKAhTgm0w7sywyWCwhyGezfYsb7nVvW/GC8HghPRIzyN57rv3W8453x0BJsgMV7WzK9peCIiepx/YPL+68MEKm+JyAQKhlAqZdV8IgiBQgBpJLR4923Pc/+fTr/5HRyJQ7arubY+2xwAYbGMyzTnL3R3rLFnt3fjw6jnrVw2o/RVXI5eUeJqtuXfYFQeK3KVph2wP7D735q73236zv8JRcdEX94WlTOYlGx9845mlZQ0/2N3xB/lgoBGRxE2qUw2Un2/+/aIQYBaOCBLctgLlobL6qjXVmyqnOjxTXzv6/bemu7znJVb21d5NdbVlT/7w15+slU52f6w7lDzRJjsEZDa4d1Ak1QQa27ca/lCb+Ivad5/tiV++9pe2X8ZJjuIoq/duWLOnY7t08upBI886SQQIDEphUOMrelgFCdzWSaT1erPx4Znfkcdm/bjBZZs0k6ycvWHBoNpfcSDwHhyWfKIZ+r0nPAbY3nYlnxy60IhYKly2cvb6GlJVuKiyO3pBiiZClAjibV5lfRzPMz4QgSCW7KNXowHRO+kblSRXdrr60xHolGVukoaRhy00j6XjeoggMNmNGQXb0/xe4G2Np8KwWRxOCaCEdYhmmM6WGFRFWktCEmXcviqjwd5VNRWiQCCLVvCWjwALTtXToDBgEW2gfAFLDII0vM4UjUZVOK15eGTm0ygrmAOBL8kKaliQbO2wRCnCiR4cCDTCH2qFLFp4ECxjSnUktAQKHTOgEAXB/u5RlRoKgGcOA1Y5BxsXbUdtyUJEU4BusI0Yh80DzY3NZhkZi2D/d1iAhcXL8dLHT8J3oxWKaEVaTyBHtqOufDWeqF6PlKbhxX8sx4AaHWr3cAACQVpLYN60JVhcvBCHLzZj99ltSGoDvLSMI2yNQmRoVIduaJwn2aAWFNVh7bwN+G7FswjcfA4UOqqnLMSauS9gQVEN0hoQSfYjP2cyeuNdQzUd0QITBTmFIAJF6/UmdPQeh0AkTLA5sdyzFJQaaLneBo+7CDPyivHvrhM4cyPA3zOohhVVz6PQUYyqyTX4VsnjeGTmGogEaLr0L0xzliHPNsms4wiyjgpgiMWCAN3QeXZ22YptdS9h2axHATWB8yE/il33Qc6diFC4C/V/fQ6nezozhqUjV3FiXc1rqJx4P9p7O/Dhma3oCndiw8I/YkLuVG5wI/G5CmTBgkzpaSwoKMWy0iXQBz/jX3kmeABDRToexMS8GXjUU4vj3a2c6UYmALvixrlgAK82/wg9sS7YJBtULZVJMBuA+cm4dVswqUhERHDgJkL9NyDKOdwPqJYCNQyIogIYGgJ9lyEKIl9vysvUe78aRyQRgkQsUA2VS/B2GDsAUO4BV2NBbDj8K8RSUQiiwjVvgEJUcvHmiR3Y5z8Mi2SBTm9/wN0wZgBcYdSATCz4KNCEnx/awsnD/FK0OrH77B68fHQbNHZupqqcQ5lK5Mp2OC350IwUJCKPcJJbTGqsCE3rMa3VJtvR2LkfW45sheyYjGOXjuBnTa9DpwSEsPmRnfsiBtUYQgPXMHvyTGxa/AbmT1vK7gIZhzRbZML8HEVCs4csCco3ZgmpRppXgpFs26fvI2VoOHjpKEKDEYiCBI1fWnTOA3bxGEjH8F7bK1hSshLLylegqvAdNF8+AKc1P+Mdo+fF51TQN3iDu3R14WIEbrZiMB3jEmOmo4gy9p1vgSzmoCS/Epqh8UqJRML8ojq4rQTB/is403MM53pb0HxpLxrmvoBvlz2MpGoaEc98hBSHAmBZKrIN7T1HcbyrBXWeWsybVnsLuQSIXG6Milk5mVPBZSEIJwbwN99b0LlKCE5d+wT+0GksLVuJVXOeR1JTEU7c4FzKvj8cANckQUIdwOtH1sEfembUMBob5mRjw+if/g/QGTzFhxELUhFtSGoJ7D23Ay1XD0MRFcSSkQy/zARGtMCMSRRkRBKfYeepLfwFVvq73Q1Z9dJ62pwVI8axySkCq2RHMH6Ft9Iq5QxxLROAwAWcHbjZICRJzpgLp+UdKsBv9rBI8hCBbwWrhiRaMtcb9pG96oBKCS0WsysuzuLhCc9cbVgqd6tAVjl3wtAlRGA8IrBb3EiqAzHS0XvMN9VVqrusEwTm5aNh9nd8z/jA2uCw5AlFLo9xLnjCR/Z0bD1pl52BhzxPIJ4OG8z//19ge/enw8aS0nq4rQUXd3f8/gSJpyOBvZ3bP6j3/sT42n3fJJFkyGAZM+NhBPxqHlOqbG9vYQ1pmPtT+pFvR2NfoscvzHBVu7ui7eUvLtq5dnHJY2sb238rHrqwC7FkmLKWZN3xy4L1nA01h8UtLCl9HA1zN9GWK/vf3tL01J+mu7x+TuEKR0WeL+4rfWru5u+sqFq3KprsK78SuSjFU5Eve+4o2C0uTHeXannWggv7/rtz1zufvvz3cnv5xUB/oC9rzNmf51MU0T7zew9s/vrsKTUVNsnpYtf28ajgDjCSajzWGTzhf7f9lZZEOurzurw9Z6Nn2c3U+B83IKT5q0CXtgAAAABJRU5ErkJggg==';
 
 function show() {
@@ -80,12 +80,26 @@ else app.whenReady().then(() => {
   // демонстрация экрана: отдаём главный монитор, только после нажатия кнопки
   win.webContents.session.setDisplayMediaRequestHandler(async (request, callback) => {
     try {
-      const sources = await desktopCapturer.getSources({ types: ['screen'] });
+      const sources = await desktopCapturer.getSources({ types: ['screen', 'window'] });
       const main = String(screen.getPrimaryDisplay().id);
-      const video = sources.find(x => x.display_id === main) || sources[0];
+      const video = sources.find(x => x.id === chosen) || sources.find(x => x.display_id === main) || sources[0];
+      chosen = null;
       // звук компьютера: только Windows и только если его запросили
       callback(request.audioRequested && process.platform === 'win32' ? { video, audio: 'loopback' } : { video });
     } catch (e) { callback({}); }
+  });
+  ipcMain.on('lang', (e, lang) => {
+    const t = lang === 'uk' ? ['Відкрити TOGETHER', 'Вийти'] : lang === 'en' ? ['Open TOGETHER', 'Quit'] : ['Открыть TOGETHER', 'Выйти'];
+    tray.setContextMenu(Menu.buildFromTemplate([{ label: t[0], click: show }, { label: t[1], click: () => app.quit() }]));
+  });
+  ipcMain.handle('sources', async () => {
+    const list = await desktopCapturer.getSources({ types: ['screen', 'window'], thumbnailSize: { width: 320, height: 180 } });
+    return list.filter(x => !x.thumbnail.isEmpty()).map(x => ({ id: x.id, name: x.name, thumb: x.thumbnail.toDataURL() }));
+  });
+  ipcMain.handle('pick-source', (e, id) => { chosen = String(id); });
+  // YouTube не играет без адреса страницы, а у файла на диске его нет
+  win.webContents.session.webRequest.onBeforeSendHeaders({ urls: ['https://www.youtube-nocookie.com/*'] }, (details, done) => {
+    done({ requestHeaders: { ...details.requestHeaders, Referer: 'https://gyro1503.github.io/together-site/' } });
   });
   // в маленьком окне крестик не закрывает программу, а возвращает большое
   // крестик прячет программу к часам, выход: значок у часов → «Выйти»

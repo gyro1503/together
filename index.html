@@ -174,12 +174,50 @@
   body.picking #view-chat #log{height:calc(100vh - 430px);min-height:100px}
   .bigsticker{display:block;font-size:56px;line-height:1.2}
   .chatimg{display:block;max-width:240px;max-height:200px;border-radius:10px;cursor:zoom-in} .chatimg.large{max-width:100%;max-height:none;cursor:zoom-out}
+  #tiles{display:grid;gap:8px;grid-template-columns:1fr}
+  #tiles[data-count="2"],#tiles[data-count="3"]{grid-template-columns:1fr 1fr}
+  #tiles[data-count="0"]{min-height:220px;border:1px dashed var(--a);border-radius:14px}
+  #tiles[data-count="0"]::before{content:"Здесь появятся остальные";margin:auto;opacity:.6}
+  .tile{position:relative;border-radius:14px}
+  #stage .tile video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-height:calc(100vh - 250px)}
+  .tile.speaking video,#me.speaking{border-color:#4ade80;box-shadow:0 0 18px #4ade80}
+  .tag{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:20px;background:#000a;font-size:13px}
+  .ava{display:inline-flex;width:28px;height:28px;flex:none;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;background:var(--c);font-weight:700}
+  .ava img{width:100%;height:100%;object-fit:cover}
+  .ctl{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:20px;background:#000a;font-size:12px;opacity:.55}
+  .tile:hover .ctl,.ctl:focus-within{opacity:1}
+  .ctl button{padding:0 6px;border:0;background:none;box-shadow:none} .ctl input{width:90px}
+  #stage #me{top:8px;right:8px;bottom:auto;width:22%}
+  body.watching #tiles{grid-template-columns:repeat(3,1fr);margin-top:8px} body.watching .tile .ctl{font-size:0} body.watching .ctl input{width:60px}
+  #shared{width:100%;transform-origin:center;cursor:zoom-in;touch-action:none}
+  #view-call #stage{overflow:hidden}
+  .stop{background:#8f1d2c;border-color:#ff5c77;font-weight:700;width:100%}
+  #talk{width:100%;padding:14px;font-weight:700;user-select:none} #talk.on{background:#166534;border-color:#4ade80}
+  .modal{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:#000b}
+  .card{width:min(760px,92vw);max-height:86vh;overflow:auto;padding:16px;border-radius:16px;border:1px solid var(--a);background:var(--panel)}
+  .sources{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:10px}
+  .sources img{width:100%;display:block;border-radius:6px} .sources span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+  .friend{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;border-radius:12px;background:color-mix(in srgb,var(--panel) 90%,transparent)}
+  .friend>div{flex:1;min-width:0;display:flex;flex-direction:column} .friend small{opacity:.75}
+  #friendCode,#ytLink{flex:1}
+  #yt{width:100%;aspect-ratio:16/9;max-height:calc(100vh - 200px);border:1px solid var(--a);border-radius:14px;background:#000}
+  .wheelbox{position:relative;width:360px;max-width:100%;margin:auto} .wheelbox i{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:1;font-style:normal;font-size:28px;text-shadow:0 0 6px #000}
+  #wheel{width:100%;border-radius:50%;box-shadow:0 0 24px var(--a);transition:transform 4s cubic-bezier(.15,.8,.2,1)}
+  #winner{text-align:center;font-size:24px;font-weight:700;min-height:34px}
+  textarea#games{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--a);background:var(--panel);color:inherit}
+  .gifsearch{display:flex;gap:6px;align-items:center;width:100%} .gifsearch input{flex:1}
+  #grid.search{display:block} .found{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .found img{height:76px;border-radius:8px;cursor:pointer}
+  body.mini #tiles{gap:0;grid-template-columns:1fr} body.mini #tiles[data-count="2"],body.mini #tiles[data-count="3"]{grid-template-columns:1fr 1fr}
+  body.mini #stage .tile video{height:100vh;aspect-ratio:auto;max-height:none} body.mini #tiles[data-count="2"] video,body.mini #tiles[data-count="3"] video{height:auto}
+  body.mini .ctl,body.mini .tag,body.mini #tiles[data-count="0"]{display:none} body.mini.watching #tiles{position:fixed;left:6px;top:28px;width:40vw;margin:0;z-index:1} body.mini.watching #stage .tile video{height:auto}
+  html[lang="uk"] #tiles[data-count="0"]::before{content:"Тут з’являться інші"} html[lang="en"] #tiles[data-count="0"]::before{content:"Others will show up here"}
+  html[lang="uk"] #view-chat #log:empty::before{content:"Тут будуть повідомлення"} html[lang="en"] #view-chat #log:empty::before{content:"Messages will appear here"}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"><span style="left:3%;top:4%;transform:rotate(-14deg)">Together</span><span style="left:75%;top:8%;transform:rotate(12deg)">Вместе</span><span style="left:61%;top:17%;transform:rotate(-8deg)">Together</span><span style="left:80%;top:27%;transform:rotate(10deg)">Together</span><span style="left:34%;top:59%;transform:rotate(-9deg)">&lt;3</span><span style="left:68%;top:58%;transform:rotate(8deg)">Together</span><span style="left:52%;top:68%;transform:rotate(-6deg)">Вместе</span><span style="left:4%;top:86%;transform:rotate(10deg)">Вместе</span><span style="left:62%;top:86%;transform:rotate(-12deg)">&lt;3</span><span style="left:20%;top:92%;transform:rotate(-5deg)">Together</span><span style="left:75%;top:95%;transform:rotate(8deg)">Вместе</span><span style="left:44%;top:96%;transform:rotate(-7deg)">Together</span></div>
 <div id="splash" title="Нажми, чтобы пропустить"><div class="heart">💜</div><h1><i style="animation-delay:0.25s">T</i><i style="animation-delay:0.34s">O</i><i style="animation-delay:0.43s">G</i><i style="animation-delay:0.52s">E</i><i style="animation-delay:0.61s">T</i><i style="animation-delay:0.70s">H</i><i style="animation-delay:0.79s">E</i><i style="animation-delay:0.88s">R</i></h1><div class="line"></div></div>
-<div id="welcome" hidden><form id="register"><h2>Привет! 💜</h2><p>Как тебя называть?</p><input id="regNick" maxlength="20" placeholder="Твой ник" required><button>Продолжить</button></form></div>
+<div id="welcome" hidden><form id="register"><h2>Привет! 💜</h2><p>Как тебя называть?</p><select class="langPick" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select><input id="regNick" maxlength="20" placeholder="Твой ник" required><button>Продолжить</button></form></div>
 <input type="file" id="gifFile" accept="image/gif,image/png,image/jpeg,image/webp" multiple hidden>
 <div id="flags"></div>
 <div id="toast" hidden></div>
@@ -197,11 +235,10 @@
   <div id="watchRow" class="row vol"><button id="full">⛶ На весь экран</button>🔊 Звук экрана <input type="range" id="sharedVolume" min="0" max="100" value="80"></div>
   <div id="stage">
     <video id="shared" autoplay playsinline hidden></video>
-    <video id="them" autoplay playsinline></video>
-    <span id="peerTag"></span>
+    <div id="tiles" data-count="0"></div>
     <video id="me" autoplay playsinline muted></video>
   </div>
-  <div class="row vol">🔈 <span id="peerName">Собеседник</span> <input type="range" id="peerVolume" min="0" max="300" value="100"><span id="peerVolumeText"></span></div>
+  <div class="row"><button id="stopShare" class="stop" hidden>⏹ Остановить показ</button><button id="talk" hidden>🎙️ Держи и говори (пробел)</button></div>
   <div class="row">🎙️ Шумоподавление <select id="noise"><option value="off">Выключено</option><option value="normal">Обычное</option><option value="strong">Сильное</option></select></div>
   <div id="gateRow" hidden>
     <div class="row vol">Твой голос <meter id="level" min="0" max="100"></meter></div>
@@ -209,6 +246,24 @@
     <small>Всё, что тише порога, не отправляется. Поставь порог чуть выше шума комнаты.</small>
   </div>
   <div class="row">🖥️ Качество показа <select id="quality"><option value="low">480p, для слабого интернета</option><option value="medium">720p, плавно</option><option value="high">1080p, чётко</option><option value="game">1080p 60 кадров, для игр</option></select><label><input type="checkbox" id="shareSound" checked> со звуком</label></div>
+  <div class="row"><label><input type="checkbox" id="ptt"> Рация: микрофон работает, только пока держишь кнопку или пробел (когда окно приложения активно)</label></div>
+  <div class="row">🚪 Звук на вход: <b id="entryName"></b><button id="entryPick">Выбрать</button><button id="entryClear">Убрать</button><input type="file" id="entryFile" accept="audio/*" hidden></div>
+  <div id="pageFriends">
+    <div class="row">Твой код: <button id="copyMine">Скопировать мой код</button></div>
+    <form class="row" id="addFriend"><input id="friendCode" placeholder="Код друга" maxlength="40"><button>Добавить в друзья</button></form>
+    <div id="friendList"></div>
+  </div>
+  <div id="pageVideo">
+    <form class="row" id="ytForm"><input id="ytLink" placeholder="Вставь ссылку на YouTube"><button>Смотреть вместе</button><button type="button" id="ytClose">Закрыть видео</button></form>
+    <p id="ytEmpty">Вставь ссылку: видео откроется у всех в комнате, пауза и перемотка общие.</p>
+    <iframe id="yt" hidden allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="YouTube"></iframe>
+  </div>
+  <div id="pageWheel">
+    <div class="wheelbox"><i>▼</i><canvas id="wheel" width="360" height="360"></canvas></div>
+    <p id="winner"></p>
+    <div class="row"><button id="spin" class="big">Крутить</button></div>
+    <textarea id="games" rows="6" placeholder="Каждая игра с новой строки"></textarea>
+  </div>
   <div id="log"></div>
   <form class="row" id="send"><input id="text" placeholder="Написать сообщение…" maxlength="1000" autocomplete="off"><button>Отправить</button></form>
   <details open><summary>💜 Наше время</summary>
@@ -232,7 +287,9 @@
     <div class="row"><input id="roomName" maxlength="30" placeholder="Название сервера"><input id="friend" placeholder="Код второго человека"><button id="saveRoom">Сохранить</button></div>
   </details>
   <details><summary>⚙️ Настройки</summary>
-  <div class="row">Твой ник: <input id="nick" maxlength="20"></div>
+  <div class="row">Язык: <select class="langPick"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></div>
+  <div class="row"><span id="myAvatar"></span><button id="avatarPick">Аватарка</button><input type="file" id="avatarFile" accept="image/*" hidden>Ник: <input id="nick" maxlength="20"></div>
+  <div class="row">Статус: <select id="myStatus"></select>Играю в: <input id="myGame" maxlength="30" placeholder="название игры"></div>
   <div class="row" id="updates"><button id="check">Проверить обновления</button><span id="version"></span><span id="updateText"></span></div>
   <div class="row">Камера: <select id="cams"><option value="">по умолчанию</option></select><button id="test">Проверить камеру</button></div>
   <div class="row">Фон: <select id="theme"><option value="violet">Фиолетовый неон</option><option value="sunset">Закат</option><option value="ocean">Океан</option><option value="matrix">Матрица</option><option value="rose">Розовый</option><option value="picture">Своя картинка</option></select><button id="pick">Выбрать картинку</button><input type="file" id="file" accept="image/*" hidden></div>
@@ -260,11 +317,101 @@
 <script>
 const $ = id => document.getElementById(id);
 const say = t => $('status').textContent = t;
-let stream = null, current = null, pending = null;
+// ===== языки: русский, украинский, английский =====
+const WORDS = [
+['Бро','Бро','Bro'],['Вместе','Разом','Together'],['Привет! 💜','Привіт! 💜','Hi! 💜'],['Йо, бро! 🎮','Йо, бро! 🎮','Yo, bro! 🎮'],['Как тебя называть?','Як тебе називати?','What should we call you?'],['Продолжить','Продовжити','Continue'],['← Назад','← Назад','← Back'],
+['Подключаюсь к серверу…','Підключаюся до сервера…','Connecting to the server…'],['Тебя ждут в комнате!','На тебе чекають у кімнаті!','Someone is waiting in the room!'],['Войти (включит мою камеру)','Увійти (увімкне мою камеру)','Join (turns my camera on)'],['Не сейчас','Не зараз','Not now'],['Войти в комнату','Увійти в кімнату','Join the room'],
+['⛶ На весь экран','⛶ На весь екран','⛶ Full screen'],['🔊 Звук экрана','🔊 Звук екрана','🔊 Screen sound'],['⏹ Остановить показ','⏹ Зупинити показ','⏹ Stop sharing'],['🎙️ Держи и говори (пробел)','🎙️ Тримай і говори (пробіл)','🎙️ Hold to talk (Space)'],
+['🎙️ Шумоподавление','🎙️ Шумозаглушення','🎙️ Noise suppression'],['Выключено','Вимкнено','Off'],['Обычное','Звичайне','Normal'],['Сильное','Сильне','Strong'],['Твой голос','Твій голос','Your voice'],['Порог','Поріг','Threshold'],
+['Всё, что тише порога, не отправляется. Поставь порог чуть выше шума комнаты.','Усе, що тихіше за поріг, не надсилається. Постав поріг трохи вище за шум кімнати.','Anything quieter than the threshold is not sent. Set it just above your room noise.'],
+['🖥️ Качество показа','🖥️ Якість показу','🖥️ Share quality'],['480p, для слабого интернета','480p, для слабкого інтернету','480p, for slow internet'],['720p, плавно','720p, плавно','720p, smooth'],['1080p, чётко','1080p, чітко','1080p, sharp'],['1080p 60 кадров, для игр','1080p 60 кадрів, для ігор','1080p 60 fps, for games'],['со звуком','зі звуком','with sound'],
+['Рация: микрофон работает, только пока держишь кнопку или пробел (когда окно приложения активно)','Рація: мікрофон працює, лише поки тримаєш кнопку або пробіл (коли вікно застосунку активне)','Push to talk: the mic works only while you hold the button or Space (when the app window is active)'],
+['🚪 Звук на вход:','🚪 Звук на вхід:','🚪 Entry sound:'],['Выбрать','Вибрати','Choose'],['Убрать','Прибрати','Remove'],['не выбран','не вибрано','none'],['Твой код:','Твій код:','Your code:'],['Скопировать мой код','Скопіювати мій код','Copy my code'],['Добавить в друзья','Додати в друзі','Add friend'],
+['Смотреть вместе','Дивитися разом','Watch together'],['Закрыть видео','Закрити відео','Close video'],['Вставь ссылку: видео откроется у всех в комнате, пауза и перемотка общие.','Встав посилання: відео відкриється в усіх у кімнаті, пауза й перемотування спільні.','Paste a link: the video opens for everyone in the room, pause and seek are shared.'],
+['Крутить','Крутити','Spin'],['Отправить','Надіслати','Send'],['💜 Наше время','💜 Наш час','💜 Our time'],['Знакомы с','Знайомі з','We met on'],['Встреча','Зустріч','Next meeting'],['Наши даты и события','Наші дати та події','Our dates and events'],['Добавить','Додати','Add'],
+['🎨 Общая доска','🎨 Спільна дошка','🎨 Shared board'],['Цвет','Колір','Color'],['Толщина','Товщина','Size'],['ластик','гумка','eraser'],['Моё фото на доску','Моє фото на дошку','My photo to the board'],['Очистить','Очистити','Clear'],
+['🌐 Мои серверы','🌐 Мої сервери','🌐 My servers'],['Копировать','Копіювати','Copy'],['Сохранить','Зберегти','Save'],['⚙️ Настройки','⚙️ Налаштування','⚙️ Settings'],['Аватарка','Аватарка','Avatar'],['Ник:','Нік:','Nickname:'],['Статус:','Статус:','Status:'],['Играю в:','Граю в:','Playing:'],['Язык:','Мова:','Language:'],
+['Проверить обновления','Перевірити оновлення','Check for updates'],['Камера:','Камера:','Camera:'],['по умолчанию','за замовчуванням','default'],['Проверить камеру','Перевірити камеру','Test camera'],['Фон:','Тло:','Background:'],['Фиолетовый неон','Фіолетовий неон','Purple neon'],['Неон 80-х','Неон 80-х','80s neon'],['Закат','Захід сонця','Sunset'],['Океан','Океан','Ocean'],['Матрица','Матриця','Matrix'],['Розовый','Рожевий','Pink'],['Своя картинка','Своя картинка','My picture'],['Выбрать картинку','Вибрати картинку','Choose picture'],['Надписи на фоне:','Написи на тлі:','Background words:'],['Убрать надписи','Прибрати написи','Remove words'],['через запятую','через кому','comma separated'],
+['Клавиши (когда это окно активно): M — микрофон, V — камера, P — окно поверх игры, S — показать экран, Q — выйти из комнаты.','Клавіші (коли це вікно активне): M — мікрофон, V — камера, P — вікно поверх гри, S — показати екран, Q — вийти з кімнати.','Keys (when this window is active): M mic, V camera, P overlay window, S share screen, Q leave.'],
+['Клавиши (работают и в игре): Ctrl+Alt+M — микрофон, Ctrl+Shift+V — камера, Ctrl+Shift+P — маленькое окно, Ctrl+Alt+S — показать экран, Ctrl+Shift+Q — выйти из комнаты.','Клавіші (працюють і в грі): Ctrl+Alt+M — мікрофон, Ctrl+Shift+V — камера, Ctrl+Shift+P — маленьке вікно, Ctrl+Alt+S — показати екран, Ctrl+Shift+Q — вийти з кімнати.','Hotkeys (work in game): Ctrl+Alt+M mic, Ctrl+Shift+V camera, Ctrl+Shift+P mini window, Ctrl+Alt+S share screen, Ctrl+Shift+Q leave.'],
+['🔊 Звуки','🔊 Звуки','🔊 Sounds'],['+ Свой звук','+ Свій звук','+ Add sound'],['Громкость','Гучність','Volume'],['не слышать чужие','не чути чужі','mute others’ sounds'],['Звуки','Звуки','Sounds'],['Выкл. микрофон','Вимк. мікрофон','Mute mic'],['Выкл. камеру','Вимк. камеру','Camera off'],['Вкл. микрофон','Увімк. мікрофон','Unmute mic'],['Вкл. камеру','Увімк. камеру','Camera on'],['Показать экран','Показати екран','Share screen'],['Убрать экран','Прибрати екран','Stop sharing'],['Окно поверх игры','Вікно поверх гри','Overlay window'],['Выйти из комнаты','Вийти з кімнати','Leave room'],
+['Нажми, чтобы пропустить','Натисни, щоб пропустити','Click to skip'],['Твой ник','Твій нік','Your nickname'],['Код друга','Код друга','Friend’s code'],['Вставь ссылку на YouTube','Встав посилання на YouTube','Paste a YouTube link'],['Каждая игра с новой строки','Кожна гра з нового рядка','One game per line'],['Написать сообщение…','Написати повідомлення…','Write a message…'],['Что было или будет','Що було або буде','What happened or will happen'],['Заметка или смайлик, потом щёлкни по доске','Нотатка або смайлик, потім клацни по дошці','A note or emoji, then click the board'],['Название сервера','Назва сервера','Server name'],['Код второго человека','Код другої людини','Their code'],['название игры','назва гри','game name'],
+['Здесь появятся остальные','Тут з’являться інші','Others will show up here'],
+['Заглушить','Приглушити','Mute'],['Что показать?','Що показати?','What to share?'],['Отмена','Скасувати','Cancel'],['Впустить','Впустити','Let in'],['Принять','Прийняти','Accept'],['Отклонить','Відхилити','Decline'],['Позвать','Покликати','Invite'],['хочет в друзья','хоче в друзі','wants to be friends'],['в сети','у мережі','online'],['не в сети','не в мережі','offline'],['заявка отправлена, ждём ответа','заявку надіслано, чекаємо відповіді','request sent, waiting'],['Пока никого. Обменяйтесь кодами и добавь друга.','Поки нікого. Обміняйтеся кодами й додай друга.','No friends yet. Swap codes and add one.'],['Убрать из друзей?','Прибрати з друзів?','Remove this friend?'],
+['Найти','Знайти','Search'],['Поиск в KLIPY','Пошук у KLIPY','Search KLIPY'],['+ Добавить','+ Додати','+ Add'],['😊 Эмодзи','😊 Емодзі','😊 Emoji'],['🧸 Стикеры','🧸 Стікери','🧸 Stickers'],['🔎 Поиск GIF','🔎 Пошук GIF','🔎 GIF search'],['🖼️ Мои картинки','🖼️ Мої картинки','🖼️ My pictures'],['Эмодзи, стикеры, гифки','Емодзі, стікери, гіфки','Emoji, stickers, GIFs'],['Ищу…','Шукаю…','Searching…'],['Ничего не нашлось.','Нічого не знайшлося.','Nothing found.'],['Гифки не загрузились. Проверь интернет.','Гіфки не завантажилися. Перевір інтернет.','GIFs did not load. Check your internet.'],
+['без статуса','без статусу','no status'],['🎮 катаю','🎮 граю','🎮 gaming'],['🟢 свободен','🟢 вільний','🟢 free'],['😴 сплю','😴 сплю','😴 sleeping'],['🍕 ем','🍕 їм','🍕 eating'],['📚 занят','📚 зайнятий','📚 busy'],['🚶 отошёл','🚶 відійшов','🚶 away'],
+['Звонок','Дзвінок','Call'],['Чат','Чат','Chat'],['Друзья','Друзі','Friends'],['Колесо','Колесо','Wheel'],['Наше время','Наш час','Our time'],['Доска','Дошка','Board'],['Настройки','Налаштування','Settings'],['Добавить сервер','Додати сервер','Add server'],['Собеседник','Співрозмовник','Friend'],['Ты','Ти','You'],
+['Готово. Нажми «Войти в комнату», когда захочешь.','Готово. Натисни «Увійти в кімнату», коли захочеш.','Ready. Press “Join the room” whenever you like.'],['Ты в комнате, камера включена. Ждём остальных: связь соединится сама.','Ти в кімнаті, камера увімкнена. Чекаємо інших: зв’язок з’єднається сам.','You are in the room, camera on. Waiting for others: they will connect automatically.'],['Вы вместе. Твоя камера включена.','Ви разом. Твоя камера увімкнена.','You are together. Your camera is on.'],
+['Экран можно показать, когда вы вместе в комнате.','Екран можна показати, коли ви разом у кімнаті.','You can share once you are in the room together.'],['Вставь код второго человека в «Настройках».','Встав код другої людини в «Налаштуваннях».','Paste their code in Settings.'],['Нет доступа к камере или микрофону.','Немає доступу до камери або мікрофона.','No access to camera or microphone.'],['Кто-то просится в комнату.','Хтось проситься в кімнату.','Someone wants to join.'],['Тебе звонят! Открой TOGETHER, чтобы зайти в комнату.','Тобі дзвонять! Відкрий TOGETHER, щоб зайти в кімнату.','Incoming call! Open TOGETHER to join.'],['Тебе звонят! Открой TogetherForBro, чтобы зайти в комнату.','Тобі дзвонять! Відкрий TogetherForBro, щоб зайти в кімнату.','Incoming call! Open TogetherForBro to join.'],
+['В комнате уже 4 человека.','У кімнаті вже 4 людини.','The room already has 4 people.'],['Это проверка: тебя никто не видит. Выключить камеру: «Выйти из комнаты».','Це перевірка: тебе ніхто не бачить. Вимкнути камеру: «Вийти з кімнати».','This is a test: nobody can see you. To turn the camera off press “Leave room”.'],['Ты вышел из комнаты, камера выключена.','Ти вийшов з кімнати, камера вимкнена.','You left the room, camera is off.'],['Код скопирован.','Код скопійовано.','Code copied.'],['Сначала нажми «Проверить камеру» или войди в комнату.','Спочатку натисни «Перевірити камеру» або увійди в кімнату.','Test the camera or join the room first.'],
+['Память программы переполнена: очисти доску.','Пам’ять програми переповнена: очисти дошку.','App storage is full: clear the board.'],['Укажи дату знакомства','Вкажи дату знайомства','Set the day you met'],['Эта дата ещё не наступила','Ця дата ще не настала','That date is in the future'],['Укажи дату встречи','Вкажи дату зустрічі','Set the meeting date'],['Время встречи настало 💜','Час зустрічі настав 💜','It is time to meet 💜'],['Очистить доску у обоих?','Очистити дошку в усіх?','Clear the board for everyone?'],['Сначала включи камеру.','Спочатку увімкни камеру.','Turn the camera on first.'],['Не получилось открыть картинку.','Не вдалося відкрити картинку.','Could not open the picture.'],['Не получилось проиграть этот звук.','Не вдалося відтворити цей звук.','Could not play this sound.'],['Удалить у обоих','Видалити в усіх','Delete for everyone'],['Сначала добавь сервер: раздел «Мои серверы».','Спочатку додай сервер: розділ «Мої сервери».','Add a server first: “My servers”.'],['Нужен аудиофайл до 500 КБ.','Потрібен аудіофайл до 500 КБ.','Use an audio file up to 500 KB.'],['Не получилось переключить микрофон.','Не вдалося перемкнути мікрофон.','Could not switch the microphone.'],['Звук включится при следующем показе экрана.','Звук увімкнеться під час наступного показу.','Sound starts with your next share.'],['Ты вышел из прошлого сервера.','Ти вийшов з попереднього сервера.','You left the previous server.'],['Вставь код второго человека.','Встав код другої людини.','Paste their code.'],['Не получилось включить эту камеру.','Не вдалося увімкнути цю камеру.','Could not start this camera.'],
+['Не отправлено: в комнате пока никого, кроме тебя.','Не надіслано: у кімнаті поки нікого, крім тебе.','Not sent: you are alone in the room.'],['Нужна картинка или гифка до 2 МБ.','Потрібна картинка або гіфка до 2 МБ.','Use a picture or GIF up to 2 MB.'],['Набор заполнен: удали что-нибудь.','Набір заповнений: видали щось.','The set is full: delete something.'],['Вставь код друга, он начинается с v-.','Встав код друга, він починається з v-.','Paste the friend’s code, it starts with v-.'],['Это не похоже на ссылку YouTube.','Це не схоже на посилання YouTube.','That does not look like a YouTube link.'],['Впиши хотя бы две игры.','Впиши хоча б дві гри.','Enter at least two games.'],['Проверяю…','Перевіряю…','Checking…'],['Не получилось проверить обновления.','Не вдалося перевірити оновлення.','Could not check for updates.'],['У тебя последняя версия.','У тебе остання версія.','You have the latest version.'],['Обновления ещё не настроены.','Оновлення ще не налаштовані.','Updates are not set up yet.'],['Обновлено, перезапускаюсь…','Оновлено, перезапускаюся…','Updated, restarting…'],['Язык сменится после выхода из комнаты.','Мова зміниться після виходу з кімнати.','The language changes after you leave.'],
+['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing']
+];
+// куски фраз с именами и числами
+const PARTS = [
+[' в комнате, твоя камера включена.',' у кімнаті, твоя камера увімкнена.',' joined, your camera is on.'],[' показывает экран. Колесо мыши приближает.',' показує екран. Коліщатко миші наближає.',' is sharing the screen. Scroll to zoom.'],[' хочет в друзья',' хоче в друзі',' wants to be friends'],[' включает видео',' вмикає відео',' started a video'],[' крутит колесо.',' крутить колесо.',' is spinning the wheel.'],[': стикер',': стікер',': sticker'],[': картинка',': картинка',': picture'],
+['Хочет войти в твою комнату:','Хоче увійти у твою кімнату:','Wants to join your room:'],['Тебя ждут в комнате!','На тебе чекають у кімнаті!','Someone is waiting in the room!'],['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing'],
+['Ошибка: ','Помилка: ','Error: '],['Камера не открылась: ','Камера не відкрилася: ','Camera failed: '],['Экран не показан: ','Екран не показано: ','Screen not shared: '],['Не получилось открыть окно: ','Не вдалося відкрити вікно: ','Could not open the window: '],['(сервер: ','(сервер: ','(server: '],['(новый код: ','(новий код: ','(new code: '],['Сервер: ','Сервер: ','Server: '],['Удалить сервер «','Видалити сервер «','Delete server “'],['Версия ','Версія ','Version '],['Звук «','Звук «','Sound “'],['» не добавлен: нужен аудиофайл до 1 МБ.','» не додано: потрібен аудіофайл до 1 МБ.','” not added: use audio up to 1 MB.'],['» не добавлен: в набор идут картинки и гифки до 500 КБ.','» не додано: у набір ідуть картинки та гіфки до 500 КБ.','” not added: pictures and GIFs up to 500 KB.'],
+['Мы знакомы дней: ','Ми знайомі днів: ','Days since we met: '],['До встречи: ','До зустрічі: ','Until we meet: '],[', годовщина через ',', річниця через ',', anniversary in '],[', сегодня годовщина 🎉',', сьогодні річниця 🎉',', anniversary today 🎉'],['сегодня 🎉','сьогодні 🎉','today 🎉'],[' дн. назад',' дн. тому',' days ago'],['через ','через ','in '],[' дн.',' дн.',' days'],[' мин ',' хв ',' min '],[' д ',' д ',' d '],[' ч ',' год ',' h ']
+];
+const LANGS = { ru: 0, uk: 1, en: 2 };
+let lang = 'ru';
+try { lang = JSON.parse(localStorage.getItem('tg-lang')) || (navigator.language.startsWith('uk') ? 'uk' : navigator.language.startsWith('en') ? 'en' : 'ru'); } catch (e) {}
+if (!(lang in LANGS)) lang = 'ru';
+const EXACT = new Map();
+for (const row of WORDS) if (!EXACT.has(row[0])) EXACT.set(row[0], row);
+function tr(text) {
+  const n = LANGS[lang], s = String(text), core = s.trim();
+  if (!n || !core) return s;
+  const hit = EXACT.get(core);
+  if (hit) return s.replace(core, () => hit[n]);
+  let out = s;
+  for (const row of PARTS) if (out.includes(row[0])) out = out.split(row[0]).join(row[n]);
+  return out;
+}
+// переводим всё, что появляется на экране, кроме чужих сообщений, имён и твоих надписей
+const SKIP = '#log, #rooms, #rail button:not(.add), .tag, .friend b, .friend .ava, #games, #bg, .sources span, #winner, #soundList, textarea, script, style';
+const origin = new WeakMap();
+function put(node, key, value, write) {
+  let store = origin.get(node);
+  if (!store) origin.set(node, store = {});
+  let o = store[key];
+  if (!o || o.out !== value) o = store[key] = { src: value };
+  o.out = tr(o.src);
+  if (o.out !== value) write(o.out);
+}
+function translate(node) {
+  if (node.nodeType === 3) {
+    if (node.parentElement && !node.parentElement.closest(SKIP)) put(node, 't', node.data, v => node.data = v);
+    return;
+  }
+  if (node.nodeType !== 1 || node.matches('script, style')) return;
+  if (!node.closest('#log, #bg')) for (const a of ['placeholder', 'title', 'aria-label']) if (node.hasAttribute(a)) put(node, a, node.getAttribute(a), v => node.setAttribute(a, v));
+  node.childNodes.forEach(translate);
+}
+new MutationObserver(list => {
+  for (const m of list) {
+    if (m.type === 'childList') m.addedNodes.forEach(translate);
+    else translate(m.target);
+  }
+}).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
+const plainConfirm = window.confirm.bind(window);
+window.confirm = text => plainConfirm(tr(text));
+function setLanguage(value) {
+  lang = value in LANGS ? value : 'ru';
+  document.documentElement.lang = lang;
+  translate(document.body);
+  for (const s of document.querySelectorAll('.langPick')) s.value = lang;
+  window.overlay?.lang?.(lang);
+}
+
+
+let stream = null, pending = null;
 let screenOut = null, screenIn = null;
 let screenStream = null, sharing = false;
-let chat = null, toastTimer = 0;
-let inRoom = false, joining = false, live = false, dialAt = 0, pendingAt = 0, quietUntil = 0;
+let toastTimer = 0;
+let inRoom = false, joining = false, pendingAt = 0, quietUntil = 0;
 
 let id = null;
 try { id = localStorage.getItem('vid-id'); } catch (e) {}
@@ -276,7 +423,7 @@ if (!id) {
 const peer = new Peer(id);
 peer.on('open', i => { $('myId').textContent = i; $('call').disabled = false; if (!inRoom) say('Готово. Нажми «Войти в комнату», когда захочешь.'); });
 peer.on('error', e => {
-  if (e.type === 'peer-unavailable') { drop(); if (inRoom) waiting(); }
+  if (e.type === 'peer-unavailable') { const code = String(e.message).split(' ').pop(); const p = peers.get(code); if (p && !p.live) removePeer(p); }
   else say('Ошибка: ' + e.type);
 });
 peer.on('disconnected', () => setTimeout(() => { if (!peer.destroyed && peer.disconnected) peer.reconnect(); }, 3000));
@@ -319,8 +466,7 @@ $('cams').onchange = async () => {
     if (stream !== mine) return track.stop();
     const old = stream.getVideoTracks()[0];
     track.enabled = old.enabled;
-    const sender = current?.peerConnection?.getSenders().find(x => x.track === old);
-    if (sender) await sender.replaceTrack(track);
+    await swapTrack(old, track);
     stream.removeTrack(old); old.stop(); stream.addTrack(track);
     $('me').srcObject = stream;
   } catch (e) { say('Не получилось включить эту камеру.'); }
@@ -332,65 +478,10 @@ $('friend').value = friend;
 
 function saveFriend(code) { if (code !== friend) { $('log').replaceChildren(); useRoom(code); } }
 
-const waiting = () => say('Ты в комнате, камера включена. Ждём второго: связь соединится сама.');
-
-// разорвать только соединение, из комнаты не выходить
-function drop() {
-  setTimeout(() => applyVolume());
-  stopShare(); hideShared();
-  const c = current; current = null; live = false;
-  $('them').srcObject = null;
-  const t = chat; chat = null;
-  if (t) t.close();
-  if (c) c.close();
-}
-
-function leaveRoom() {
-  inRoom = false; drop(); $('friend').disabled = false;
-  if (stream) stream.getTracks().forEach(t => t.stop());
-  stream = null; $('me').srcObject = null;
-  if (document.pictureInPictureElement) document.exitPictureInPicture();
-}
-
-function wire(call) {
-  current = call;
-  call.on('stream', s => { if (current !== call) return; queueMicrotask(applyVolume); if (!live) notify('join', 'Вы соединились, твоя камера включена.'); live = true; $('them').srcObject = s; say('Вы вместе. Твоя камера включена.'); });
-  call.on('close', () => { if (current === call) { drop(); if (inRoom) waiting(); } });
-}
-
-function answer(call) {
-  drop(); wire(call); call.answer(stream);
-  setChat(peer.connect(call.peer));
-}
-
-function setChat(c) {
-  if (!c) return;
-  if (chat && chat !== c) chat.close();
-  chat = c;
-  const sync = () => { if (chat === c) { sendNick(); c.send({ us }); c.send({ board }); syncSounds(); } };
-  if (c.open) sync(); else c.on('open', sync);
-  c.on('data', d => {
-    if (chat !== c) return;
-    if (d && d.screen === 'off') return hideShared();
-    if (d && d.us) return mergeUs(d.us);
-    if (d && d.hello) return receiveNick(d.hello);
-    if (d && d.sticker) return receiveSticker(d.sticker);
-    if (d && d.image) return receiveImage(d.image);
-    if (d && d.sound) return receiveSound(d.sound);
-    if (d && d.lib) return receiveLib(d.lib);
-    if (d && d.addSound) return addShared(d.addSound);
-    if (d && d.delSound) return removeSound(d.delSound);
-    if (d && d.board) return mergeBoard(d.board);
-    if (typeof d !== 'string') return;
-    addMessage('Собеседник', d.slice(0, 1000)); beep(); notify('chat', d.slice(0, 200));
-  });
-  c.on('close', () => { if (chat === c) chat = null; });
-}
-
 // только textContent: чужой текст не должен стать разметкой
 function addMessage(who, text, node) {
   const own = who === 'Ты';
-  const label = own ? myNick || 'Ты' : peerNick();
+  const label = own ? myNick || tr('Ты') : tr(who);
   const line = document.createElement('p'), name = document.createElement('b');
   if (own) line.className = 'mine';
   name.textContent = label + ': ';
@@ -403,84 +494,248 @@ function addMessage(who, text, node) {
   toastTimer = setTimeout(() => $('toast').hidden = true, 6000);
 }
 
-// чат работает только когда вы оба в комнате
+// ----- участники (до 4 человек вместе с тобой) -----
+const MAX_OTHERS = 3;
+const peers = new Map(), introduced = new Set();
+const anyLive = () => [...peers.values()].some(p => p.live);
+const roomOf = code => rooms.find(r => r.code === code);
+const roomMembers = () => roomOf(friend)?.members || [];
+const isTrusted = code => code === friend || roomMembers().includes(code) || introduced.has(code) || isFriend(code);
+const targets = () => [...new Set([friend, ...roomMembers(), ...introduced])].filter(c => c && c !== id).slice(0, MAX_OTHERS);
+const waiting = () => say('Ты в комнате, камера включена. Ждём остальных: связь соединится сама.');
+const share = msg => { for (const p of peers.values()) if (p.chat && p.chat.open) p.chat.send(msg); };
+const sendTo = (p, msg) => { if (p.chat && p.chat.open) p.chat.send(msg); };
+let audioCtx = null;
+const audio = () => { if (!audioCtx) audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; };
+
+function getPeer(code) {
+  let p = peers.get(code);
+  if (p) return p;
+  if (peers.size >= MAX_OTHERS) return null;
+  p = { id: code, call: null, chat: null, live: false, dialAt: 0, screenOut: null, muted: false, hello: false };
+  const tile = document.createElement('div'); tile.className = 'tile';
+  p.video = document.createElement('video'); p.video.autoplay = true; p.video.playsInline = true;
+  p.video.ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : p.video.requestFullscreen();
+  p.tag = document.createElement('div'); p.tag.className = 'tag';
+  const ctl = document.createElement('div'); ctl.className = 'ctl';
+  p.muteBtn = document.createElement('button'); p.muteBtn.textContent = '🔈'; p.muteBtn.title = 'Заглушить';
+  p.slider = document.createElement('input'); p.slider.type = 'range'; p.slider.min = 0; p.slider.max = 300;
+  p.slider.value = load('tg-vol:' + code, load('tg-volume', 100));
+  p.percent = document.createElement('span');
+  p.muteBtn.onclick = () => { p.muted = !p.muted; applyVolume(p); };
+  p.slider.oninput = () => { save('tg-vol:' + code, Number(p.slider.value)); applyVolume(p); };
+  ctl.append(p.muteBtn, p.slider, p.percent);
+  tile.append(p.video, p.tag, ctl); p.tile = tile; tile.hidden = true; $('tiles').append(tile);
+  peers.set(code, p); showNames(); layoutTiles();
+  return p;
+}
+function removePeer(p) {
+  if (peers.get(p.id) !== p) return;
+  peers.delete(p.id);
+  if (p.boost) p.boost.source.disconnect(), p.boost.gain.disconnect();
+  if (p.meter) p.meter.source.disconnect();
+  if (p.screenOut) p.screenOut.close();
+  if (screenFrom === p.id) hideShared();
+  const { call, chat } = p; p.call = p.chat = null;
+  if (chat) chat.close();
+  if (call) call.close();
+  p.tile.remove(); layoutTiles();
+  if (!anyLive()) { stopShare(); if (inRoom) waiting(); }
+}
+const layoutTiles = () => $('tiles').dataset.count = [...peers.values()].filter(p => p.live).length;
+
+// разорвать все соединения, из комнаты не выходить
+function drop() { stopShare(); hideShared(); [...peers.values()].forEach(removePeer); }
+
+function leaveRoom() {
+  share({ bye: true }); inRoom = false; drop(); introduced.clear(); $('friend').disabled = false;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('me').srcObject = null;
+  if (document.pictureInPictureElement) document.exitPictureInPicture();
+}
+
+function wire(p, call) {
+  p.call = call;
+  call.on('stream', s => {
+    if (p.call !== call) return;
+    if (!p.live) notify('join', peerName(p.id) + ' в комнате, твоя камера включена.');
+    p.live = true; p.tile.hidden = false; p.video.srcObject = s; layoutTiles(); applyVolume(p); say('Вы вместе. Твоя камера включена.');
+    if (screenStream && !p.screenOut) shareTo(p);
+  });
+  call.on('close', () => { if (p.call === call) removePeer(p); });
+}
+
+function answer(call) {
+  const p = getPeer(call.peer);
+  if (!p) return call.close();
+  if (p.call) { const old = p.call; p.call = null; old.close(); }
+  wire(p, call); call.answer(stream);
+  setChat(p, peer.connect(p.id));
+}
+
+function setChat(p, c) {
+  if (!c) return;
+  if (p.chat && p.chat !== c) p.chat.close();
+  p.chat = c;
+  const sync = () => { if (p.chat === c) greet(p); };
+  if (c.open) sync(); else c.on('open', sync);
+  c.on('data', d => { if (p.chat === c) onData(p, d); });
+  c.on('close', () => { if (p.chat === c) p.chat = null; });
+}
+
+// новый участник: знакомимся и передаём, кто уже в комнате
+function greet(p) {
+  sendTo(p, profileMessage());
+  sendTo(p, { us }); sendTo(p, { board }); syncSounds(p);
+  if (entrySound) sendTo(p, { entry: entrySound });
+  const list = [...peers.keys()];
+  for (const other of peers.values()) sendTo(other, { peers: list.filter(c => c !== other.id) });
+}
+
+function onData(p, d) {
+  if (d && d.bye) { introduced.delete(p.id); return removePeer(p); }
+  if (d && d.screen === 'off') return screenFrom === p.id ? hideShared() : undefined;
+  if (d && d.us) return mergeUs(d.us);
+  if (d && d.peers) return meetPeers(d.peers);
+  if (d && d.profile) return receiveProfile(p.id, d.profile);
+  if (d && d.sticker) return receiveSticker(p.id, d.sticker);
+  if (d && d.image) return receiveImage(p.id, d.image);
+  if (d && d.gif) return receiveGif(p.id, d.gif);
+  if (d && d.entry) return receiveEntry(p, d.entry);
+  if (d && d.sound) return receiveSound(d.sound);
+  if (d && d.lib) return receiveLib(p, d.lib);
+  if (d && d.addSound) return addShared(d.addSound);
+  if (d && d.delSound) return removeSound(d.delSound);
+  if (d && d.board) return mergeBoard(d.board);
+  if (d && d.video) return receiveVideo(p.id, d.video);
+  if (d && d.wheel) return receiveWheel(p.id, d.wheel);
+  if (typeof d !== 'string') return;
+  addMessage(peerName(p.id), d.slice(0, 1000)); beep(); notify('chat', peerName(p.id) + ': ' + d.slice(0, 200));
+}
+
+function meetPeers(list) {
+  if (!inRoom || !Array.isArray(list)) return;
+  for (const code of list.slice(0, MAX_OTHERS)) if (/^v-[a-f0-9]{16}$/.test(code) && code !== id) introduced.add(code);
+}
+
+// чат работает только когда вы в комнате
 peer.on('connection', c => {
-  if (!inRoom || c.peer !== friend) return c.close();
-  setChat(c);
+  if (c.metadata === 'friend') return friendConnection(c);
+  if (!inRoom || !isTrusted(c.peer)) return c.close();
+  const p = getPeer(c.peer);
+  if (!p) return c.close();
+  setChat(p, c);
 });
 
 $('send').onsubmit = e => {
   e.preventDefault();
   const text = $('text').value.trim();
-  if (!text) return;
-  if (!chat || !chat.open) return say('Сообщение не отправлено: второго ещё нет в комнате.');
-  chat.send(text); addMessage('Ты', text); $('text').value = '';
+  if (!text || !canSend()) return;
+  share(text); addMessage('Ты', text); $('text').value = '';
 };
 
 // экран идёт отдельным соединением, камера продолжает передаваться
+let screenFrom = '';
 function stopShare() {
   if (!screenStream) return;
   screenStream.getTracks().forEach(t => t.stop());
   screenStream = null;
-  if (screenOut) screenOut.close();
-  screenOut = null;
-  if (chat && chat.open) chat.send({ screen: 'off' });
+  for (const p of peers.values()) { if (p.screenOut) p.screenOut.close(); p.screenOut = null; }
+  share({ screen: 'off' });
   $('screen').textContent = 'Показать экран';
+}
+function shareTo(p) {
+  p.screenOut = peer.call(p.id, screenStream, { metadata: 'screen' });
+  tuneShare(); setTimeout(tuneShare, 2000); // повторяем, когда соединение установится
 }
 
 function hideShared() {
-  const c = screenIn; screenIn = null;
+  const c = screenIn; screenIn = null; screenFrom = '';
   if (c) c.close();
-  $('shared').srcObject = null; $('shared').hidden = true;
+  $('shared').srcObject = null; $('shared').hidden = true; resetZoom();
   document.body.classList.remove('watching');
 }
 
 function watch(call) {
-  hideShared(); screenIn = call;
+  hideShared(); screenIn = call; screenFrom = call.peer;
   call.on('stream', s => {
     if (screenIn !== call) return;
-    $('shared').srcObject = s; $('shared').hidden = false;
-    $('shared').muted = false;
+    $('shared').srcObject = s; $('shared').hidden = false; $('shared').muted = false;
     // если браузер не даёт играть со звуком, показываем хотя бы картинку
     $('shared').play().catch(() => { $('shared').muted = true; $('shared').play().catch(() => {}); });
-    document.body.classList.add('watching');
+    document.body.classList.add('watching'); showView('call');
+    say(peerName(call.peer) + ' показывает экран. Колесо мыши приближает.');
   });
   call.answer();
 }
 
-$('screen').onclick = async () => {
-  if (screenStream) return stopShare();
-  if (sharing) return;
-  if (!live) return say('Экран можно показать, когда вы оба в комнате.');
+async function startShare() {
+  if (screenStream || sharing) return;
+  if (!anyLive()) return say('Экран можно показать, когда вы вместе в комнате.');
   sharing = true;
   try {
+    if (window.overlay && window.overlay.sources && !await chooseSource()) return;
     const shot = await navigator.mediaDevices.getDisplayMedia({
       video: videoLimits(),
       // без обработки голоса; restrictOwnAudio убирает из захвата звук самой программы
       audio: $('shareSound').checked && { echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true }
     });
-    if (!live) return shot.getTracks().forEach(t => t.stop());
+    if (!anyLive()) return shot.getTracks().forEach(t => t.stop());
     screenStream = shot;
-    const track = shot.getVideoTracks()[0];
-    track.onended = stopShare;
-    screenOut = peer.call(friend, shot, { metadata: 'screen' });
-    tuneShare(); setTimeout(tuneShare, 2000); // повторяем, когда соединение установится
+    shot.getVideoTracks()[0].onended = stopShare;
+    for (const p of peers.values()) if (p.live) shareTo(p);
     $('screen').textContent = 'Убрать экран';
   } catch (e) { say('Экран не показан: ' + e.name); }
   finally { sharing = false; }
-};
+}
+$('screen').onclick = () => screenStream ? stopShare() : startShare();
 
-// двойной щелчок по видео: на весь экран
+// выбор: весь монитор или одно окно
+async function chooseSource() {
+  const list = await window.overlay.sources();
+  if (!list.length) return true; // список не получен: показываем главный монитор
+  return new Promise(done => {
+    const box = document.createElement('div'); box.id = 'picksource'; box.className = 'modal';
+    const card = document.createElement('div'); card.className = 'card';
+    const title = document.createElement('h3'); title.textContent = 'Что показать?';
+    const grid = document.createElement('div'); grid.className = 'sources';
+    const finish = ok => { box.remove(); done(ok); };
+    for (const s of list) {
+      const b = document.createElement('button'), img = document.createElement('img'), name = document.createElement('span');
+      img.src = s.thumb; img.alt = ''; name.textContent = s.name; b.append(img, name);
+      b.onclick = async () => { await window.overlay.pickSource(s.id); finish(true); };
+      grid.append(b);
+    }
+    const cancel = document.createElement('button'); cancel.textContent = 'Отмена'; cancel.onclick = () => finish(false);
+    card.append(title, grid, cancel); box.append(card); document.body.append(box);
+  });
+}
+
+// чужую демонстрацию можно приблизить колесом и двигать мышью
+let zoom = 1, panX = 0, panY = 0, drag = null;
+function applyZoom() { $('shared').style.transform = `translate(${panX}px,${panY}px) scale(${zoom})`; }
+function resetZoom() { zoom = 1; panX = panY = 0; applyZoom(); }
+$('shared').addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.min(4, Math.max(1, zoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
+  if (zoom === 1) panX = panY = 0;
+  applyZoom();
+}, { passive: false });
+$('shared').onpointerdown = e => { if (zoom > 1) { drag = [e.clientX - panX, e.clientY - panY]; $('shared').setPointerCapture(e.pointerId); } };
+$('shared').onpointermove = e => { if (drag) { panX = e.clientX - drag[0]; panY = e.clientY - drag[1]; applyZoom(); } };
+$('shared').onpointerup = $('shared').onpointercancel = () => drag = null;
 $('sharedVolume').onpointerdown = () => { $('shared').muted = false; };
-for (const v of [$('them'), $('shared')]) v.ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen();
+$('shared').ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : $('shared').requestFullscreen();
 
 function hidePrompt() { pending = null; $('incoming').hidden = true; }
 
-function dial() {
-  if (!inRoom || current || !peer.open) return;
-  dialAt = Date.now();
-  const call = peer.call(friend, stream);
-  if (call) wire(call);
+function dial(code) {
+  if (!inRoom || !peer.open) return;
+  const p = getPeer(code);
+  if (!p || p.call) return;
+  p.dialAt = Date.now();
+  const call = peer.call(code, stream, { metadata: { nick: myNick } });
+  if (call) wire(p, call);
 }
 
 async function enterRoom() {
@@ -494,19 +749,21 @@ async function enterRoom() {
   saveFriend(code);
   inRoom = true; $('friend').disabled = true; waiting();
   const call = pending; hidePrompt();
-  if (call && call.peer === friend) answer(call); else dial();
+  if (call && isTrusted(call.peer)) answer(call);
+  targets().forEach(dial);
 }
 
-// пока мы в комнате и не соединились, пробуем снова
+// пока мы в комнате, пробуем дозвониться до тех, кого ещё нет
 setInterval(() => {
   if (pending && Date.now() - pendingAt > 15000) hidePrompt();
-  if (!inRoom || live) return;
-  if (current && Date.now() - dialAt > 10000) drop();
-  dial();
+  if (!inRoom) return;
+  for (const p of peers.values()) if (!p.live && Date.now() - p.dialAt > 10000) removePeer(p);
+  targets().forEach(dial);
 }, 2000);
 
 // уведомление: в приложении через значок у часов, в браузере обычное
 function notify(kind, text) {
+  text = tr(text);
   if (window.overlay) return window.overlay.notify(kind, text);
   if (window.Notification && Notification.permission === 'granted' && !document.hasFocus())
     new Notification('TOGETHER', { body: text, tag: kind });
@@ -526,24 +783,42 @@ $('call').onclick = () => {
 };
 
 peer.on('call', call => {
-  if (call.metadata === 'screen') return inRoom && call.peer === friend ? watch(call) : call.close();
+  if (call.metadata === 'screen') return inRoom && peers.has(call.peer) ? watch(call) : call.close();
   if (inRoom) {
-    if (call.peer !== friend) return call.close();
-    // оба позвонили одновременно: остаётся только один вызов
-    if (current && !live && id < friend && Date.now() - dialAt < 4000) return call.close();
-    return answer(call);
+    if (isTrusted(call.peer)) {
+      const p = peers.get(call.peer);
+      // оба позвонили одновременно: остаётся только один вызов
+      if (p && p.call && !p.live && id < call.peer && Date.now() - p.dialAt < 4000) return call.close();
+      return answer(call);
+    }
+    // незнакомый просится в комнату: впускаем только по кнопке
+    if (Date.now() < quietUntil || (pending && pending.peer !== call.peer)) return call.close();
+    if (!pending) { beep(); notify('call', 'Кто-то просится в комнату.'); showView('call'); }
+    pending = call; pendingAt = Date.now();
+    askText(true);
+    $('who').textContent = '(' + (profileOf(call.peer).nick || cleanNick(call.metadata?.nick) || call.peer) + ')';
+    $('incoming').hidden = false;
+    return;
   }
   // не в комнате: камера не включается без твоего нажатия
   if (Date.now() < quietUntil || (pending && pending.peer !== call.peer)) return call.close();
   if (!pending) { beep(); notify('call', 'Тебе звонят! Открой TOGETHER, чтобы зайти в комнату.'); }
-  pending = call; pendingAt = Date.now();
+  pending = call; pendingAt = Date.now(); askText(false);
   const known = rooms.find(r => r.code === call.peer);
-  $('who').textContent = call.peer === friend ? '' : known ? '(сервер: ' + known.name + ')' : '(новый код: ' + call.peer + ')';
+  $('who').textContent = isFriend(call.peer) ? '(' + peerName(call.peer) + ')' : call.peer === friend ? '' : known ? '(сервер: ' + known.name + ')' : '(новый код: ' + call.peer + ')';
   $('incoming').hidden = false;
 });
 
+function askText(inside) {
+  $('incoming').querySelector('b').firstChild.textContent = inside ? 'Хочет войти в твою комнату: ' : 'Тебя ждут в комнате! ';
+  $('accept').textContent = inside ? 'Впустить' : 'Войти (включит мою камеру)';
+}
 $('accept').onclick = () => {
   if (!pending) return;
+  if (inRoom) {
+    if (peers.size >= MAX_OTHERS && !peers.has(pending.peer)) return say('В комнате уже 4 человека.');
+    const call = pending; hidePrompt(); introduced.add(call.peer); return answer(call);
+  }
   $('friend').value = pending.peer;
   enterRoom();
 };
@@ -559,7 +834,8 @@ $('end').onclick = () => { leaveRoom(); say('Ты вышел из комнаты
 $('copy').onclick = () => navigator.clipboard.writeText(id).then(() => say('Код скопирован.'));
 $('pip').onclick = () => {
   if (window.overlay) return window.overlay.toggle();
-  const video = $('shared').srcObject ? $('shared') : $('them').srcObject ? $('them') : $('me');
+  const other = [...peers.values()].find(p => p.video.srcObject);
+  const video = $('shared').srcObject ? $('shared') : other ? other.video : $('me');
   if (!video.srcObject) return say('Сначала нажми «Проверить камеру» или войди в комнату.');
   video.requestPictureInPicture().catch(e => say('Не получилось открыть окно: ' + e.name));
 };
@@ -595,7 +871,6 @@ document.addEventListener('keydown', e => {
 const load = (key, def) => { try { return JSON.parse(localStorage.getItem(key)) || def; } catch (e) { return def; } };
 const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { say('Память программы переполнена: очисти доску.'); } };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const share = msg => { if (chat && chat.open) chat.send(msg); };
 
 const key = base => friend ? base + ':' + friend : base;
 const emptyUs = () => ({ since: { v: '', t: 0 }, meet: { v: '', t: 0 }, events: {} });
@@ -630,7 +905,7 @@ function renderUs() {
       if (next < now) next = new Date(now.getFullYear() + 1, d.getMonth(), d.getDate());
       when += between(now, next) ? ', годовщина через ' + between(now, next) + ' дн.' : ', сегодня годовщина 🎉';
     }
-    li.append(`${d.toLocaleDateString('ru')} · ${e.text} (${when}) `);
+    li.append(`${d.toLocaleDateString(lang)} · ${e.text} (${when}) `);
     del.textContent = '✕';
     del.onclick = () => { us.events[key] = { ...e, del: true, t: Date.now() }; changed(); };
     li.append(del);
@@ -880,17 +1155,17 @@ async function addShared(s) {
 }
 
 // при соединении: говорим, что у нас есть, а собеседник присылает недостающее
-async function syncSounds() {
+async function syncSounds(p) {
   await openDb;
-  share({ lib: { have: (await roomSounds()).map(s => s.id), gone: load(goneKey(), []) } });
+  sendTo(p, { lib: { have: (await roomSounds()).map(s => s.id), gone: load(goneKey(), []) } });
 }
-async function receiveLib(lib) {
+async function receiveLib(p, lib) {
   if (!lib || !Array.isArray(lib.have) || !Array.isArray(lib.gone)) return;
   await openDb;
   lib.gone.slice(0, 500).forEach(removeSound);
   const skip = new Set([...lib.have, ...lib.gone, ...load(goneKey(), [])]);
   for (const s of await roomSounds())
-    if (!skip.has(s.id)) share({ addSound: { id: s.id, name: s.name, type: s.type, data: s.data } });
+    if (!skip.has(s.id)) sendTo(p, { addSound: { id: s.id, name: s.name, type: s.type, data: s.data } });
 }
 
 // убираем прежние базовые звуки и привязываем свои старые к текущему серверу
@@ -921,28 +1196,124 @@ $('soundFile').onchange = async () => {
   $('soundFile').value = '';
 };
 
-// ----- громкость собеседника: до 100% обычная, выше — с усилением -----
-let boost = null, boostFor = null;
-function applyVolume() {
-  const v = Number($('peerVolume').value) / 100, src = $('them').srcObject;
-  $('peerVolumeText').textContent = Math.round(v * 100) + '%';
-  if (boost && (v <= 1 || boostFor !== src)) { boost.ctx.close(); boost = boostFor = null; }
+// ----- громкость каждого: до 100% обычная, выше — с усилением -----
+function applyVolume(p) {
+  const v = p.muted ? 0 : Number(p.slider.value) / 100, src = p.video.srcObject;
+  p.percent.textContent = Math.round(Number(p.slider.value)) + '%';
+  p.muteBtn.textContent = p.muted ? '🔇' : '🔈';
+  if (p.boost && (v <= 1 || p.boost.src !== src)) { p.boost.source.disconnect(); p.boost.gain.disconnect(); p.boost = null; }
   if (v > 1 && src && src.getAudioTracks().length) {
-    if (!boost) {
-      const ctx = new AudioContext(), gain = ctx.createGain(), limit = ctx.createDynamicsCompressor();
-      ctx.createMediaStreamSource(src).connect(gain).connect(limit).connect(ctx.destination);
-      boost = { ctx, gain }; boostFor = src;
+    if (!p.boost) {
+      const ctx = audio(), source = ctx.createMediaStreamSource(src), gain = ctx.createGain(), limit = ctx.createDynamicsCompressor();
+      source.connect(gain).connect(limit).connect(ctx.destination);
+      p.boost = { source, gain, src };
     }
-    boost.gain.gain.value = v;
-    $('them').muted = true;
+    p.boost.gain.gain.value = v;
+    p.video.muted = true;
   } else {
-    $('them').muted = false;
-    $('them').volume = Math.min(v, 1);
+    p.video.muted = false;
+    p.video.volume = Math.min(v, 1);
   }
 }
-$('peerVolume').value = load('tg-volume', 100);
-$('peerVolume').oninput = () => { save('tg-volume', Number($('peerVolume').value)); applyVolume(); };
-applyVolume();
+
+// ----- кто говорит -----
+function loudness(holder, src) {
+  if (holder.meter && holder.meter.src !== src) { holder.meter.source.disconnect(); holder.meter = null; }
+  if (!src || !src.getAudioTracks().length) return 0;
+  if (!holder.meter) {
+    const ctx = audio(), node = ctx.createAnalyser(), source = ctx.createMediaStreamSource(src);
+    node.fftSize = 1024; source.connect(node);
+    holder.meter = { source, node, src, data: new Float32Array(node.fftSize) };
+  }
+  const m = holder.meter;
+  m.node.getFloatTimeDomainData(m.data);
+  return Math.min(100, Math.sqrt(m.data.reduce((a, x) => a + x * x, 0) / m.data.length) * 400);
+}
+const meHolder = {};
+let gateAt = 0;
+setInterval(() => {
+  for (const p of peers.values()) {
+    if (loudness(p, p.video.srcObject) > 6) p.loudAt = Date.now();
+    p.tile.classList.toggle('speaking', Date.now() - (p.loudAt || 0) < 400);
+  }
+  const track = stream && stream.getAudioTracks()[0];
+  if (meHolder.track !== track) { meHolder.track = track; meHolder.src = track ? new MediaStream([track]) : null; }
+  const level = loudness(meHolder, meHolder.src);
+  $('level').value = level;
+  $('me').classList.toggle('speaking', !!track && track.enabled && level > 6);
+  if (level >= Number($('threshold').value)) gateAt = Date.now();
+  // в фоновой вкладке браузера таймеры медленные, поэтому там не глушим
+  setSending($('noise').value !== 'strong' || Date.now() - gateAt < 500 || (!window.overlay && document.hidden));
+}, 80);
+
+// «сильный» режим: пока ты молчишь, звук не отправляется
+async function setSending(on) {
+  for (const p of peers.values()) {
+    const sender = p.call?.peerConnection?.getSenders().find(x => x.track?.kind === 'audio');
+    if (!sender) continue;
+    const q = sender.getParameters();
+    if (!q.encodings?.length || q.encodings[0].active === on) continue;
+    q.encodings[0].active = on;
+    try { await sender.setParameters(q); } catch (e) {}
+  }
+}
+// заменить камеру или микрофон у всех участников
+async function swapTrack(old, track) {
+  for (const p of peers.values()) {
+    const sender = p.call?.peerConnection?.getSenders().find(x => x.track === old);
+    if (sender) await sender.replaceTrack(track);
+  }
+}
+
+// ----- рация: микрофон работает, только пока держишь кнопку -----
+let talking = false;
+const ptt = () => $('ptt').checked;
+function applyTalk() {
+  $('talk').hidden = !ptt();
+  const t = stream && stream.getAudioTracks()[0];
+  if (t && ptt()) t.enabled = talking;
+  $('talk').classList.toggle('on', talking);
+}
+$('ptt').checked = load('tg-ptt', false);
+$('ptt').onchange = () => {
+  save('tg-ptt', $('ptt').checked);
+  const t = stream && stream.getAudioTracks()[0];
+  if (t && !ptt()) t.enabled = true;
+  applyTalk();
+};
+$('talk').onpointerdown = e => { $('talk').setPointerCapture(e.pointerId); talking = true; applyTalk(); };
+$('talk').onpointerup = $('talk').onpointercancel = () => { talking = false; applyTalk(); };
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || !ptt() || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  e.preventDefault(); talking = true; applyTalk();
+});
+document.addEventListener('keyup', e => { if (e.code === 'Space' && talking) { talking = false; applyTalk(); } });
+window.addEventListener('blur', () => { talking = false; applyTalk(); });
+applyTalk();
+
+// ----- звук на вход: играет у остальных, когда ты заходишь -----
+let entrySound = load('tg-entry', null);
+const heard = new Map();
+function showEntry() { $('entryName').textContent = entrySound ? entrySound.name : 'не выбран'; $('entryClear').hidden = !entrySound; }
+$('entryPick').onclick = () => $('entryFile').click();
+$('entryFile').onchange = async () => {
+  const f = $('entryFile').files[0];
+  $('entryFile').value = '';
+  if (!f) return;
+  if (!f.type.startsWith('audio/') || f.size > 500000) return say('Нужен аудиофайл до 500 КБ.');
+  const reader = new FileReader();
+  reader.onload = () => { entrySound = { name: f.name.slice(0, 40), data: reader.result }; save('tg-entry', entrySound); showEntry(); share({ entry: entrySound }); };
+  reader.readAsDataURL(f);
+};
+$('entryClear').onclick = () => { entrySound = null; localStorage.removeItem('tg-entry'); showEntry(); };
+function receiveEntry(p, v) {
+  if ($('deaf').checked || !v || typeof v.data !== 'string' || !v.data.startsWith('data:audio/') || v.data.length > 700000) return;
+  if (Date.now() - (heard.get(p.id) || 0) < 60000) return;
+  heard.set(p.id, Date.now());
+  const a = new Audio(v.data); a.volume = Number($('volume').value) / 100;
+  a.play().catch(() => {}); setTimeout(() => a.pause(), 6000);
+}
+showEntry();
 
 // ----- шумоподавление -----
 $('noise').value = load('tg-noise', 'normal');
@@ -960,38 +1331,9 @@ $('noise').onchange = async () => {
     if (stream !== mine) return track.stop();
     track.enabled = old.enabled;
     stream.removeTrack(old); stream.addTrack(track);
-    const sender = current?.peerConnection?.getSenders().find(x => x.track === old);
-    if (sender) await sender.replaceTrack(track);
+    await swapTrack(old, track); applyTalk();
   } catch (e) { say('Не получилось переключить микрофон.'); }
 };
-
-// «сильный» режим: пока ты молчишь, звук не отправляется
-let meter = null, meterFor = null, loudAt = 0;
-async function setSending(on) {
-  const sender = current?.peerConnection?.getSenders().find(x => x.track?.kind === 'audio');
-  if (!sender) return;
-  const p = sender.getParameters();
-  if (!p.encodings?.length || p.encodings[0].active === on) return;
-  p.encodings[0].active = on;
-  try { await sender.setParameters(p); } catch (e) {}
-}
-setInterval(() => {
-  const track = stream && stream.getAudioTracks()[0];
-  if (meter && meterFor !== track) { meter.ctx.close(); meter = meterFor = null; }
-  if (!track || $('noise').value !== 'strong') { $('level').value = 0; return setSending(true); }
-  if (!meter) {
-    const ctx = new AudioContext(), node = ctx.createAnalyser();
-    node.fftSize = 1024;
-    ctx.createMediaStreamSource(new MediaStream([track])).connect(node);
-    meter = { ctx, node, data: new Float32Array(node.fftSize) }; meterFor = track;
-  }
-  meter.node.getFloatTimeDomainData(meter.data);
-  const level = Math.min(100, Math.sqrt(meter.data.reduce((a, x) => a + x * x, 0) / meter.data.length) * 400);
-  $('level').value = level;
-  if (level >= Number($('threshold').value)) loudAt = Date.now();
-  // в фоновой вкладке браузера таймеры медленные, поэтому там не глушим
-  setSending(Date.now() - loudAt < 500 || (!window.overlay && document.hidden));
-}, 40);
 
 // ----- качество и звук демонстрации -----
 const QUALITY = {
@@ -1009,13 +1351,15 @@ async function tuneShare() {
   const q = quality();
   track.contentHint = q.hint;
   try { await track.applyConstraints(videoLimits()); } catch (e) {}
-  const sender = screenOut?.peerConnection?.getSenders().find(x => x.track === track);
-  if (!sender) return;
-  const p = sender.getParameters();
-  if (!p.encodings?.length) return;
-  p.encodings[0].maxBitrate = q.bitrate;
-  p.encodings[0].maxFramerate = q.fps;
-  try { await sender.setParameters(p); } catch (e) {}
+  for (const one of peers.values()) {
+    const sender = one.screenOut?.peerConnection?.getSenders().find(x => x.track === track);
+    if (!sender) continue;
+    const p = sender.getParameters();
+    if (!p.encodings?.length) continue;
+    p.encodings[0].maxBitrate = q.bitrate / Math.max(1, peers.size);
+    p.encodings[0].maxFramerate = q.fps;
+    try { await sender.setParameters(p); } catch (e) {}
+  }
 }
 $('quality').value = load('tg-quality', 'medium');
 $('quality').onchange = () => { save('tg-quality', $('quality').value); tuneShare(); };
@@ -1127,7 +1471,7 @@ $('check').onclick = async () => {
 
 renderUs(); redraw(); setInterval(tick, 1000);
 // ===== раскладка: серверы слева, разделы, основная область =====
-const VIEWS = [['call', '🔊', 'Звонок'], ['chat', '💬', 'Чат'], ['us', '💜', 'Наше время'], ['board', '🎨', 'Доска'], ['settings', '⚙️', 'Настройки']];
+const VIEWS = [['call', '🔊', 'Звонок'], ['chat', '💬', 'Чат'], ['friends', '👥', 'Друзья'], ['video', '📺', 'YouTube'], ['wheel', '🎡', 'Колесо'], ['us', '💜', 'Наше время'], ['board', '🎨', 'Доска'], ['settings', '⚙️', 'Настройки']];
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 let currentView = 'call';
 
@@ -1135,11 +1479,12 @@ let currentView = 'call';
   const main = document.querySelector('main');
   const row = key => $(key).closest('.row');
   const parts = {
-    call: [$('incoming'), $('call'), $('stage'), $('watchRow'), row('peerVolume')],
+    call: [$('incoming'), $('call'), $('stage'), $('watchRow'), row('talk')],
+    friends: [$('pageFriends')], video: [$('pageVideo')], wheel: [$('pageWheel')],
     chat: [$('log'), $('send')],
     us: [$('together').closest('details')],
     board: [$('board').closest('details')],
-    settings: [$('codes'), row('noise'), $('gateRow'), row('quality'), $('check').closest('details')]
+    settings: [$('codes'), row('ptt'), row('entryPick'), row('noise'), $('gateRow'), row('quality'), $('check').closest('details')]
   };
   const head = el('header');
   const title = el('b'); title.id = 'viewTitle';
@@ -1166,6 +1511,7 @@ function showView(name) {
     $('tab-' + key).classList.toggle('active', key === name);
     if (key === name) $('viewTitle').textContent = text;
   }
+  if (name === 'video') $('tab-video').querySelector('em').textContent = '';
   if (name === 'chat') { $('tab-chat').querySelector('em').textContent = ''; $('log').scrollTop = $('log').scrollHeight; }
   window.scrollTo(0, 0);
 }
@@ -1195,33 +1541,13 @@ new MutationObserver(list => {
 // подсказки у круглых кнопок
 setInterval(() => $('dock').querySelectorAll('button').forEach(b => b.title = b.textContent), 300);
 showView(friend ? 'call' : 'settings');
+$('stopShare').onclick = () => stopShare();
 
 // ===== ники =====
 const cleanNick = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 20) : '';
 let myNick = cleanNick(load('tg-nick', ''));
-const peerNick = () => cleanNick(load(key('tg-peernick'), '')) || 'Собеседник';
-const sendNick = () => { if (myNick) share({ hello: myNick }); };
-
-function showNames() {
-  $('peerName').textContent = peerNick();
-  $('peerTag').textContent = peerNick();
-  $('nick').value = myNick;
-}
-function setNick(v) {
-  const nick = cleanNick(v);
-  if (!nick) return false;
-  myNick = nick; save('tg-nick', nick); sendNick(); showNames();
-  return true;
-}
-function receiveNick(v) {
-  if (cleanNick(v)) { save(key('tg-peernick'), cleanNick(v)); showNames(); }
-}
-$('nick').onchange = () => { if (!setNick($('nick').value)) showNames(); };
 $('register').onsubmit = e => { e.preventDefault(); if (setNick($('regNick').value)) $('welcome').hidden = true; };
 $('welcome').hidden = !!myNick;
-new MutationObserver(showNames).observe($('roomTitle'), { childList: true });
-showNames();
-
 // ===== эмодзи, стикеры, гифки =====
 const IMAGE_TYPES = ['image/gif', 'image/png', 'image/jpeg', 'image/webp'];
 const EMOJI = [...'😀😂🤣😊😍🥰😘😜🤪😎🥺😢😭😡🤯😴🤔🙄😏🤗👍👎👏🙏💪🤝👀💋💜💔🔥✨🎉🎮🍕🍫🐱🐶🌚🌹💀🤡👻🫶🥳😇'];
@@ -1238,28 +1564,28 @@ function imageNode(data, type) {
   return img;
 }
 const canSend = () => {
-  if (chat && chat.open) return true;
-  say('Не отправлено: второго ещё нет в комнате.');
+  if ([...peers.values()].some(p => p.chat && p.chat.open)) return true;
+  say('Не отправлено: в комнате пока никого, кроме тебя.');
   return false;
 };
 function sendSticker(emoji) {
   if (!canSend()) return;
-  chat.send({ sticker: emoji }); textWith('Ты', stickerNode(emoji));
+  share({ sticker: emoji }); textWith('Ты', stickerNode(emoji));
 }
 async function sendImage(file) {
   if (!IMAGE_TYPES.includes(file.type) || file.size > 2000000) return say('Нужна картинка или гифка до 2 МБ.');
   if (!canSend()) return;
   const data = await file.arrayBuffer();
   if (!canSend()) return;
-  chat.send({ image: { type: file.type, data } });
+  share({ image: { type: file.type, data } });
   textWith('Ты', imageNode(data, file.type));
 }
-function receiveSticker(v) {
-  if (typeof v === 'string' && v.length <= 8) { textWith('Собеседник', stickerNode(v)); beep(); notify('chat', 'Тебе прислали стикер'); }
+function receiveSticker(code, v) {
+  if (typeof v === 'string' && v.length <= 8) { textWith(peerName(code), stickerNode(v)); beep(); notify('chat', peerName(code) + ': стикер'); }
 }
-function receiveImage(m) {
+function receiveImage(code, m) {
   if (!m || !IMAGE_TYPES.includes(m.type) || !(m.data instanceof ArrayBuffer || ArrayBuffer.isView(m.data)) || m.data.byteLength > 2000000) return;
-  textWith('Собеседник', imageNode(m.data, m.type)); beep(); notify('chat', 'Тебе прислали картинку');
+  textWith(peerName(code), imageNode(m.data, m.type)); beep(); notify('chat', peerName(code) + ': картинка');
 }
 
 function renderPicker(tab) {
@@ -1268,6 +1594,13 @@ function renderPicker(tab) {
   const button = (text, run) => { const b = el('button', '', text); b.type = 'button'; b.onclick = run; return b; };
   if (tab === 'emoji') grid.replaceChildren(...EMOJI.map(e => button(e, () => { $('text').value += e; $('text').focus(); })));
   if (tab === 'stickers') grid.replaceChildren(...STICKERS.map(e => button(e, () => sendSticker(e))));
+  if (tab === 'search') {
+    const form = el('form', 'gifsearch'), input = el('input'), go = el('button', '', 'Найти'), found = el('div', 'found');
+    input.placeholder = 'Поиск в KLIPY'; input.maxLength = 50;
+    form.append(input, go, el('small', '', 'Powered by KLIPY'));
+    form.onsubmit = e => { e.preventDefault(); searchGifs(input.value.trim(), found); };
+    grid.replaceChildren(form, found); searchGifs('', found);
+  }
   if (tab === 'gifs') {
     const add = button('+ Добавить', () => $('gifFile').click());
     grid.replaceChildren(add, ...mine.map((src, i) => {
@@ -1284,7 +1617,7 @@ function renderPicker(tab) {
 (() => {
   const picker = el('div'); picker.id = 'picker'; picker.hidden = true;
   const tabs = el('nav'), grid = el('div'); grid.id = 'grid';
-  for (const [tab, label] of [['emoji', '😊 Эмодзи'], ['stickers', '🧸 Стикеры'], ['gifs', '🖼️ Гифки и картинки']]) {
+  for (const [tab, label] of [['emoji', '😊 Эмодзи'], ['stickers', '🧸 Стикеры'], ['search', '🔎 Поиск GIF'], ['gifs', '🖼️ Мои картинки']]) {
     const b = el('button', '', label); b.type = 'button'; b.dataset.tab = tab; b.onclick = () => renderPicker(tab);
     tabs.append(b);
   }
@@ -1318,16 +1651,296 @@ $('text').addEventListener('paste', e => {
 });
 
 
+
+// ===== профили =====
+const STATUSES = ['', '🎮 катаю', '🟢 свободен', '😴 сплю', '🍕 ем', '📚 занят', '🚶 отошёл'];
+let avatar = load('tg-avatar', '');
+const cleanText = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
+const goodAvatar = v => typeof v === 'string' && v.startsWith('data:image/jpeg;base64,') && v.length < 60000;
+const myProfile = () => ({ nick: myNick, status: $('myStatus').value, game: cleanText($('myGame').value, 30), avatar });
+const profileMessage = () => ({ profile: myProfile() });
+const profiles = load('tg-profiles', {});
+const profileOf = code => profiles[code] || {};
+function peerName(code) { return profileOf(code).nick || roomOf(code)?.name || 'Собеседник'; }
+function receiveProfile(code, v) {
+  if (!v || typeof v !== 'object') return;
+  profiles[code] = { nick: cleanNick(v.nick), status: cleanText(v.status, 20), game: cleanText(v.game, 30), avatar: goodAvatar(v.avatar) ? v.avatar : '' };
+  save('tg-profiles', profiles); showNames(); renderFriends();
+}
+function avatarNode(p, name) {
+  const n = document.createElement('span'); n.className = 'ava';
+  if (p.avatar) { const i = document.createElement('img'); i.src = p.avatar; i.alt = ''; n.append(i); }
+  else n.textContent = [...(name || '?')][0].toUpperCase();
+  return n;
+}
+function showNames() {
+  for (const p of peers.values()) {
+    const info = profileOf(p.id), name = peerName(p.id);
+    const text = document.createElement('span');
+    text.textContent = [name, info.status && tr(info.status), info.game].filter(Boolean).join(' · ');
+    p.tag.replaceChildren(avatarNode(info, name), text);
+  }
+  $('nick').value = myNick;
+  $('myAvatar').replaceChildren(avatarNode({ avatar }, myNick));
+}
+function profileChanged() { share(profileMessage()); friendsBroadcast(profileMessage()); showNames(); }
+function setNick(v) {
+  const nick = cleanNick(v);
+  if (!nick) return false;
+  myNick = nick; save('tg-nick', nick); profileChanged();
+  return true;
+}
+$('myStatus').replaceChildren(...STATUSES.map(s => new Option(s || 'без статуса', s)));
+$('myStatus').value = load('tg-status', '');
+$('myGame').value = load('tg-game', '');
+$('myStatus').onchange = () => { save('tg-status', $('myStatus').value); profileChanged(); };
+$('myGame').onchange = () => { save('tg-game', $('myGame').value); profileChanged(); };
+$('avatarPick').onclick = () => $('avatarFile').click();
+$('avatarFile').onchange = async () => {
+  const f = $('avatarFile').files[0]; $('avatarFile').value = '';
+  if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f), side = Math.min(bmp.width, bmp.height);
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    c.getContext('2d').drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 96, 96);
+    avatar = c.toDataURL('image/jpeg', 0.8); save('tg-avatar', avatar); profileChanged();
+  } catch (e) { say('Не получилось открыть картинку.'); }
+};
+$('nick').onchange = () => { if (!setNick($('nick').value)) showNames(); };
+
+// ===== друзья =====
+let friends = load('tg-friends', []);          // [{code}]
+const links = new Map(), requests = new Map(); // соединения и входящие заявки
+const wanted = new Set(load('tg-wanted', [])); // кому мы отправили заявку
+function isFriend(code) { return friends.some(f => f.code === code); }
+const saveFriends = () => { save('tg-friends', friends); save('tg-wanted', [...wanted]); };
+function friendsBroadcast(msg) { for (const [code, c] of links) if (c.open && isFriend(code)) c.send(msg); }
+function accept(code) {
+  if (!isFriend(code)) friends.push({ code });
+  wanted.delete(code); requests.delete(code); saveFriends(); renderFriends();
+}
+function friendConnection(c) {
+  const code = c.peer;
+  if (!/^v-[a-f0-9]{16}$/.test(code)) return c.close();
+  c.on('open', () => {
+    links.set(code, c);
+    if (isFriend(code)) c.send(profileMessage());
+    else if (wanted.has(code)) c.send({ request: myProfile() });
+    renderFriends();
+  });
+  c.on('data', d => {
+    if (!d || typeof d !== 'object') return;
+    if (d.request) {
+      receiveProfile(code, d.request);
+      // мы сами звали этого человека: заявка взаимная
+      if (wanted.has(code) || isFriend(code)) { accept(code); c.send({ accepted: myProfile() }); return; }
+      if (requests.size < 10 && !requests.has(code)) { requests.set(code, true); beep(); notify('chat', peerName(code) + ' хочет в друзья'); }
+      return renderFriends();
+    }
+    if (d.accepted && wanted.has(code)) { accept(code); receiveProfile(code, d.accepted); return c.send(profileMessage()); }
+    if (d.profile && isFriend(code)) return receiveProfile(code, d.profile);
+  });
+  const gone = () => { if (links.get(code) === c) { links.delete(code); renderFriends(); } };
+  c.on('close', gone); c.on('error', gone);
+}
+function reachFriends() {
+  if (!peer.open) return;
+  for (const code of [...friends.map(f => f.code), ...wanted]) {
+    const old = links.get(code);
+    if (old && (old.open || Date.now() - old.since < 15000)) continue;
+    if (old) old.close();
+    const c = peer.connect(code, { metadata: 'friend' });
+    if (!c) continue;
+    c.since = Date.now(); links.set(code, c); friendConnection(c);
+  }
+}
+setInterval(reachFriends, 8000);
+peer.on('open', reachFriends);
+
+function friendRow(code, buttons, note) {
+  const info = profileOf(code), row = document.createElement('div'), text = document.createElement('div');
+  row.className = 'friend';
+  const name = info.nick || code.slice(0, 8) + '…';
+  const b = document.createElement('b'), small = document.createElement('small');
+  b.textContent = name; small.textContent = note; text.append(b, small);
+  row.append(avatarNode(info, name), text, ...buttons.map(([label, run]) => { const x = document.createElement('button'); x.textContent = label; x.onclick = run; return x; }));
+  return row;
+}
+async function invite(code) {
+  if (!inRoom) {
+    // своей комнаты ещё нет: заводим сервер с этим другом
+    addRoom(code, peerName(code)); pickRoom(code); showView('call');
+    return enterRoom();
+  }
+  if (peers.size >= MAX_OTHERS && !peers.has(code)) return say('В комнате уже 4 человека.');
+  if (code !== friend) introduced.add(code);
+  dial(code); showView('call');
+}
+function renderFriends() {
+  const list = [];
+  for (const code of requests.keys()) list.push(friendRow(code, [
+    ['Принять', () => { accept(code); links.get(code)?.send({ accepted: myProfile() }); }],
+    ['Отклонить', () => { requests.delete(code); renderFriends(); }]], 'хочет в друзья'));
+  for (const f of friends) {
+    const online = links.get(f.code)?.open, info = profileOf(f.code);
+    list.push(friendRow(f.code, [
+      ...(online ? [['Позвать', () => invite(f.code)]] : []),
+      ['✕', () => { if (!confirm('Убрать из друзей?')) return; friends = friends.filter(x => x !== f); links.get(f.code)?.close(); saveFriends(); renderFriends(); }]],
+      online ? [tr('в сети'), info.status && tr(info.status), info.game].filter(Boolean).join(' · ') : 'не в сети'));
+  }
+  for (const code of wanted) list.push(friendRow(code, [['✕', () => { wanted.delete(code); saveFriends(); renderFriends(); }]], 'заявка отправлена, ждём ответа'));
+  if (!list.length) list.push(Object.assign(document.createElement('p'), { textContent: 'Пока никого. Обменяйтесь кодами и добавь друга.' }));
+  $('friendList').replaceChildren(...list);
+  const em = $('tab-friends')?.querySelector('em');
+  if (em) em.textContent = requests.size || '';
+}
+$('addFriend').onsubmit = e => {
+  e.preventDefault();
+  const code = $('friendCode').value.trim();
+  if (!/^v-[a-f0-9]{16}$/.test(code) || code === id) return say('Вставь код друга, он начинается с v-.');
+  $('friendCode').value = '';
+  if (requests.has(code)) { accept(code); links.get(code)?.send({ accepted: myProfile() }); return; }
+  if (!isFriend(code)) { wanted.add(code); saveFriends(); links.get(code)?.close(); links.delete(code); reachFriends(); }
+  renderFriends();
+};
+$('copyMine').onclick = () => navigator.clipboard.writeText(id).then(() => say('Код скопирован.'));
+
+// ===== поиск гифок (сервис KLIPY) =====
+const KLIPY = 'ljgzgDNVsIVljCKORVTFa9oCietmihtkPFivqPdeAO9Goc9HakJ0TUwllocwCd7e';
+const goodGif = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname.endsWith('.klipy.com'); } catch (e) { return false; } };
+function gifNode(url) {
+  const img = document.createElement('img'); img.className = 'chatimg'; img.src = url; img.alt = 'GIF';
+  img.onload = () => $('log').scrollTop = $('log').scrollHeight;
+  img.onclick = () => img.classList.toggle('large');
+  return img;
+}
+function sendGif(url) { if (!canSend()) return; share({ gif: url }); addMessage('Ты', '', gifNode(url)); }
+function receiveGif(code, url) {
+  if (typeof url !== 'string' || !goodGif(url)) return;
+  addMessage(peerName(code), '', gifNode(url)); beep(); notify('chat', peerName(code) + ': GIF');
+}
+let gifAsk = 0;
+async function searchGifs(q, box) {
+  const ask = ++gifAsk;
+  const note = text => box.replaceChildren(Object.assign(document.createElement('small'), { textContent: text }));
+  note('Ищу…');
+  try {
+    const url = `https://api.klipy.com/api/v1/${KLIPY}/gifs/${q ? 'search' : 'trending'}?per_page=24&content_filter=medium` + (q ? '&q=' + encodeURIComponent(q) : '');
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const items = (await r.json()).data.data;
+    if (ask !== gifAsk) return;
+    const found = items.filter(x => x.type !== 'ad').map(x => ({ small: x.file?.sm?.gif?.url || x.file?.xs?.gif?.url, full: x.file?.md?.gif?.url || x.file?.hd?.gif?.url })).filter(x => goodGif(x.small) && goodGif(x.full));
+    if (!found.length) return note('Ничего не нашлось.');
+    box.replaceChildren(...found.map(g => { const i = document.createElement('img'); i.src = g.small; i.alt = 'GIF'; i.onclick = () => sendGif(g.full); return i; }));
+  } catch (e) { if (ask === gifAsk) note('Гифки не загрузились. Проверь интернет.'); }
+}
+
+// ===== YouTube вместе =====
+let videoId = '', videoState = { t: 0, playing: false }, lastSync = 0;
+function parseVideo(text) {
+  const m = String(text).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/) || String(text).trim().match(/^([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : '';
+}
+const ytSend = (func, ...args) => $('yt').contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com');
+function loadVideo(v, t = 0, playing = false) {
+  videoId = v; videoState = { t, playing };
+  $('yt').hidden = !v; $('ytEmpty').hidden = !!v;
+  $('yt').src = v ? `https://www.youtube-nocookie.com/embed/${v}?enablejsapi=1&rel=0&playsinline=1&start=${Math.floor(t)}&autoplay=${playing ? 1 : 0}` : 'about:blank';
+}
+$('yt').onload = () => {
+  if (!videoId) return;
+  // просим плеер сообщать, что он делает
+  const hello = () => $('yt').contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), 'https://www.youtube-nocookie.com');
+  hello(); setTimeout(hello, 1500);
+};
+let quiet = 0, seen = { t: 0, at: Date.now(), playing: false };
+window.addEventListener('message', e => {
+  if (e.source !== $('yt').contentWindow || e.origin !== 'https://www.youtube-nocookie.com') return;
+  let d; try { d = JSON.parse(e.data); } catch (x) { return; }
+  const info = d.info;
+  if (!info || typeof info !== 'object') return;
+  const playing = info.playerState === undefined ? seen.playing : info.playerState === 1;
+  const t = typeof info.currentTime === 'number' ? info.currentTime : seen.t;
+  const expected = seen.t + (seen.playing ? (Date.now() - seen.at) / 1000 : 0);
+  const changed = info.playerState !== undefined && [1, 2].includes(info.playerState) && playing !== videoState.playing;
+  const jumped = typeof info.currentTime === 'number' && seen.t > 0 && Math.abs(t - expected) > 2.5;
+  seen = { t, at: Date.now(), playing };
+  if ((changed || jumped) && Date.now() > quiet) { videoState = { t, playing }; share({ video: { id: videoId, t, playing } }); }
+});
+function receiveVideo(code, v) {
+  if (!v || typeof v.id !== 'string' || (v.id && !/^[A-Za-z0-9_-]{11}$/.test(v.id)) || !Number.isFinite(v.t)) return;
+  quiet = Date.now() + 2000;
+  if (v.id !== videoId) {
+    loadVideo(v.id, Math.max(0, v.t), !!v.playing);
+    if (v.id) { say(peerName(code) + ' включает видео.'); notify('chat', peerName(code) + ' включает видео'); $('tab-video').querySelector('em').textContent = '▶'; }
+  } else {
+    if (Math.abs(seen.t - v.t) > 1.5) ytSend('seekTo', Math.max(0, v.t), true);
+    ytSend(v.playing ? 'playVideo' : 'pauseVideo');
+    videoState = { t: v.t, playing: !!v.playing };
+  }
+  seen = { t: v.t, at: Date.now(), playing: !!v.playing };
+}
+$('ytForm').onsubmit = e => {
+  e.preventDefault();
+  const v = parseVideo($('ytLink').value);
+  if (!v) return say('Это не похоже на ссылку YouTube.');
+  $('ytLink').value = ''; loadVideo(v, 0, true); share({ video: { id: v, t: 0, playing: true } });
+};
+$('ytClose').onclick = () => { loadVideo(''); share({ video: { id: '', t: 0, playing: false } }); };
+
+// ===== колесо «во что катаем» =====
+let turn = 0;
+const games = () => $('games').value.split('\n').map(x => x.trim().slice(0, 30)).filter(Boolean).slice(0, 16);
+const HUES = ['#9d4edd', '#ff2fa0', '#22b8cf', '#f59f00', '#37b24d', '#e5484d', '#5c7cfa', '#c77dff'];
+function drawWheel(list) {
+  const c = $('wheel').getContext('2d'), R = 180, step = Math.PI * 2 / Math.max(1, list.length);
+  c.clearRect(0, 0, 360, 360);
+  list.forEach((name, i) => {
+    c.beginPath(); c.moveTo(R, R); c.arc(R, R, R - 4, i * step, (i + 1) * step);
+    c.fillStyle = HUES[i % HUES.length]; c.fill();
+    c.save(); c.translate(R, R); c.rotate((i + 0.5) * step);
+    c.fillStyle = '#fff'; c.font = 'bold 15px system-ui'; c.textAlign = 'right'; c.textBaseline = 'middle';
+    c.fillText(name.slice(0, 18), R - 16, 0); c.restore();
+  });
+}
+function spinTo(list, index) {
+  drawWheel(list);
+  const step = 360 / list.length;
+  turn = Math.ceil(turn / 360) * 360 + 360 * 5 + (270 - (index + 0.5) * step + 360) % 360;
+  $('wheel').style.transform = `rotate(${turn}deg)`;
+  $('winner').textContent = '…';
+  setTimeout(() => $('winner').textContent = '🎯 ' + list[index], 4100);
+}
+$('spin').onclick = () => {
+  const list = games();
+  if (list.length < 2) return say('Впиши хотя бы две игры.');
+  const index = crypto.getRandomValues(new Uint32Array(1))[0] % list.length;
+  spinTo(list, index); share({ wheel: { list, index } });
+};
+function receiveWheel(code, w) {
+  if (!w || !Array.isArray(w.list) || w.list.length < 2 || w.list.length > 16 || !Number.isInteger(w.index) || w.index < 0 || w.index >= w.list.length) return;
+  const list = w.list.map(x => cleanText(x, 30));
+  say(peerName(code) + ' крутит колесо.'); showView('wheel'); spinTo(list, w.index);
+}
+$('games').value = load('tg-games', 'CS2\nDota 2\ntheHunter\nMinecraft');
+$('games').oninput = () => { save('tg-games', $('games').value); drawWheel(games()); };
+drawWheel(games());
+
+showNames(); renderFriends();
+for (const s of document.querySelectorAll('.langPick')) s.onchange = () => { save('tg-lang', s.value); setLanguage(s.value); showNames(); renderFriends(); };
+setLanguage(lang);
 $('codes').open = !friend || rooms.length > 1;
 // вид кнопок и своего видео по текущему состоянию
 setInterval(() => {
+  if (ptt()) applyTalk();
   const off = kind => !!stream && stream.getTracks().some(t => t.kind === kind && !t.enabled);
-  $('mic').classList.toggle('off', off('audio'));
+  $('mic').classList.toggle('off', !ptt() && off('audio'));
   $('cam').classList.toggle('off', off('video'));
   $('screen').classList.toggle('active', !!screenStream);
   $('me').classList.toggle('has', !!stream);
   $('call').hidden = inRoom;
-  $('peerTag').hidden = !$('them').srcObject;
+  $('stopShare').hidden = !screenStream;
 }, 200);
 
 $('splash').onclick = () => $('splash').remove();

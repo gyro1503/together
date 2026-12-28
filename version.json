@@ -1,11 +1,11 @@
 {
-  "version": "1.7.1",
-  "notes": "Ники, эмодзи, стикеры и гифки, новое оформление",
+  "version": "2.0.0",
+  "notes": "Звонок до 4 человек, друзья, профили, поиск GIF, YouTube вместе, колесо, 3 языка",
   "files": {
-    "index.html": "cd752b9471df5800a99d3910b7db2528a87d632ff613f026919deb5bcbc322fb",
-    "main.js": "72ecd30b484a1041e23fdeed806ad69ce5d69454e1384228234cf9ae93c2c828",
-    "preload.js": "99f5fbeab84d450faa73ddb2db7599c0a459479c445c5f287537aefa274a429a",
-    "package.json": "ba7d3510b3029dce63f457ea4ba926f478be615ece08c0ee9aa50d06e52ab4a0",
+    "index.html": "6d9f571a8db64cfe03323a7844b7afcbfa686560d95ad8956bec8e49a3ee4fab",
+    "main.js": "7dce316fe15f1389f9b766bd2142b6d4eeb2316e06df3d786263bbef60be641a",
+    "preload.js": "72a2e45515601c3c35c158617215b1db5a547392ab25886c837182f6eea58c9d",
+    "package.json": "38803ff4b7af6fa97411875bc5c8cba9a26e86077bf55f5d0a7ab5bcac1047d7",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }
