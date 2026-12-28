@@ -73,7 +73,7 @@ const click = id => win.webContents.executeJavaScript(`document.getElementById('
 if (!app.requestSingleInstanceLock()) app.quit();
 else app.whenReady().then(() => {
   win = new BrowserWindow({
-    width: 760, height: 900, backgroundColor: '#0b0612', autoHideMenuBar: true,
+    width: 1040, height: 760, minWidth: 560, minHeight: 480, backgroundColor: '#0b0612', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false }
   });
   win.removeMenu();
@@ -82,7 +82,9 @@ else app.whenReady().then(() => {
     try {
       const sources = await desktopCapturer.getSources({ types: ['screen'] });
       const main = String(screen.getPrimaryDisplay().id);
-      callback({ video: sources.find(x => x.display_id === main) || sources[0] });
+      const video = sources.find(x => x.display_id === main) || sources[0];
+      // звук компьютера: только Windows и только если его запросили
+      callback(request.audioRequested && process.platform === 'win32' ? { video, audio: 'loopback' } : { video });
     } catch (e) { callback({}); }
   });
   // в маленьком окне крестик не закрывает программу, а возвращает большое

@@ -40,7 +40,7 @@
   /* маленькое окно поверх игры */
   body.mini{min-height:0;overflow:hidden;background:var(--bg);-webkit-app-region:drag}
   body.mini main{padding:0;max-width:none}
-  body.mini main>*:not(#stage):not(#incoming){display:none}
+  
   body.mini video{border-radius:0;box-shadow:none}
   body.mini #them{width:100vw;height:100vh;object-fit:cover}
   body.mini #me{position:fixed;right:6px;bottom:6px;width:28vw}
@@ -86,7 +86,6 @@
   #dock button.active{background:var(--c);box-shadow:0 0 18px var(--b)}
   @media(max-width:560px){#dock button{width:62px}}
   /* маленькое окно: маленькие значки без подписей */
-  body.mini main>#stage{display:contents}
   body.mini #stage #them{aspect-ratio:auto}
   body.mini #stage #me{position:fixed;right:6px;left:auto;top:36px;bottom:auto;width:26vw}
   body.mini #dock{bottom:4px;gap:4px;padding:3px;opacity:.85;-webkit-app-region:no-drag}
@@ -116,11 +115,72 @@
   body.mini #egg,body.mini #wish{display:none}
   .vol input[type=range],.vol meter{flex:1;min-width:120px} .vol meter{height:14px}
   #peerVolumeText{min-width:48px;text-align:right}
+  #watchRow{display:none} body.watching #watchRow{display:flex}
+  #shared:fullscreen{width:100%;height:100%;object-fit:contain;background:#000;border:0}
+  body.mini #watchRow{display:none}
+  /* раскладка в три колонки */
+  body{overflow-x:hidden}
+  #rail{position:fixed;left:0;top:0;bottom:0;width:68px;padding:10px 0 46px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow-y:auto;background:color-mix(in srgb,var(--bg) 96%,transparent);z-index:3}
+  #rail .server{width:48px;height:48px;flex:none;padding:0;border-radius:50%;font-weight:700;font-size:16px;border:0;box-shadow:none;background:var(--panel)}
+  #rail .server:hover,#rail .server.active{border-radius:16px;background:var(--c);box-shadow:0 0 14px var(--a)}
+  #rail .add{font-size:26px;color:var(--b)}
+  #side{position:fixed;left:68px;top:0;bottom:0;width:176px;box-sizing:border-box;padding:12px 8px;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--panel) 92%,transparent);border-right:1px solid color-mix(in srgb,var(--a) 40%,transparent);z-index:3}
+  #side .logo{font-weight:800;letter-spacing:.12em;padding:4px 10px 12px;text-shadow:0 0 10px var(--a);border-bottom:1px solid color-mix(in srgb,var(--a) 40%,transparent);margin-bottom:8px}
+  #side .tab{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;box-shadow:none;padding:10px;border-radius:8px;opacity:.75}
+  #side .tab:hover{opacity:1;background:var(--hover)}
+  #side .tab.active{opacity:1;background:var(--hover);font-weight:700}
+  #side em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;border-radius:10px;padding:1px 7px;background:#e5484d} #side em:empty{display:none}
+  body main{margin:0 0 0 244px;max-width:none;padding:0 18px 110px}
+  body.sounds main{margin:0 196px 0 244px}
+  main header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:46px;margin-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--a) 35%,transparent)}
+  #viewTitle{font-size:18px} main header #roomTitle{font-size:13px} main header #status{margin:0 0 0 auto;font-size:12px}
+  .view{display:none;max-width:880px;margin:0 auto} .view.open{display:block}
+  .view details{border:0;background:none;padding:0;margin:0 0 14px} .view summary{margin-bottom:8px}
+  #view-settings>*{box-sizing:border-box;background:color-mix(in srgb,var(--panel) 85%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+  #view-call #stage video{border-radius:14px}
+  #stage #them{max-height:calc(100vh - 250px);min-height:180px}
+  #view-chat #log{display:block;height:calc(100vh - 210px);max-height:none;margin:0 0 4px}
+  #view-chat #log:empty::before{content:"Здесь будут сообщения, когда вы оба в комнате";opacity:.6;display:block;padding:14px}
+  #dock{left:244px;right:0;margin:0 auto;width:max-content;transform:none;border-radius:40px;gap:10px;padding:8px 16px}
+  body.sounds #dock{right:196px}
+  #dock button{width:54px;height:54px;min-height:0;border-radius:50%;font-size:0;padding:0;gap:0;box-shadow:none}
+  #dock button::before{font-size:23px}
+  #dock button:hover:enabled{border-radius:18px}
+  #dock #end{margin-left:8px;width:70px;border-radius:27px}
+  @media(max-width:700px){#side{width:52px;padding:12px 4px}#side .logo,#side .tab span+span{display:none}#side .tab{justify-content:center;gap:2px}body main{margin-left:120px}body.sounds main{margin-left:120px}#dock{left:120px;gap:5px;padding:6px}#dock button{width:44px;height:44px}#dock #end{width:52px;margin-left:2px}}
+  /* маленькое окно поверх игры */
+  body.mini #rail,body.mini #side,body.mini main header{display:none}
+  body.mini main{margin:0;padding:0}
+  body.mini .view{display:none;max-width:none} body.mini #view-call{display:block}
+  body.mini #view-call>*:not(#stage):not(#incoming){display:none}
+  body.mini #view-call>#stage{display:contents}
+  body.mini #stage #them{max-height:none;min-height:0}
+  body.mini #dock{left:0;right:0;border-radius:14px;gap:4px;padding:3px}
+  body.mini #dock button,body.mini #dock #end{width:32px;height:30px;margin:0;border-radius:9px}
+  body.mini #dock button::before{font-size:16px}
+  input[type=range]{padding:0;border:0;background:none;box-shadow:none;accent-color:var(--b)}
+  #welcome{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+  #register{display:flex;flex-direction:column;gap:10px;width:min(300px,84vw);text-align:center;padding:22px;border-radius:18px;border:1px solid var(--a);background:var(--panel);box-shadow:0 0 30px var(--c)}
+  #register h2,#register p{margin:0}
+  #peerTag{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:8px;background:#000a;font-size:13px;pointer-events:none}
+  body.mini #peerTag,body.mini #welcome{display:none}
+  #picker{border:1px solid var(--a);border-radius:12px;padding:8px;margin-top:6px;background:var(--panel)}
+  #picker nav{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap} #picker nav .active{background:var(--c)}
+  #grid{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto}
+  #grid.emoji button{font-size:22px;padding:4px 7px;box-shadow:none;border:0;background:none}
+  #grid.stickers button{font-size:40px;padding:6px 10px}
+  #grid .gif{position:relative} #grid .gif img{width:84px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+  #grid .gif button{position:absolute;top:1px;right:1px;padding:0 6px;font-size:11px}
+  body.picking #view-chat #log{height:calc(100vh - 430px);min-height:100px}
+  .bigsticker{display:block;font-size:56px;line-height:1.2}
+  .chatimg{display:block;max-width:240px;max-height:200px;border-radius:10px;cursor:zoom-in} .chatimg.large{max-width:100%;max-height:none;cursor:zoom-out}
 </style>
 </head>
 <body>
-<div id="bg" aria-hidden="true"><span style="left:3%;top:4%;transform:rotate(-14deg)">Gyro</span><span style="left:75%;top:8%;transform:rotate(12deg)">00Jorani00</span><span style="left:61%;top:17%;transform:rotate(-8deg)">Gyro</span><span style="left:80%;top:27%;transform:rotate(10deg)">Gyro</span><span style="left:34%;top:59%;transform:rotate(-9deg)">Давид+Ника=&lt;3</span><span style="left:68%;top:58%;transform:rotate(8deg)">Gyro</span><span style="left:52%;top:68%;transform:rotate(-6deg)">00Jorani00</span><span style="left:4%;top:86%;transform:rotate(10deg)">00Jorani00</span><span style="left:62%;top:86%;transform:rotate(-12deg)">Давид+Ника=&lt;3</span><span style="left:20%;top:92%;transform:rotate(-5deg)">Gyro</span><span style="left:75%;top:95%;transform:rotate(8deg)">00Jorani00</span><span style="left:44%;top:96%;transform:rotate(-7deg)">Gyro</span></div>
+<div id="bg" aria-hidden="true"><span style="left:3%;top:4%;transform:rotate(-14deg)">Together</span><span style="left:75%;top:8%;transform:rotate(12deg)">Вместе</span><span style="left:61%;top:17%;transform:rotate(-8deg)">Together</span><span style="left:80%;top:27%;transform:rotate(10deg)">Together</span><span style="left:34%;top:59%;transform:rotate(-9deg)">&lt;3</span><span style="left:68%;top:58%;transform:rotate(8deg)">Together</span><span style="left:52%;top:68%;transform:rotate(-6deg)">Вместе</span><span style="left:4%;top:86%;transform:rotate(10deg)">Вместе</span><span style="left:62%;top:86%;transform:rotate(-12deg)">&lt;3</span><span style="left:20%;top:92%;transform:rotate(-5deg)">Together</span><span style="left:75%;top:95%;transform:rotate(8deg)">Вместе</span><span style="left:44%;top:96%;transform:rotate(-7deg)">Together</span></div>
 <div id="splash" title="Нажми, чтобы пропустить"><div class="heart">💜</div><h1><i style="animation-delay:0.25s">T</i><i style="animation-delay:0.34s">O</i><i style="animation-delay:0.43s">G</i><i style="animation-delay:0.52s">E</i><i style="animation-delay:0.61s">T</i><i style="animation-delay:0.70s">H</i><i style="animation-delay:0.79s">E</i><i style="animation-delay:0.88s">R</i></h1><div class="line"></div></div>
+<div id="welcome" hidden><form id="register"><h2>Привет! 💜</h2><p>Как тебя называть?</p><input id="regNick" maxlength="20" placeholder="Твой ник" required><button>Продолжить</button></form></div>
+<input type="file" id="gifFile" accept="image/gif,image/png,image/jpeg,image/webp" multiple hidden>
 <div id="flags"></div>
 <div id="toast" hidden></div>
 <button id="back" onclick="window.overlay.toggle()">← Назад</button>
@@ -134,18 +194,21 @@
     <button id="decline">Не сейчас</button>
   </div>
   <button id="call" class="big" disabled>Войти в комнату</button>
+  <div id="watchRow" class="row vol"><button id="full">⛶ На весь экран</button>🔊 Звук экрана <input type="range" id="sharedVolume" min="0" max="100" value="80"></div>
   <div id="stage">
-    <video id="shared" autoplay playsinline muted hidden></video>
+    <video id="shared" autoplay playsinline hidden></video>
     <video id="them" autoplay playsinline></video>
+    <span id="peerTag"></span>
     <video id="me" autoplay playsinline muted></video>
   </div>
-  <div class="row vol">🔈 Собеседник <input type="range" id="peerVolume" min="0" max="300" value="100"><span id="peerVolumeText"></span></div>
+  <div class="row vol">🔈 <span id="peerName">Собеседник</span> <input type="range" id="peerVolume" min="0" max="300" value="100"><span id="peerVolumeText"></span></div>
   <div class="row">🎙️ Шумоподавление <select id="noise"><option value="off">Выключено</option><option value="normal">Обычное</option><option value="strong">Сильное</option></select></div>
   <div id="gateRow" hidden>
     <div class="row vol">Твой голос <meter id="level" min="0" max="100"></meter></div>
     <div class="row vol">Порог <input type="range" id="threshold" min="2" max="60" value="12"></div>
     <small>Всё, что тише порога, не отправляется. Поставь порог чуть выше шума комнаты.</small>
   </div>
+  <div class="row">🖥️ Качество показа <select id="quality"><option value="low">480p, для слабого интернета</option><option value="medium">720p, плавно</option><option value="high">1080p, чётко</option><option value="game">1080p 60 кадров, для игр</option></select><label><input type="checkbox" id="shareSound" checked> со звуком</label></div>
   <div id="log"></div>
   <form class="row" id="send"><input id="text" placeholder="Написать сообщение…" maxlength="1000" autocomplete="off"><button>Отправить</button></form>
   <details open><summary>💜 Наше время</summary>
@@ -169,6 +232,7 @@
     <div class="row"><input id="roomName" maxlength="30" placeholder="Название сервера"><input id="friend" placeholder="Код второго человека"><button id="saveRoom">Сохранить</button></div>
   </details>
   <details><summary>⚙️ Настройки</summary>
+  <div class="row">Твой ник: <input id="nick" maxlength="20"></div>
   <div class="row" id="updates"><button id="check">Проверить обновления</button><span id="version"></span><span id="updateText"></span></div>
   <div class="row">Камера: <select id="cams"><option value="">по умолчанию</option></select><button id="test">Проверить камеру</button></div>
   <div class="row">Фон: <select id="theme"><option value="violet">Фиолетовый неон</option><option value="sunset">Закат</option><option value="ocean">Океан</option><option value="matrix">Матрица</option><option value="rose">Розовый</option><option value="picture">Своя картинка</option></select><button id="pick">Выбрать картинку</button><input type="file" id="file" accept="image/*" hidden></div>
@@ -303,12 +367,15 @@ function setChat(c) {
   if (!c) return;
   if (chat && chat !== c) chat.close();
   chat = c;
-  const sync = () => { if (chat === c) { c.send({ us }); c.send({ board }); syncSounds(); } };
+  const sync = () => { if (chat === c) { sendNick(); c.send({ us }); c.send({ board }); syncSounds(); } };
   if (c.open) sync(); else c.on('open', sync);
   c.on('data', d => {
     if (chat !== c) return;
     if (d && d.screen === 'off') return hideShared();
     if (d && d.us) return mergeUs(d.us);
+    if (d && d.hello) return receiveNick(d.hello);
+    if (d && d.sticker) return receiveSticker(d.sticker);
+    if (d && d.image) return receiveImage(d.image);
     if (d && d.sound) return receiveSound(d.sound);
     if (d && d.lib) return receiveLib(d.lib);
     if (d && d.addSound) return addShared(d.addSound);
@@ -321,13 +388,16 @@ function setChat(c) {
 }
 
 // только textContent: чужой текст не должен стать разметкой
-function addMessage(who, text) {
+function addMessage(who, text, node) {
+  const own = who === 'Ты';
+  const label = own ? myNick || 'Ты' : peerNick();
   const line = document.createElement('p'), name = document.createElement('b');
-  name.textContent = who + ': ';
-  line.append(name, text);
+  if (own) line.className = 'mine';
+  name.textContent = label + ': ';
+  line.append(name, node || text);
   $('log').append(line);
   $('log').scrollTop = $('log').scrollHeight;
-  $('toast').textContent = who + ': ' + text;
+  $('toast').textContent = label + ': ' + (node ? node.textContent || '🖼️ картинка' : text);
   $('toast').hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').hidden = true, 6000);
@@ -370,6 +440,9 @@ function watch(call) {
   call.on('stream', s => {
     if (screenIn !== call) return;
     $('shared').srcObject = s; $('shared').hidden = false;
+    $('shared').muted = false;
+    // если браузер не даёт играть со звуком, показываем хотя бы картинку
+    $('shared').play().catch(() => { $('shared').muted = true; $('shared').play().catch(() => {}); });
     document.body.classList.add('watching');
   });
   call.answer();
@@ -381,18 +454,24 @@ $('screen').onclick = async () => {
   if (!live) return say('Экран можно показать, когда вы оба в комнате.');
   sharing = true;
   try {
-    const shot = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30, width: { max: 1920 } }, audio: false });
+    const shot = await navigator.mediaDevices.getDisplayMedia({
+      video: videoLimits(),
+      // без обработки голоса; restrictOwnAudio убирает из захвата звук самой программы
+      audio: $('shareSound').checked && { echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true }
+    });
     if (!live) return shot.getTracks().forEach(t => t.stop());
     screenStream = shot;
     const track = shot.getVideoTracks()[0];
     track.onended = stopShare;
     screenOut = peer.call(friend, shot, { metadata: 'screen' });
+    tuneShare(); setTimeout(tuneShare, 2000); // повторяем, когда соединение установится
     $('screen').textContent = 'Убрать экран';
   } catch (e) { say('Экран не показан: ' + e.name); }
   finally { sharing = false; }
 };
 
 // двойной щелчок по видео: на весь экран
+$('sharedVolume').onpointerdown = () => { $('shared').muted = false; };
 for (const v of [$('them'), $('shared')]) v.ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen();
 
 function hidePrompt() { pending = null; $('incoming').hidden = true; }
@@ -407,7 +486,7 @@ function dial() {
 async function enterRoom() {
   if (inRoom || joining) return;
   const code = $('friend').value.trim();
-  if (!code || code === id) { $('codes').open = true; return say('Вставь код второго человека в разделе «Мои серверы».'); }
+  if (!code || code === id) { $('codes').open = true; showView('settings'); return say('Вставь код второго человека в «Настройках».'); }
   joining = true;
   try { if (!stream) await openCamera(); }
   catch (e) { return say('Нет доступа к камере или микрофону.'); }
@@ -717,7 +796,15 @@ function setWords(text) {
 }
 let saved = null;
 try { saved = localStorage.getItem('tg-words'); } catch (e) {}
-$('words').value = saved === null ? 'Gyro, 00Jorani00, Давид+Ника=<3' : JSON.parse(saved);
+if (saved === null) {
+  // первый запуск: у новых людей нейтральные надписи, у тех, кто уже пользовался, остаются прежние
+  let used = false;
+  try { used = ['tg-nick', 'tg-rooms', 'vid-friend'].some(k => localStorage.getItem(k) !== null); } catch (e) {}
+  const first = used ? 'Gyro, 00Jorani00, Давид+Ника=<3' : 'Together, Вместе, <3';
+  save('tg-words', first);
+  saved = JSON.stringify(first);
+}
+$('words').value = JSON.parse(saved);
 setWords($('words').value);
 $('words').oninput = () => { save('tg-words', $('words').value); setWords($('words').value); };
 $('noWords').onclick = () => { $('words').value = ''; $('words').oninput(); };
@@ -906,6 +993,48 @@ setInterval(() => {
   setSending(Date.now() - loudAt < 500 || (!window.overlay && document.hidden));
 }, 40);
 
+// ----- качество и звук демонстрации -----
+const QUALITY = {
+  low: { width: 854, height: 480, fps: 15, bitrate: 1200000, hint: 'detail' },
+  medium: { width: 1280, height: 720, fps: 30, bitrate: 3000000, hint: 'motion' },
+  high: { width: 1920, height: 1080, fps: 30, bitrate: 6000000, hint: 'detail' },
+  game: { width: 1920, height: 1080, fps: 60, bitrate: 10000000, hint: 'motion' }
+};
+const quality = () => QUALITY[$('quality').value] || QUALITY.medium;
+const videoLimits = () => { const q = quality(); return { width: { max: q.width }, height: { max: q.height }, frameRate: { max: q.fps } }; };
+
+async function tuneShare() {
+  const track = screenStream && screenStream.getVideoTracks()[0];
+  if (!track) return;
+  const q = quality();
+  track.contentHint = q.hint;
+  try { await track.applyConstraints(videoLimits()); } catch (e) {}
+  const sender = screenOut?.peerConnection?.getSenders().find(x => x.track === track);
+  if (!sender) return;
+  const p = sender.getParameters();
+  if (!p.encodings?.length) return;
+  p.encodings[0].maxBitrate = q.bitrate;
+  p.encodings[0].maxFramerate = q.fps;
+  try { await sender.setParameters(p); } catch (e) {}
+}
+$('quality').value = load('tg-quality', 'medium');
+$('quality').onchange = () => { save('tg-quality', $('quality').value); tuneShare(); };
+$('shareSound').checked = load('tg-share-sound', true);
+$('shareSound').onchange = () => {
+  save('tg-share-sound', $('shareSound').checked);
+  const t = screenStream && screenStream.getAudioTracks()[0];
+  if (t) t.enabled = $('shareSound').checked;
+  else if (screenStream && $('shareSound').checked) say('Звук включится при следующем показе экрана.');
+};
+
+// просмотр: громкость звука экрана и весь экран
+$('sharedVolume').value = load('tg-shared-volume', 80);
+const applySharedVolume = () => { $('shared').volume = Number($('sharedVolume').value) / 100; };
+$('sharedVolume').oninput = () => { save('tg-shared-volume', Number($('sharedVolume').value)); applySharedVolume(); };
+applySharedVolume();
+const fullScreen = () => document.fullscreenElement ? document.exitFullscreen() : $('shared').requestFullscreen();
+$('full').onclick = fullScreen;
+
 // ----- серверы -----
 function addRoom(code, name) {
   const old = rooms.find(r => r.code === code);
@@ -997,6 +1126,197 @@ $('check').onclick = async () => {
 };
 
 renderUs(); redraw(); setInterval(tick, 1000);
+// ===== раскладка: серверы слева, разделы, основная область =====
+const VIEWS = [['call', '🔊', 'Звонок'], ['chat', '💬', 'Чат'], ['us', '💜', 'Наше время'], ['board', '🎨', 'Доска'], ['settings', '⚙️', 'Настройки']];
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+let currentView = 'call';
+
+(() => {
+  const main = document.querySelector('main');
+  const row = key => $(key).closest('.row');
+  const parts = {
+    call: [$('incoming'), $('call'), $('stage'), $('watchRow'), row('peerVolume')],
+    chat: [$('log'), $('send')],
+    us: [$('together').closest('details')],
+    board: [$('board').closest('details')],
+    settings: [$('codes'), row('noise'), $('gateRow'), row('quality'), $('check').closest('details')]
+  };
+  const head = el('header');
+  const title = el('b'); title.id = 'viewTitle';
+  head.append(title, $('roomTitle'), $('status'));
+  const views = VIEWS.map(([name]) => { const v = el('section', 'view'); v.id = 'view-' + name; v.append(...parts[name]); return v; });
+  main.replaceChildren(head, ...views);
+  for (const name of ['us', 'board', 'settings']) $('view-' + name).querySelectorAll('details').forEach(d => d.open = true);
+
+  const rail = el('nav'); rail.id = 'rail';
+  const side = el('aside'); side.id = 'side';
+  side.append(el('div', 'logo', 'TOGETHER'), ...VIEWS.map(([name, icon, text]) => {
+    const b = el('button', 'tab'); b.id = 'tab-' + name;
+    b.append(el('span', '', icon), el('span', '', text), el('em'));
+    b.onclick = () => showView(name);
+    return b;
+  }));
+  document.body.append(rail, side);
+})();
+
+function showView(name) {
+  currentView = name;
+  for (const [key, , text] of VIEWS) {
+    $('view-' + key).classList.toggle('open', key === name);
+    $('tab-' + key).classList.toggle('active', key === name);
+    if (key === name) $('viewTitle').textContent = text;
+  }
+  if (name === 'chat') { $('tab-chat').querySelector('em').textContent = ''; $('log').scrollTop = $('log').scrollHeight; }
+  window.scrollTo(0, 0);
+}
+
+function renderRail() {
+  const icons = rooms.map(r => {
+    const b = el('button', 'server' + (r.code === friend ? ' active' : ''), [...r.name].slice(0, 2).join(''));
+    b.title = r.name; b.onclick = () => { pickRoom(r.code); showView('call'); };
+    return b;
+  });
+  const add = el('button', 'server add', '+');
+  add.title = 'Добавить сервер';
+  add.onclick = () => { showView('settings'); $('codes').open = true; $('roomName').focus(); };
+  $('rail').replaceChildren(...icons, add);
+}
+new MutationObserver(renderRail).observe($('rooms'), { childList: true });
+renderRail();
+
+// счётчик непрочитанных у чата
+new MutationObserver(list => {
+  if (currentView === 'chat') return;
+  const fresh = list.flatMap(m => [...m.addedNodes]).filter(n => !n.classList?.contains('mine'));
+  const em = $('tab-chat').querySelector('em');
+  if (fresh.length) em.textContent = Math.min(99, Number(em.textContent || 0) + fresh.length);
+}).observe($('log'), { childList: true });
+
+// подсказки у круглых кнопок
+setInterval(() => $('dock').querySelectorAll('button').forEach(b => b.title = b.textContent), 300);
+showView(friend ? 'call' : 'settings');
+
+// ===== ники =====
+const cleanNick = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+let myNick = cleanNick(load('tg-nick', ''));
+const peerNick = () => cleanNick(load(key('tg-peernick'), '')) || 'Собеседник';
+const sendNick = () => { if (myNick) share({ hello: myNick }); };
+
+function showNames() {
+  $('peerName').textContent = peerNick();
+  $('peerTag').textContent = peerNick();
+  $('nick').value = myNick;
+}
+function setNick(v) {
+  const nick = cleanNick(v);
+  if (!nick) return false;
+  myNick = nick; save('tg-nick', nick); sendNick(); showNames();
+  return true;
+}
+function receiveNick(v) {
+  if (cleanNick(v)) { save(key('tg-peernick'), cleanNick(v)); showNames(); }
+}
+$('nick').onchange = () => { if (!setNick($('nick').value)) showNames(); };
+$('register').onsubmit = e => { e.preventDefault(); if (setNick($('regNick').value)) $('welcome').hidden = true; };
+$('welcome').hidden = !!myNick;
+new MutationObserver(showNames).observe($('roomTitle'), { childList: true });
+showNames();
+
+// ===== эмодзи, стикеры, гифки =====
+const IMAGE_TYPES = ['image/gif', 'image/png', 'image/jpeg', 'image/webp'];
+const EMOJI = [...'😀😂🤣😊😍🥰😘😜🤪😎🥺😢😭😡🤯😴🤔🙄😏🤗👍👎👏🙏💪🤝👀💋💜💔🔥✨🎉🎮🍕🍫🐱🐶🌚🌹💀🤡👻🫶🥳😇'];
+const STICKERS = ['🥰', '😘', '🤗', '😂', '🥺', '😡', '😴', '🎮', '🐱', '💜', '🔥', '🎉'];
+let mine = load('tg-stickers', []);
+
+const textWith = (who, node) => addMessage(who, '', node);
+function stickerNode(emoji) { return el('span', 'bigsticker', emoji); }
+function imageNode(data, type) {
+  const img = el('img', 'chatimg');
+  img.src = URL.createObjectURL(new Blob([data], { type }));
+  img.onload = () => $('log').scrollTop = $('log').scrollHeight;
+  img.onclick = () => img.classList.toggle('large');
+  return img;
+}
+const canSend = () => {
+  if (chat && chat.open) return true;
+  say('Не отправлено: второго ещё нет в комнате.');
+  return false;
+};
+function sendSticker(emoji) {
+  if (!canSend()) return;
+  chat.send({ sticker: emoji }); textWith('Ты', stickerNode(emoji));
+}
+async function sendImage(file) {
+  if (!IMAGE_TYPES.includes(file.type) || file.size > 2000000) return say('Нужна картинка или гифка до 2 МБ.');
+  if (!canSend()) return;
+  const data = await file.arrayBuffer();
+  if (!canSend()) return;
+  chat.send({ image: { type: file.type, data } });
+  textWith('Ты', imageNode(data, file.type));
+}
+function receiveSticker(v) {
+  if (typeof v === 'string' && v.length <= 8) { textWith('Собеседник', stickerNode(v)); beep(); notify('chat', 'Тебе прислали стикер'); }
+}
+function receiveImage(m) {
+  if (!m || !IMAGE_TYPES.includes(m.type) || !(m.data instanceof ArrayBuffer || ArrayBuffer.isView(m.data)) || m.data.byteLength > 2000000) return;
+  textWith('Собеседник', imageNode(m.data, m.type)); beep(); notify('chat', 'Тебе прислали картинку');
+}
+
+function renderPicker(tab) {
+  const grid = $('grid');
+  grid.className = tab;
+  const button = (text, run) => { const b = el('button', '', text); b.type = 'button'; b.onclick = run; return b; };
+  if (tab === 'emoji') grid.replaceChildren(...EMOJI.map(e => button(e, () => { $('text').value += e; $('text').focus(); })));
+  if (tab === 'stickers') grid.replaceChildren(...STICKERS.map(e => button(e, () => sendSticker(e))));
+  if (tab === 'gifs') {
+    const add = button('+ Добавить', () => $('gifFile').click());
+    grid.replaceChildren(add, ...mine.map((src, i) => {
+      const box = el('div', 'gif'), img = el('img'), del = button('✕', () => { mine.splice(i, 1); save('tg-stickers', mine); renderPicker('gifs'); });
+      img.src = src;
+      img.onclick = async () => { const blob = await (await fetch(src)).blob(); sendImage(blob); };
+      box.append(img, del);
+      return box;
+    }));
+  }
+  $('picker').querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+}
+
+(() => {
+  const picker = el('div'); picker.id = 'picker'; picker.hidden = true;
+  const tabs = el('nav'), grid = el('div'); grid.id = 'grid';
+  for (const [tab, label] of [['emoji', '😊 Эмодзи'], ['stickers', '🧸 Стикеры'], ['gifs', '🖼️ Гифки и картинки']]) {
+    const b = el('button', '', label); b.type = 'button'; b.dataset.tab = tab; b.onclick = () => renderPicker(tab);
+    tabs.append(b);
+  }
+  picker.append(tabs, grid);
+  $('view-chat').insertBefore(picker, $('send'));
+  const open = el('button', '', '😊'); open.type = 'button'; open.id = 'openPicker'; open.title = 'Эмодзи, стикеры, гифки';
+  open.onclick = () => {
+    picker.hidden = !picker.hidden;
+    document.body.classList.toggle('picking', !picker.hidden);
+    if (!picker.hidden) renderPicker('emoji');
+  };
+  $('send').prepend(open);
+})();
+
+$('gifFile').onchange = () => {
+  for (const f of $('gifFile').files) {
+    if (!IMAGE_TYPES.includes(f.type) || f.size > 500000) { say('«' + f.name + '» не добавлен: в набор идут картинки и гифки до 500 КБ.'); continue; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (mine.reduce((n, x) => n + x.length, reader.result.length) > 3000000) return say('Набор заполнен: удали что-нибудь.');
+      mine.push(reader.result); save('tg-stickers', mine); renderPicker('gifs');
+    };
+    reader.readAsDataURL(f);
+  }
+  $('gifFile').value = '';
+};
+// картинку можно вставить из буфера (Ctrl+V)
+$('text').addEventListener('paste', e => {
+  const file = [...e.clipboardData.files].find(f => IMAGE_TYPES.includes(f.type));
+  if (file) { e.preventDefault(); sendImage(file); }
+});
+
 
 $('codes').open = !friend || rooms.length > 1;
 // вид кнопок и своего видео по текущему состоянию
@@ -1006,7 +1326,8 @@ setInterval(() => {
   $('cam').classList.toggle('off', off('video'));
   $('screen').classList.toggle('active', !!screenStream);
   $('me').classList.toggle('has', !!stream);
-  $('call').textContent = inRoom ? '💜 Ты в комнате' : 'Войти в комнату';
+  $('call').hidden = inRoom;
+  $('peerTag').hidden = !$('them').srcObject;
 }, 200);
 
 $('splash').onclick = () => $('splash').remove();

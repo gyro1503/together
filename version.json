@@ -1,11 +1,11 @@
 {
- "version": "1.4.0",
- "notes": "Громкость собеседника и шумоподавление",
- "files": {
-  "index.html": "e1bb624342d0028bf7f11249ed6b2eb8d380dadb58938285e534cfcee48666c6",
-  "main.js": "7c56c2f2215d6a5563069379578d9accd9027e942006fc5b788bbae2b1964fe8",
-  "preload.js": "99f5fbeab84d450faa73ddb2db7599c0a459479c445c5f287537aefa274a429a",
-  "package.json": "52ae2e1188c8ea672a8d8b5d28b56d7a844db663b46b4eb64374be7d43046921",
-  "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
- }
+  "version": "1.7.1",
+  "notes": "Ники, эмодзи, стикеры и гифки, новое оформление",
+  "files": {
+    "index.html": "cd752b9471df5800a99d3910b7db2528a87d632ff613f026919deb5bcbc322fb",
+    "main.js": "72ecd30b484a1041e23fdeed806ad69ce5d69454e1384228234cf9ae93c2c828",
+    "preload.js": "99f5fbeab84d450faa73ddb2db7599c0a459479c445c5f287537aefa274a429a",
+    "package.json": "ba7d3510b3029dce63f457ea4ba926f478be615ece08c0ee9aa50d06e52ab4a0",
+    "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
+  }
 }
