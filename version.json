@@ -1,11 +1,11 @@
 {
-  "version": "3.0.0",
-  "notes": "3.0: новое меню, указка на демке, файлы и картинки в чат, «Толкнуть», пинг, статистика, игра в профиле, выбор микрофона и наушников, громкость демки у каждого",
+  "version": "3.0.1",
+  "notes": "«Наше время» теперь кнопкой слева, «Доска» кнопкой у нижней панели",
   "files": {
-    "index.html": "1a04ae1f8b8d5e0748ca2c3ba160f19a19516417ea25d84f6ea74f7e2aaf8a4d",
+    "index.html": "173eef23f2a5e728ee6215af09fccf6eef63acee0866c3e9a168f32867f3aa48",
     "main.js": "3399d97298d8ed8b5e0d55384ab66d160586a530eb99b660f817c99eb7e1233b",
     "preload.js": "15e47a6ad7153cd881c890b802861f016ec5314ca676715e73b32f082e9ec771",
-    "package.json": "54f5ecf31f9834a6ee470f5401d35c8cd1f1f848f8a948d34cba99db894173da",
+    "package.json": "6bc5837880af687a9b94a7021dc74cc8ac86641a3e2e4cfb21f47841dc5f0fec",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }
