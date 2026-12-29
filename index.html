@@ -275,16 +275,15 @@
   body:not(.mini) #flags{top:auto;left:auto;right:12px;bottom:92px;font-size:12px;pointer-events:none}
   body.menu-right:not(.mini) #flags{right:188px}
 
-  #tab-us{position:fixed;z-index:3;top:46%;left:calc(144px + (100vw - 1072px)/4);width:64px;height:64px;padding:0;border-radius:50%;font-size:27px;display:flex;align-items:center;justify-content:center}
-  #tab-us span+span,#tab-us em{display:none}
-  #tab-us.active{background:var(--c);box-shadow:0 0 18px var(--b)}
-  body.menu-right #tab-us{left:max(10px,calc((100vw - 1072px)/4 - 32px))}
-  body.menu-right.sounds #tab-us{left:206px}
-  @media(max-width:1260px){#tab-us,body.menu-right #tab-us,body.menu-right.sounds #tab-us{top:auto;bottom:20px;width:52px;height:52px;font-size:22px}
-    #tab-us{left:184px}}
-  @media(max-width:700px){#tab-us{left:60px}}
-  #dock #tab-board{margin-left:36px}
-  body.mini #tab-us,body.mini #tab-board{display:none}
+  #usPanel{display:none}
+  body.uspanel:not(.mini) #usPanel{display:block;position:fixed;top:0;bottom:0;left:176px;width:292px;max-width:none;margin:0;box-sizing:border-box;overflow:auto;padding:14px 12px 48px;z-index:1;background:color-mix(in srgb,var(--panel) 80%,transparent);border-right:1px solid color-mix(in srgb,var(--a) 35%,transparent)}
+  #usPanel input{max-width:100%;min-width:0} #usPanel #addEvent{flex-wrap:wrap} #usPanel #evText{flex:1 1 100%}
+  body.uspanel:not(.mini) main{padding-left:310px}
+  body.uspanel:not(.mini) #dock{left:468px}
+  body.uspanel.menu-right:not(.mini) #usPanel{left:0}
+  body.uspanel.menu-right:not(.mini) #dock{left:292px}
+  body.uspanel.menu-right.sounds:not(.mini) #usPanel{left:196px}
+  body.uspanel.menu-right.sounds:not(.mini) #dock{left:488px}
 </style>
 </head>
 <body>
@@ -1726,8 +1725,6 @@ renderUs(); redraw(); setInterval(tick, 1000);
 // ===== раскладка: серверы слева, разделы, основная область =====
 const VIEWS = [['call', '🔊', 'Звонок'], ['friends', '👥', 'Друзья'], ['chat', '💬', 'Чат'],
   ['video', '📺', 'YouTube', 'together'], ['wheel', '🎡', 'Колесо', 'together'],
-  ['board', '🎨', 'Доска', 'float'],
-  ['us', '💜', 'Наше время', 'float'],
   ['stats', '📊', 'Статистика'],
   ['set-sound', '🎙️', 'Звук', 'settings'], ['set-cam', '📷', 'Камера', 'settings'], ['set-keys', '⌨️', 'Клавиши', 'settings'],
   ['set-look', '🎨', 'Вид', 'settings'], ['set-app', '👤', 'Программа', 'settings']];
@@ -1744,8 +1741,6 @@ let currentView = 'call';
     call: [$('incoming'), rail, $('call'), $('stage'), $('watchRow'), row('talk'), $('shareInfo')],
     friends: [$('pageFriends'), $('codes')], video: [$('pageVideo')], wheel: [$('pageWheel')],
     chat: [$('log'), $('send')],
-    us: [$('together').closest('details')],
-    board: [$('board').closest('details')],
     stats: [$('pageStats')],
     'set-sound': [row('mics'), row('outs'), row('noise'), $('gateRow'), row('ptt'), row('entryPick')],
     'set-cam': [row('cams'), row('quality')],
@@ -1759,8 +1754,20 @@ let currentView = 'call';
   const subs = el('nav'); subs.id = 'subs';
   head.append(title, subs, $('roomTitle'), $('status'));
   const views = VIEWS.map(([name]) => { const v = el('section', 'view'); v.id = 'view-' + name; v.append(...parts[name]); return v; });
+  // «Наше время» и доска всегда раскрыты: таблица сбоку, доска прямо под звонком (в бровской их нет)
+  const usBox = $('together')?.closest('details'), boardBox = $('board')?.closest('details');
+  for (const box of [usBox, boardBox]) if (box) { box.open = true; box.querySelector('summary').onclick = e => e.preventDefault(); }
   main.replaceChildren(head, ...views);
-  for (const name of ['us', 'board']) $('view-' + name).querySelectorAll('details').forEach(d => d.open = true);
+  if (boardBox) $('view-call').append(boardBox);
+  if (usBox) {
+    const panel = el('aside', 'view open'); panel.id = 'usPanel'; document.body.append(panel);
+    const wide = matchMedia('(min-width:1100px)');
+    const place = () => { // в узком окне таблица уезжает под доску
+      (wide.matches ? panel : $('view-call')).append(usBox);
+      document.body.classList.toggle('uspanel', wide.matches);
+    };
+    wide.addEventListener('change', place); place();
+  }
   $('codes').open = true; oldSettings.remove();
   for (const [name, , , group] of VIEWS) if (group === 'settings') $('view-' + name).classList.add('setview');
 
@@ -1774,11 +1781,6 @@ let currentView = 'call';
   };
   const made = new Set();
   for (const [name, icon, text, group] of VIEWS) {
-    if (group === 'float') { // отдельные круглые кнопки: «Наше время» слева, «Доска» у нижней панели
-      const b = button('float', 'tab-' + name, icon, text, () => showView(currentView === name ? 'call' : name));
-      b.title = text; b.dataset.icon = icon;
-      (name === 'board' ? $('dock') : document.body).append(b); continue;
-    }
     if (!group) { side.append(button('tab', 'tab-' + name, icon, text, () => showView(name))); continue; }
     if (!made.has(group)) { made.add(group); side.append(button('tab', 'grp-' + group, ...GROUPS[group], () => showView(group))); }
     const sub = button('sub', 'tab-' + name, icon, text, () => showView(name));
@@ -1790,13 +1792,12 @@ let currentView = 'call';
 function showView(name) {
   if (GROUPS[name]) name = lastSub[name] || VIEWS.find(v => v[3] === name)[0];
   currentView = name;
-  let group = VIEWS.find(v => v[0] === name)[3];
-  if (group === 'float') group = undefined;
+  const group = VIEWS.find(v => v[0] === name)[3];
   if (group) lastSub[group] = name;
   for (const [key, , text, own] of VIEWS) {
     $('view-' + key).classList.toggle('open', key === name);
     $('tab-' + key).classList.toggle('active', key === name);
-    if (own && own !== 'float') $('tab-' + key).hidden = own !== group;
+    if (own) $('tab-' + key).hidden = own !== group;
     if (key === name) $('viewTitle').textContent = group ? GROUPS[group][1] : text;
   }
   for (const key of Object.keys(GROUPS)) $('grp-' + key)?.classList.toggle('active', key === group);

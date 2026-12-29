@@ -1,11 +1,11 @@
 {
-  "version": "3.0.1",
-  "notes": "«Наше время» теперь кнопкой слева, «Доска» кнопкой у нижней панели",
+  "version": "3.0.2",
+  "notes": "Таблица «Наше время» всегда сбоку, доска открыта прямо под звонком",
   "files": {
-    "index.html": "173eef23f2a5e728ee6215af09fccf6eef63acee0866c3e9a168f32867f3aa48",
+    "index.html": "bf22335708183221472a532e49f90d4a75231379a753b75fb3f1c359929b2f67",
     "main.js": "3399d97298d8ed8b5e0d55384ab66d160586a530eb99b660f817c99eb7e1233b",
     "preload.js": "15e47a6ad7153cd881c890b802861f016ec5314ca676715e73b32f082e9ec771",
-    "package.json": "6bc5837880af687a9b94a7021dc74cc8ac86641a3e2e4cfb21f47841dc5f0fec",
+    "package.json": "205b7591c2dfd2d8a07c6732bb59674d5cd6877a136180304828a18ab9f84ff6",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }
