@@ -239,6 +239,42 @@
   body.mini #toast:not([hidden]){bottom:6px!important}
   body.mini #back{padding:1px 8px;font-size:12px;opacity:.5}
   body.mini #tiles[data-count="0"]{display:flex;height:100vh;min-height:0;border:0;text-align:center}
+  /* 3.0: меню без боковых кружков */
+  #side{left:0}
+  body:not(.mini) main{margin-left:176px}
+  body.sounds:not(.mini) main{margin:0 196px 0 176px}
+  body:not(.mini) #dock{left:176px;right:0}
+  body.sounds:not(.mini) #dock{right:196px}
+  body.menu-right #side{left:auto;right:0}
+  body.menu-right:not(.mini) main{margin:0 176px 0 0}
+  body.menu-right.sounds:not(.mini) main{margin:0 176px 0 196px}
+  body.menu-right:not(.mini) #dock{left:0;right:176px}
+  body.menu-right.sounds:not(.mini) #dock{left:196px;right:176px}
+  @media(max-width:700px){body:not(.mini) main,body.sounds:not(.mini) main{margin-left:52px}body:not(.mini) #dock,body.sounds:not(.mini) #dock{left:52px}
+    body.menu-right:not(.mini) main,body.menu-right.sounds:not(.mini) main{margin:0 52px 0 0}body.menu-right:not(.mini) #dock,body.menu-right.sounds:not(.mini) #dock{left:0;right:52px}}
+  #rail{position:static;width:auto;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:0 0 10px;background:none;overflow:visible}
+  #rail .server{width:40px;height:40px}
+  #subs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0}
+  #subs:not(:has(.sub:not([hidden]))){display:none}
+  #subs .sub{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:var(--panel);box-shadow:none;border:0;opacity:.75}
+  #subs .sub[hidden]{display:none}
+  #subs .sub.active{opacity:1;background:var(--c);font-weight:700}
+  #subs em:empty{display:none} #subs em{font-style:normal;font-size:11px;border-radius:9px;padding:0 6px;background:#e5484d}
+  .setview>*,#view-friends>*,#pageStats .stat{box-sizing:border-box;background:color-mix(in srgb,var(--panel) 85%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+  .friend{display:flex;align-items:center;gap:10px}
+  .ping{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#000a;pointer-events:none}
+  .ping:empty{display:none} .ping.good{color:#4ade80} .ping.mid{color:#facc15} .ping.bad{color:#ff6b6b}
+  .chatfile{color:var(--b);font-weight:700}
+  .point{position:fixed;z-index:20;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid #ffd166;box-shadow:0 0 14px #ffd166;pointer-events:none;animation:ring .5s ease-out 3}
+  @keyframes ring{from{transform:scale(1.6);opacity:.3}to{transform:scale(.6);opacity:1}}
+  body.shaking main{animation:buzz .12s linear 5}
+  @keyframes buzz{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  body.mini .ping{display:none}
+  body.mini.watching #view-call>#watchRow{display:flex;position:fixed;left:6px;right:6px;bottom:4px;z-index:6;gap:4px;margin:0;font-size:0;opacity:.75;-webkit-app-region:no-drag}
+  body.mini.watching #watchRow button{display:none} body.mini.watching #watchRow input{flex:1;min-width:0}
+  body:not(.mini) #flags{top:auto;left:auto;right:12px;bottom:92px;font-size:12px;pointer-events:none}
+  body.menu-right:not(.mini) #flags{right:188px}
+
 </style>
 </head>
 <body>
@@ -259,7 +295,7 @@
     <button id="decline">Не сейчас</button>
   </div>
   <button id="call" class="big" disabled>Войти в комнату</button>
-  <div id="watchRow" class="row vol"><button id="full">⛶ На весь экран</button>🔊 Звук экрана <input type="range" id="sharedVolume" min="0" max="100" value="80"></div>
+  <div id="watchRow" class="row vol"><button id="full">⛶ На весь экран</button>🔊 Звук экрана <input type="range" id="sharedVolume" min="0" max="200" value="80"><span id="sharedPercent">80%</span></div>
   <div id="stage">
     <video id="shared" autoplay playsinline hidden></video>
     <div id="tiles" data-count="0"></div>
@@ -268,6 +304,8 @@
   </div>
   <div class="row"><button id="stopShare" class="stop" hidden>⏹ Остановить показ</button><button id="talk" hidden>🎙️ Держи и говори (пробел)</button></div>
   <div class="row vol" id="shareInfo" hidden>🔊 Что уходит из звука: <meter id="shareLevel" min="0" max="60"></meter><select id="soundMode"><option value="own">без голосов из звонка</option><option value="all">весь звук компьютера</option></select><small id="shareHint"></small></div>
+  <div class="row">🎤 Микрофон: <select id="mics"><option value="">по умолчанию</option></select><button type="button" id="micTest">Проверить микрофон</button><meter id="micLevel" min="0" max="60"></meter></div>
+  <div class="row">🎧 Наушники или колонки: <select id="outs"><option value="">по умолчанию</option></select></div>
   <div class="row">🎙️ Шумоподавление <select id="noise"><option value="off">Выключено</option><option value="normal">Обычное</option><option value="strong">Сильное</option></select></div>
   <div id="gateRow" hidden>
     <div class="row vol">Твой голос <meter id="level" min="0" max="100"></meter></div>
@@ -293,8 +331,17 @@
     <div class="row"><button id="spin" class="big">Крутить</button></div>
     <textarea id="games" rows="6" placeholder="Каждая игра с новой строки"></textarea>
   </div>
+  <div id="pageStats"><div id="statList"></div><button type="button" id="statReset">Стереть статистику</button></div>
+  <div id="gameBox">
+    <label><input type="checkbox" id="showGame" checked> Показывать друзьям, во что я играю</label>
+    <div class="row">Сейчас вижу игру: <b id="nowPlaying"></b></div>
+    <div id="gameList"></div>
+    <button type="button" id="findGames">+ Добавить свою игру</button>
+    <form class="row" id="gameForm" hidden><select id="gameExe"></select><input id="gameTitle" maxlength="30" placeholder="название игры"><button>Добавить</button></form>
+    <small>Запусти игру, нажми «Добавить свою игру» и выбери её в списке.</small>
+  </div>
   <div id="log"></div>
-  <form class="row" id="send"><input id="text" placeholder="Написать сообщение…" maxlength="1000" autocomplete="off"><button>Отправить</button></form>
+  <form class="row" id="send"><button type="button" id="attach" title="Отправить файл">📎</button><input type="file" id="attachInput" multiple hidden><input id="text" placeholder="Написать сообщение…" maxlength="1000" autocomplete="off"><button>Отправить</button></form>
   <details open><summary>💜 Наше время</summary>
     <p id="together"></p>
     <div class="row">Знакомы с <input type="date" id="since"></div>
@@ -341,6 +388,7 @@
 <button id="egg" aria-label="сердечко">🤍</button>
 <nav id="dock">
   <button id="soundBtn" data-icon="🔊">Звуки</button>
+  <button id="nudge" data-icon="👋">Толкнуть</button>
   <button id="mic" data-icon="🎙️">Выкл. микрофон</button>
   <button id="cam" data-icon="📷">Выкл. камеру</button>
   <button id="screen" data-icon="🖥️">Показать экран</button>
@@ -383,9 +431,14 @@ const WORDS = [
 ['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing']
 ];
 // куски фраз с именами и числами
+WORDS.push(["меньше минуты", "менше хвилини", "under a minute"]);
+WORDS.push(["Отправляю файл… большой идёт чуть дольше.", "Надсилаю файл… великий іде трохи довше.", "Sending the file… big ones take longer."]);
+WORDS.push(["Вместе", "Разом", "Together"],["Статистика", "Статистика", "Stats"],["Звук", "Звук", "Sound"],["Камера", "Камера", "Camera"],["Клавиши", "Клавіші", "Keys"],["Вид", "Вигляд", "Look"],["Программа", "Програма", "App"],["Толкнуть", "Штовхнути", "Nudge"],["Кому звонить:", "Кому дзвонити:", "Call:"],["Отправить файл", "Надіслати файл", "Send a file"],["🎤 Микрофон:", "🎤 Мікрофон:", "🎤 Microphone:"],["🎧 Наушники или колонки:", "🎧 Навушники чи колонки:", "🎧 Headphones or speakers:"],["Проверить микрофон", "Перевірити мікрофон", "Test microphone"],["Остановить проверку", "Зупинити перевірку", "Stop test"],["Стереть статистику", "Стерти статистику", "Clear stats"],["Стереть всю статистику?", "Стерти всю статистику?", "Clear all stats?"],["Показывать друзьям, во что я играю", "Показувати друзям, у що я граю", "Show friends what I play"],["Сейчас вижу игру:", "Зараз бачу гру:", "Detected game:"],["+ Добавить свою игру", "+ Додати свою гру", "+ Add my game"],["Запусти игру, нажми «Добавить свою игру» и выбери её в списке.", "Запусти гру, натисни «Додати свою гру» і вибери її у списку.", "Start the game, press “Add my game” and pick it in the list."],["Не нашёл запущенных программ с окном.", "Не знайшов запущених програм з вікном.", "No running programs with a window."],["Всего проговорили", "Усього проговорили", "Total time"],["Сегодня", "Сьогодні", "Today"],["За 7 дней", "За 7 днів", "Last 7 days"],["Звонков", "Дзвінків", "Calls"],["Самый долгий", "Найдовший", "Longest"],["Последний раз", "Востаннє", "Last time"],["Пока пусто. Статистика копится во время звонков.", "Поки порожньо. Статистика збирається під час дзвінків.", "Nothing yet. Stats add up during calls."],["Файл больше 25 МБ, такой не отправить.", "Файл більший за 25 МБ, такий не надіслати.", "Files over 25 MB cannot be sent."],["Нужна картинка или гифка до 10 МБ.", "Потрібна картинка чи гіфка до 10 МБ.", "Pick an image or GIF up to 10 MB."],["Не так часто: подожди пару секунд.", "Не так часто: зачекай кілька секунд.", "Not so fast, wait a few seconds."],["Толчок отправлен.", "Штовхнув.", "Nudge sent."],["играет в", "грає в", "playing"],["Не получилось открыть микрофон.", "Не вдалося відкрити мікрофон.", "Could not open the microphone."]);
 WORDS.push(["🔊 Что уходит из звука:", "🔊 Який звук іде:", "🔊 Sound being sent:"],["весь звук компьютера", "увесь звук комп’ютера", "all computer sound"],["без голосов из звонка", "без голосів із дзвінка", "without call voices"],["Звук выключен: поставь галочку «со звуком».", "Звук вимкнено: постав галочку «зі звуком».", "Sound is off: tick “with sound”."],["Windows не отдал звук этому показу.", "Windows не віддала звук цьому показу.", "Windows gave no sound for this share."],["Включи что-нибудь громкое: полоска должна двигаться.", "Увімкни щось гучне: смужка має рухатися.", "Play something loud: the bar should move."]);
 WORDS.push(["Меню сбоку:", "Меню збоку:", "Side menu:"],["слева", "ліворуч", "left"],["справа", "праворуч", "right"],["⌨️ Клавиши", "⌨️ Клавіші", "⌨️ Keys"],["Микрофон вкл / выкл", "Мікрофон увімк / вимк", "Mic on / off"],["Камера вкл / выкл", "Камера увімк / вимк", "Camera on / off"],["Маленькое окно", "Маленьке вікно", "Mini window"],["Показать экран", "Показати екран", "Share screen"],["Выйти из комнаты", "Вийти з кімнати", "Leave the room"],["Нажми…", "Натисни…", "Press…"],["Назначить клавишу", "Призначити клавішу", "Set a key"],["Убрать клавишу", "Прибрати клавішу", "Remove the key"],["Вернуть обычные клавиши", "Повернути звичайні клавіші", "Reset keys"],["Нажми на кнопку, потом на свою клавишу. Esc отменяет, Delete убирает. Клавиши работают и в игре. Одиночная буква перестанет печататься в других программах, поэтому лучше брать F1–F12, цифры на Num-блоке или сочетания с Ctrl.", "Натисни кнопку, потім свою клавішу. Esc скасовує, Delete прибирає. Клавіші працюють і в грі. Одна літера перестане друкуватися в інших програмах, тому краще брати F1–F12, цифри на Num-блоці або поєднання з Ctrl.", "Click a button, then press your key. Esc cancels, Delete removes. Keys work in games too. A single letter will stop typing in other programs, so prefer F1–F12, numpad digits or Ctrl combos."],["Нажми на кнопку, потом на свою клавишу. Esc отменяет, Delete убирает. В браузере клавиши работают, только когда это окно активно.", "Натисни кнопку, потім свою клавішу. Esc скасовує, Delete прибирає. У браузері клавіші працюють, лише коли це вікно активне.", "Click a button, then press your key. Esc cancels, Delete removes. In a browser keys work only while this window is active."]);
 const PARTS = [
+[' тебя толкает!',' тебе штовхає!',' nudges you!'],
+[' показывает экран. Щёлкни, чтобы показать пальцем, колесо мыши приближает.',' показує екран. Клацни, щоб показати пальцем, колесо миші наближає.',' is sharing the screen. Click to point, scroll to zoom.'],
 ['Эти клавиши заняты другой программой: ','Ці клавіші зайняті іншою програмою: ','These keys are taken by another program: '],
 [' в комнате, твоя камера включена.',' у кімнаті, твоя камера увімкнена.',' joined, your camera is on.'],[' показывает экран. Колесо мыши приближает.',' показує екран. Коліщатко миші наближає.',' is sharing the screen. Scroll to zoom.'],[' хочет в друзья',' хоче в друзі',' wants to be friends'],[' включает видео',' вмикає відео',' started a video'],[' крутит колесо.',' крутить колесо.',' is spinning the wheel.'],[': стикер',': стікер',': sticker'],[': картинка',': картинка',': picture'],
 ['Хочет войти в твою комнату:','Хоче увійти у твою кімнату:','Wants to join your room:'],['Тебя ждут в комнате!','На тебе чекають у кімнаті!','Someone is waiting in the room!'],['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing'],
@@ -408,7 +461,7 @@ function tr(text) {
   return out;
 }
 // переводим всё, что появляется на экране, кроме чужих сообщений, имён и твоих надписей
-const SKIP = '#log, .camoff, #rooms, #rail button:not(.add), .tag, .friend b, .friend .ava, #games, #bg, .sources span, #winner, #soundList, textarea, script, style';
+const SKIP = '#log, .ping, #gameList, #gameExe, #nowPlaying, #mics, #outs, .camoff, #rooms, #rail button:not(.add), .tag, .friend b, .friend .ava, #games, #bg, .sources span, #winner, #soundList, textarea, script, style';
 const origin = new WeakMap();
 function put(node, key, value, write) {
   let store = origin.get(node);
@@ -468,15 +521,19 @@ peer.on('disconnected', () => setTimeout(() => { if (!peer.destroyed && peer.dis
 async function openCamera() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = await navigator.mediaDevices.getUserMedia({ video: videoOptions(), audio: audioOptions() })
-    .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: audioOptions() }));
-  listCameras();
+    .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: audioOptions() }))
+    // выбранный микрофон отключили: берём обычный
+    .catch(() => { $('mics').value = ''; return navigator.mediaDevices.getUserMedia({ video: true, audio: audioOptions() }); });
+  listCameras(); listDevices();
   $('me').srcObject = stream;
   $('cam').textContent = 'Выкл. камеру';
   $('mic').textContent = 'Выкл. микрофон';
 }
 
 function audioOptions() {
-  return { echoCancellation: true, autoGainControl: true, noiseSuppression: $('noise').value !== 'off' };
+  const options = { echoCancellation: true, autoGainControl: true, noiseSuppression: $('noise').value !== 'off' };
+  if ($('mics') && $('mics').value) options.deviceId = { exact: $('mics').value };
+  return options;
 }
 
 function videoOptions() {
@@ -565,7 +622,8 @@ function getPeer(code) {
   p.slider.oninput = () => { save('tg-vol:' + code, Number(p.slider.value)); applyVolume(p); };
   ctl.append(p.muteBtn, p.slider, p.percent);
   p.off = document.createElement('div'); p.off.className = 'camoff'; p.off.hidden = true;
-  tile.append(p.video, p.off, p.tag, ctl); p.tile = tile; tile.hidden = true; $('tiles').append(tile);
+  p.ping = document.createElement('span'); p.ping.className = 'ping';
+  tile.append(p.video, p.off, p.tag, p.ping, ctl); p.tile = tile; tile.hidden = true; $('tiles').append(tile);
   peers.set(code, p); showNames(); layoutTiles();
   return p;
 }
@@ -639,6 +697,9 @@ function greet(p) {
 function onData(p, d) {
   if (d && d.bye) { introduced.delete(p.id); gone.add(p.id); return removePeer(p); }
   if (d && d.cam) { p.off.hidden = d.cam !== 'off'; return; }
+  if (d && d.point) return receivePoint(p, d.point);
+  if (d && d.nudge) return receiveNudge(p);
+  if (d && d.file) return receiveFile(p.id, d.file);
   if (d && d.screen === 'off') return screenFrom === p.id ? hideShared() : undefined;
   if (d && d.us) return mergeUs(d.us);
   if (d && d.peers) return meetPeers(d.peers);
@@ -702,7 +763,7 @@ function hideShared() {
 }
 
 function watch(call) {
-  hideShared(); screenIn = call; screenFrom = call.peer;
+  hideShared(); screenIn = call; screenFrom = call.peer; restoreShareVolume(call.peer);
   call.on('stream', s => {
     if (screenIn !== call) return;
     // это событие приходит и для картинки, и для звука: второй раз плеер не перезагружаем
@@ -711,7 +772,7 @@ function watch(call) {
     // выключаем звук, только если браузер правда запрещает его играть
     $('shared').play().catch(e => { if (e.name !== 'NotAllowedError') return; $('shared').muted = true; $('shared').play().catch(() => {}); });
     document.body.classList.add('watching'); showView('call');
-    say(peerName(call.peer) + ' показывает экран. Колесо мыши приближает.');
+    say(peerName(call.peer) + ' показывает экран. Щёлкни, чтобы показать пальцем, колесо мыши приближает.');
   });
   call.answer();
 }
@@ -1525,10 +1586,6 @@ $('shareSound').onchange = () => {
 };
 
 // просмотр: громкость звука экрана и весь экран
-$('sharedVolume').value = load('tg-shared-volume', 80);
-const applySharedVolume = () => { $('shared').volume = Number($('sharedVolume').value) / 100; };
-$('sharedVolume').oninput = () => { save('tg-shared-volume', Number($('sharedVolume').value)); applySharedVolume(); };
-applySharedVolume();
 const fullScreen = () => document.fullscreenElement ? document.exitFullscreen() : $('shared').requestFullscreen();
 $('full').onclick = fullScreen;
 
@@ -1589,7 +1646,42 @@ const wishes = ['Пусть сегодня всё получится ✨', 'Об
   'С тебя комплимент второй половинке 😘', 'Пусть пинг будет низким, а чувства высокими 📶', 'Ты выигрываешь в номинации «милота» 🏆',
   'Ложись спать вовремя. Хотя бы разок 😴', 'Скоро будет повод улыбнуться 😊', 'Один поцелуй авансом 💋', 'Вместе вы непобедимы 🤝',
   'Котики одобряют твой выбор 🐱', 'Пусть встреча наступит быстрее ⏳', 'Пришли сейчас самую смешную рожицу 🤪', 'Сегодня можно лишнюю шоколадку 🍫', 'Ты чей-то любимый человек ❤️'];
-let lastWish = -1;
+// части пожеланий: из них складываются сотни разных
+const PARTS_OF_WISH = {
+  ru: { when: ['Пусть сегодня', 'Пусть этим вечером', 'Пусть на этой неделе', 'Пусть завтра', 'Пусть в выходные', 'Пусть прямо сейчас'],
+    what: ['всё получится', 'будет повод улыбнуться', 'случится что-то приятное', 'ничего не лагает', 'найдётся время друг для друга', 'настроение будет на максимуме', 'выпадет самый редкий лут', 'никто не испортит настроение', 'повезёт там, где совсем не ждёшь', 'будет тепло и спокойно', 'сбудется маленькое желание', 'всё дастся легко'],
+    who: ['Твоя улыбка', 'Твой смех', 'Твой голос', 'Твоё «привет»', 'Твоя смешная рожица', 'Твоё хорошее настроение'],
+    does: ['делает этот день лучше', 'стоит дороже легендарного лута', 'лечит любую усталость', 'поднимает настроение за секунду', 'это лучшее, что можно увидеть сегодня', 'достойно отдельной награды'],
+    task: ['обними меня мысленно', 'пришли самую смешную рожицу', 'скажи один комплимент', 'выпей стакан воды', 'вспомни нашу лучшую шутку', 'придумай, куда сходим вместе', 'улыбнись в камеру', 'расскажи, что сегодня порадовало', 'загадай желание', 'отправь любимую гифку'],
+    lead: ['Задание', 'Мини-квест', 'Твоя миссия'] },
+  uk: { when: ['Нехай сьогодні', 'Нехай цього вечора', 'Нехай цього тижня', 'Нехай завтра', 'Нехай на вихідних', 'Нехай просто зараз'],
+    what: ['все вийде', 'буде привід усміхнутися', 'станеться щось приємне', 'нічого не лагає', 'знайдеться час одне для одного', 'настрій буде на максимумі', 'випаде найрідкісніший лут', 'ніхто не зіпсує настрій', 'пощастить там, де зовсім не чекаєш', 'буде тепло і спокійно', 'здійсниться маленьке бажання', 'все дасться легко'],
+    who: ['Твоя усмішка', 'Твій сміх', 'Твій голос', 'Твоє «привіт»', 'Твоя смішна пика', 'Твій гарний настрій'],
+    does: ['робить цей день кращим', 'коштує дорожче за легендарний лут', 'лікує будь-яку втому', 'піднімає настрій за секунду', 'це найкраще, що можна побачити сьогодні', 'заслуговує окремої нагороди'],
+    task: ['обійми мене подумки', 'надішли найсмішнішу пику', 'скажи один комплімент', 'випий склянку води', 'згадай наш найкращий жарт', 'придумай, куди сходимо разом', 'усміхнися в камеру', 'розкажи, що сьогодні порадувало', 'загадай бажання', 'надішли улюблену гіфку'],
+    lead: ['Завдання', 'Міні-квест', 'Твоя місія'] },
+  en: { when: ['May today', 'May this evening', 'May this week', 'May tomorrow', 'May this weekend', 'May right now'],
+    what: ['go your way', 'bring a reason to smile', 'bring something nice', 'be completely lag-free', 'leave time for each other', 'keep your mood at maximum', 'drop the rarest loot', 'stay drama-free', 'surprise you with good luck', 'be warm and calm', 'grant a small wish', 'feel easy'],
+    who: ['Your smile', 'Your laugh', 'Your voice', 'Your “hi”', 'Your silly face', 'Your good mood'],
+    does: ['makes this day better', 'is worth more than legendary loot', 'cures any tiredness', 'lifts the mood in a second', 'is the best thing to see today', 'deserves its own award'],
+    task: ['send me a mental hug', 'send your silliest face', 'give one compliment', 'drink a glass of water', 'recall our best joke', 'think of a place to go together', 'smile at the camera', 'tell what made you happy today', 'make a wish', 'send your favourite GIF'],
+    lead: ['Task', 'Mini quest', 'Your mission'] } };
+const seenWishes = [];
+function makeWish() {
+  const set = PARTS_OF_WISH[document.documentElement.lang] || PARTS_OF_WISH.ru;
+  const any = list => list[Math.floor(Math.random() * list.length)];
+  let text;
+  for (let i = 0; i < 30; i++) {
+    const kind = Math.random();
+    text = kind < .45 ? any(set.when) + ' ' + any(set.what) + ' ' + any(['✨', '💜', '🍀', '🌠'])
+      : kind < .65 ? any(set.who) + ' ' + any(set.does) + ' ' + any(['😊', '💖', '🥰'])
+      : kind < .85 ? any(set.lead) + ': ' + any(set.task) + ' ' + any(['😘', '🤗', '🎯'])
+      : document.documentElement.lang === 'ru' ? any(wishes) : any(set.who) + ' ' + any(set.does) + ' 💜';
+    if (!seenWishes.includes(text)) break;
+  }
+  seenWishes.push(text); if (seenWishes.length > 60) seenWishes.shift();
+  return text;
+}
 $('egg').onclick = () => {
   if ($('wish')) return;
   const box = document.createElement('div'); box.id = 'wish';
@@ -1603,9 +1695,7 @@ $('egg').onclick = () => {
       p.style.setProperty('--x', Math.cos(a) * far + 'px'); p.style.setProperty('--y', Math.sin(a) * far + 'px');
       box.append(p);
     }
-    let n; do n = Math.floor(Math.random() * wishes.length); while (n === lastWish);
-    lastWish = n;
-    const card = document.createElement('p'); card.textContent = wishes[n];
+    const card = document.createElement('p'); card.textContent = makeWish();
     box.append(card);
     box.onclick = () => box.remove();
     setTimeout(() => box.remove(), 6000);
@@ -1624,48 +1714,79 @@ $('check').onclick = async () => {
 
 renderUs(); redraw(); setInterval(tick, 1000);
 // ===== раскладка: серверы слева, разделы, основная область =====
-const VIEWS = [['call', '🔊', 'Звонок'], ['chat', '💬', 'Чат'], ['friends', '👥', 'Друзья'], ['video', '📺', 'YouTube'], ['wheel', '🎡', 'Колесо'], ['us', '💜', 'Наше время'], ['board', '🎨', 'Доска'], ['settings', '⚙️', 'Настройки']];
+const VIEWS = [['call', '🔊', 'Звонок'], ['friends', '👥', 'Друзья'], ['chat', '💬', 'Чат'],
+  ['video', '📺', 'YouTube', 'together'], ['wheel', '🎡', 'Колесо', 'together'],
+  ['board', '🎨', 'Доска', 'together'],
+  ['us', '💜', 'Наше время', 'together'],
+  ['stats', '📊', 'Статистика'],
+  ['set-sound', '🎙️', 'Звук', 'settings'], ['set-cam', '📷', 'Камера', 'settings'], ['set-keys', '⌨️', 'Клавиши', 'settings'],
+  ['set-look', '🎨', 'Вид', 'settings'], ['set-app', '👤', 'Программа', 'settings']];
+const GROUPS = { together: ['🎮', 'Вместе'], settings: ['⚙️', 'Настройки'] };
+const lastSub = {};
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 let currentView = 'call';
 
 (() => {
   const main = document.querySelector('main');
   const row = key => $(key).closest('.row');
+  const rail = el('nav'); rail.id = 'rail';
   const parts = {
-    call: [$('incoming'), $('call'), $('stage'), $('watchRow'), row('talk'), $('shareInfo')],
-    friends: [$('pageFriends')], video: [$('pageVideo')], wheel: [$('pageWheel')],
+    call: [$('incoming'), rail, $('call'), $('stage'), $('watchRow'), row('talk'), $('shareInfo')],
+    friends: [$('pageFriends'), $('codes')], video: [$('pageVideo')], wheel: [$('pageWheel')],
     chat: [$('log'), $('send')],
     us: [$('together').closest('details')],
     board: [$('board').closest('details')],
-    settings: [$('codes'), row('ptt'), row('entryPick'), row('noise'), $('gateRow'), row('quality'), $('check').closest('details')]
+    stats: [$('pageStats')],
+    'set-sound': [row('mics'), row('outs'), row('noise'), $('gateRow'), row('ptt'), row('entryPick')],
+    'set-cam': [row('cams'), row('quality')],
+    'set-keys': [$('keyBox')],
+    'set-look': [document.querySelector('main .langPick').closest('.row'), row('theme'), row('words'), row('menuSide')],
+    'set-app': [row('nick'), row('myStatus'), $('gameBox'), $('updates')]
   };
+  const oldSettings = $('check').closest('details');
   const head = el('header');
   const title = el('b'); title.id = 'viewTitle';
-  head.append(title, $('roomTitle'), $('status'));
+  const subs = el('nav'); subs.id = 'subs';
+  head.append(title, subs, $('roomTitle'), $('status'));
   const views = VIEWS.map(([name]) => { const v = el('section', 'view'); v.id = 'view-' + name; v.append(...parts[name]); return v; });
   main.replaceChildren(head, ...views);
-  for (const name of ['us', 'board', 'settings']) $('view-' + name).querySelectorAll('details').forEach(d => d.open = true);
+  for (const name of ['us', 'board']) $('view-' + name).querySelectorAll('details').forEach(d => d.open = true);
+  $('codes').open = true; oldSettings.remove();
+  for (const [name, , , group] of VIEWS) if (group === 'settings') $('view-' + name).classList.add('setview');
 
-  const rail = el('nav'); rail.id = 'rail';
   const side = el('aside'); side.id = 'side';
-  side.append(el('div', 'logo', 'TOGETHER'), ...VIEWS.map(([name, icon, text]) => {
-    const b = el('button', 'tab'); b.id = 'tab-' + name;
+  side.append(el('div', 'logo', 'TOGETHER'));
+  const button = (cls, id, icon, text, run) => {
+    const b = el('button', cls); b.id = id; b.type = 'button';
     b.append(el('span', '', icon), el('span', '', text), el('em'));
-    b.onclick = () => showView(name);
+    b.onclick = run;
     return b;
-  }));
-  document.body.append(rail, side);
+  };
+  const made = new Set();
+  for (const [name, icon, text, group] of VIEWS) {
+    if (!group) { side.append(button('tab', 'tab-' + name, icon, text, () => showView(name))); continue; }
+    if (!made.has(group)) { made.add(group); side.append(button('tab', 'grp-' + group, ...GROUPS[group], () => showView(group))); }
+    const sub = button('sub', 'tab-' + name, icon, text, () => showView(name));
+    sub.dataset.group = group; subs.append(sub);
+  }
+  document.body.append(side);
 })();
 
 function showView(name) {
+  if (GROUPS[name]) name = lastSub[name] || VIEWS.find(v => v[3] === name)[0];
   currentView = name;
-  for (const [key, , text] of VIEWS) {
+  const group = VIEWS.find(v => v[0] === name)[3];
+  if (group) lastSub[group] = name;
+  for (const [key, , text, own] of VIEWS) {
     $('view-' + key).classList.toggle('open', key === name);
     $('tab-' + key).classList.toggle('active', key === name);
-    if (key === name) $('viewTitle').textContent = text;
+    if (own) $('tab-' + key).hidden = own !== group;
+    if (key === name) $('viewTitle').textContent = group ? GROUPS[group][1] : text;
   }
+  for (const key of Object.keys(GROUPS)) $('grp-' + key)?.classList.toggle('active', key === group);
   if (name === 'video') $('tab-video').querySelector('em').textContent = '';
   if (name === 'chat') { $('tab-chat').querySelector('em').textContent = ''; $('log').scrollTop = $('log').scrollHeight; }
+  if (name === 'stats' && typeof renderStats === 'function') setTimeout(renderStats);
   window.scrollTo(0, 0);
 }
 
@@ -1677,8 +1798,8 @@ function renderRail() {
   });
   const add = el('button', 'server add', '+');
   add.title = 'Добавить сервер';
-  add.onclick = () => { showView('settings'); $('codes').open = true; $('roomName').focus(); };
-  $('rail').replaceChildren(...icons, add);
+  add.onclick = () => { showView('friends'); $('codes').open = true; $('roomName').focus(); };
+  $('rail').replaceChildren(el('small', '', 'Кому звонить:'), ...icons, add);
 }
 new MutationObserver(renderRail).observe($('rooms'), { childList: true });
 renderRail();
@@ -1693,7 +1814,7 @@ new MutationObserver(list => {
 
 // подсказки у круглых кнопок
 setInterval(() => $('dock').querySelectorAll('button').forEach(b => b.title = b.textContent), 300);
-showView(friend ? 'call' : 'settings');
+showView(friend ? 'call' : 'friends');
 $('stopShare').onclick = () => stopShare();
 
 // ===== ники =====
@@ -1726,7 +1847,7 @@ function sendSticker(emoji) {
   share({ sticker: emoji }); textWith('Ты', stickerNode(emoji));
 }
 async function sendImage(file) {
-  if (!IMAGE_TYPES.includes(file.type) || file.size > 2000000) return say('Нужна картинка или гифка до 2 МБ.');
+  if (!IMAGE_TYPES.includes(file.type) || file.size > 10e6) return say('Нужна картинка или гифка до 10 МБ.');
   if (!canSend()) return;
   const data = await file.arrayBuffer();
   if (!canSend()) return;
@@ -1737,7 +1858,7 @@ function receiveSticker(code, v) {
   if (typeof v === 'string' && v.length <= 8) { textWith(peerName(code), stickerNode(v)); beep(); notify('chat', peerName(code) + ': стикер'); }
 }
 function receiveImage(code, m) {
-  if (!m || !IMAGE_TYPES.includes(m.type) || !(m.data instanceof ArrayBuffer || ArrayBuffer.isView(m.data)) || m.data.byteLength > 2000000) return;
+  if (!m || !IMAGE_TYPES.includes(m.type) || !(m.data instanceof ArrayBuffer || ArrayBuffer.isView(m.data)) || m.data.byteLength > 10e6) return;
   textWith(peerName(code), imageNode(m.data, m.type)); beep(); notify('chat', peerName(code) + ': картинка');
 }
 
@@ -1810,7 +1931,7 @@ const STATUSES = ['', '🎮 катаю', '🟢 свободен', '😴 сплю
 let avatar = load('tg-avatar', '');
 const cleanText = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
 const goodAvatar = v => typeof v === 'string' && v.startsWith('data:image/jpeg;base64,') && v.length < 60000;
-const myProfile = () => ({ nick: myNick, status: $('myStatus').value, game: cleanText($('myGame').value, 30), avatar });
+const myProfile = () => ({ nick: myNick, status: $('myStatus').value, game: cleanText(window.tgPlaying || $('myGame').value, 30), avatar });
 const profileMessage = () => ({ profile: myProfile() });
 const profiles = load('tg-profiles', {});
 const profileOf = code => profiles[code] || {};
@@ -1835,7 +1956,7 @@ function showNames() {
   for (const p of peers.values()) {
     const info = profileOf(p.id), name = peerName(p.id);
     const text = document.createElement('span');
-    text.textContent = [name, info.status && tr(info.status), info.game].filter(Boolean).join(' · ');
+    text.textContent = [name, info.status && tr(info.status), info.game && tr('играет в') + ' ' + info.game].filter(Boolean).join(' · ');
     p.tag.replaceChildren(avatarNode(info, name), text);
     paintOff(p.off, info, name);
   }
@@ -1946,7 +2067,7 @@ function renderFriends() {
     list.push(friendRow(f.code, [
       ...(online ? [['Позвать', () => invite(f.code)]] : []),
       ['✕', () => { if (!confirm('Убрать из друзей?')) return; friends = friends.filter(x => x !== f); links.get(f.code)?.close(); saveFriends(); renderFriends(); }]],
-      online ? [tr('в сети'), info.status && tr(info.status), info.game].filter(Boolean).join(' · ') : 'не в сети'));
+      online ? [tr('в сети'), info.status && tr(info.status), info.game && tr('играет в') + ' ' + info.game].filter(Boolean).join(' · ') : 'не в сети'));
   }
   for (const code of wanted) list.push(friendRow(code, [['✕', () => { wanted.delete(code); saveFriends(); renderFriends(); }]], 'заявка отправлена, ждём ответа'));
   if (!list.length) list.push(Object.assign(document.createElement('p'), { textContent: 'Пока никого. Обменяйтесь кодами и добавь друга.' }));
@@ -2088,7 +2209,7 @@ $('games').oninput = () => { save('tg-games', $('games').value); drawWheel(games
 drawWheel(games());
 
 showNames(); renderFriends();
-for (const s of document.querySelectorAll('.langPick')) s.onchange = () => { save('tg-lang', s.value); setLanguage(s.value); showNames(); renderFriends(); };
+for (const s of document.querySelectorAll('.langPick')) s.onchange = () => { save('tg-lang', s.value); setLanguage(s.value); showNames(); renderFriends(); listDevices(); };
 setLanguage(lang);
 $('codes').open = !friend || rooms.length > 1;
 // вид кнопок и своего видео по текущему состоянию
@@ -2107,6 +2228,261 @@ setInterval(() => {
 
 $('splash').onclick = () => $('splash').remove();
 $('splash').addEventListener('animationend', e => { if (e.animationName === 'splashOut') $('splash').remove(); });
+// ===== 3.0: громкость демки, указка, пинг, файлы, «толкнуть», статистика, игры, устройства =====
+
+// ----- громкость демки: своя для каждого, кто показывает, можно до 200% -----
+let shareBoost = null;
+function applySharedVolume() {
+  const v = Number($('sharedVolume').value) / 100, video = $('shared'), src = video.srcObject;
+  $('sharedPercent').textContent = Math.round(v * 100) + '%';
+  if (shareBoost && (v <= 1 || shareBoost.src !== src)) { shareBoost.source.disconnect(); shareBoost.gain.disconnect(); shareBoost = null; }
+  if (v > 1 && src && src.getAudioTracks().length) {
+    if (!shareBoost) {
+      const ctx = audio(), source = ctx.createMediaStreamSource(src), gain = ctx.createGain();
+      source.connect(gain).connect(ctx.destination);
+      shareBoost = { source, gain, src };
+    }
+    shareBoost.gain.gain.value = v;
+    video.volume = 0; // звук идёт через усилитель
+  } else video.volume = Math.min(1, v);
+}
+$('sharedVolume').oninput = () => { $('shared').muted = false; if (screenFrom) save('tg-share-vol:' + screenFrom, Number($('sharedVolume').value)); applySharedVolume(); };
+function restoreShareVolume(code) { $('sharedVolume').value = load('tg-share-vol:' + code, 80); applySharedVolume(); }
+$('shared').addEventListener('playing', applySharedVolume);
+
+// ----- указка: щелчок по чужой демке показывает точку на экране того, кто показывает -----
+let press = null, lastPoint = 0;
+function marker(x, y) {
+  const dot = el('div', 'point'); dot.style.left = x + 'px'; dot.style.top = y + 'px';
+  (document.fullscreenElement && document.fullscreenElement !== $('shared') ? document.fullscreenElement : document.body).append(dot);
+  setTimeout(() => dot.remove(), 1500);
+}
+$('shared').addEventListener('pointerdown', e => { if (e.button === 0) press = [e.clientX, e.clientY]; });
+$('shared').addEventListener('pointerup', e => {
+  const from = press; press = null;
+  const p = peers.get(screenFrom), v = $('shared');
+  if (!from || !p || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5 || !v.videoWidth || Date.now() - lastPoint < 250) return;
+  // где внутри плеера лежит сама картинка (с учётом приближения)
+  const box = v.getBoundingClientRect(), k = Math.min(box.width / v.videoWidth, box.height / v.videoHeight);
+  const w = v.videoWidth * k, h = v.videoHeight * k;
+  const x = (e.clientX - box.left - (box.width - w) / 2) / w, y = (e.clientY - box.top - (box.height - h) / 2) / h;
+  if (x < 0 || x > 1 || y < 0 || y > 1) return;
+  lastPoint = Date.now(); marker(e.clientX, e.clientY); sendTo(p, { point: { x, y } });
+});
+function receivePoint(p, at) {
+  if (!screenStream || !at || !(at.x >= 0 && at.x <= 1 && at.y >= 0 && at.y <= 1)) return;
+  window.overlay?.point?.(at.x, at.y);
+}
+
+// ----- пинг -----
+setInterval(async () => {
+  for (const p of peers.values()) {
+    const pc = p.call?.peerConnection;
+    if (!p.live || !pc) { p.ping.textContent = ''; continue; }
+    try {
+      let rtt;
+      (await pc.getStats()).forEach(r => { if (r.type === 'candidate-pair' && r.state === 'succeeded' && r.nominated && r.currentRoundTripTime != null) rtt = r.currentRoundTripTime * 1000; });
+      if (rtt == null) continue;
+      p.ping.textContent = '● ' + Math.round(rtt) + (document.documentElement.lang === 'en' ? ' ms' : ' мс');
+      p.ping.className = 'ping ' + (rtt < 80 ? 'good' : rtt < 180 ? 'mid' : 'bad');
+    } catch (e) {}
+  }
+}, 2000);
+
+// ----- файлы и картинки в чат -----
+const FILE_MAX = 25e6, IMAGE_MAX = 10e6;
+const safeName = n => String(n || 'файл').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(-100);
+function fileNode(data, name) {
+  const a = el('a', 'chatfile', '📄 ' + name + ' (' + (data.byteLength > 1e6 ? (data.byteLength / 1e6).toFixed(1) + ' MB' : Math.ceil(data.byteLength / 1e3) + ' KB') + ')');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' })); a.download = name;
+  return a;
+}
+async function sendFile(file) {
+  if (!file) return;
+  if (IMAGE_TYPES.includes(file.type) && file.size <= IMAGE_MAX) return sendImage(file);
+  if (file.size > FILE_MAX) return say('Файл больше 25 МБ, такой не отправить.');
+  if (!canSend()) return;
+  const data = await file.arrayBuffer(), name = safeName(file.name);
+  if (!canSend()) return;
+  say('Отправляю файл… большой идёт чуть дольше.');
+  share({ file: { name, data } });
+  textWith('Ты', fileNode(data, name));
+}
+function receiveFile(code, f) {
+  if (!f || !(f.data instanceof ArrayBuffer || ArrayBuffer.isView(f.data)) || f.data.byteLength > FILE_MAX) return;
+  textWith(peerName(code), fileNode(f.data, safeName(f.name))); beep(); notify('chat', peerName(code) + ': файл');
+}
+$('attach').onclick = () => $('attachInput').click();
+$('attachInput').onchange = async () => { const list = [...$('attachInput').files]; $('attachInput').value = ''; for (const f of list.slice(0, 10)) await sendFile(f); };
+// перетаскивание файлов в окно
+document.addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+document.addEventListener('drop', async e => {
+  const list = [...e.dataTransfer.files];
+  if (!list.length) return;
+  e.preventDefault(); showView('chat');
+  for (const f of list.slice(0, 10)) await sendFile(f);
+});
+
+// ----- «толкнуть» -----
+let lastNudge = 0;
+const nudged = new Map();
+function buzz() {
+  try {
+    const ctx = audio(), now = ctx.currentTime;
+    [0, .18, .36].forEach(at => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = 220; g.gain.setValueAtTime(.12, now + at); g.gain.exponentialRampToValueAtTime(.001, now + at + .14);
+      o.connect(g).connect(ctx.destination); o.start(now + at); o.stop(now + at + .15);
+    });
+  } catch (e) {}
+}
+$('nudge').onclick = () => {
+  if (!canSend()) return;
+  if (Date.now() - lastNudge < 8000) return say('Не так часто: подожди пару секунд.');
+  lastNudge = Date.now(); share({ nudge: 1 }); say('Толчок отправлен.');
+};
+function receiveNudge(p) {
+  if (Date.now() - (nudged.get(p.id) || 0) < 5000) return;
+  nudged.set(p.id, Date.now());
+  buzz(); window.overlay?.shake?.(); notify('join', peerName(p.id) + ' тебя толкает!'); say(peerName(p.id) + ' тебя толкает!');
+  document.body.classList.remove('shaking'); void document.body.offsetWidth; document.body.classList.add('shaking');
+  setTimeout(() => document.body.classList.remove('shaking'), 700);
+}
+
+// ----- во что играю -----
+const GAMES = { 'thehuntercotw_f.exe': 'theHunter: Call of the Wild', 'farcry3.exe': 'Far Cry 3', 'farcry4.exe': 'Far Cry 4', 'farcry5.exe': 'Far Cry 5', 'farcry6.exe': 'Far Cry 6',
+  'cs2.exe': 'Counter-Strike 2', 'dota2.exe': 'Dota 2', 'valorant-win64-shipping.exe': 'Valorant', 'gta5.exe': 'GTA V', 'gta5_enhanced.exe': 'GTA V', 'rdr2.exe': 'Red Dead Redemption 2',
+  'fortniteclient-win64-shipping.exe': 'Fortnite', 'minecraft.windows.exe': 'Minecraft', 'r5apex.exe': 'Apex Legends', 'r5apex_dx12.exe': 'Apex Legends', 'tslgame.exe': 'PUBG',
+  'rustclient.exe': 'Rust', 'witcher3.exe': 'The Witcher 3', 'cyberpunk2077.exe': 'Cyberpunk 2077', 'eldenring.exe': 'Elden Ring', 'robloxplayerbeta.exe': 'Roblox',
+  'league of legends.exe': 'League of Legends', 'overwatch.exe': 'Overwatch', 'escapefromtarkov.exe': 'Escape from Tarkov', 'phasmophobia.exe': 'Phasmophobia', 'among us.exe': 'Among Us',
+  'forzahorizon5.exe': 'Forza Horizon 5', 'terraria.exe': 'Terraria', 'stardew valley.exe': 'Stardew Valley', 'dayz_x64.exe': 'DayZ', 'left4dead2.exe': 'Left 4 Dead 2',
+  'warframe.x64.exe': 'Warframe', 'fc25.exe': 'EA FC 25', 'fc26.exe': 'EA FC 26' };
+let myGames = load('tg-mygames', {});
+$('showGame').checked = load('tg-showgame', true);
+function setPlaying(title) {
+  $('nowPlaying').textContent = title || '';
+  if ((window.tgPlaying || '') === title) return;
+  window.tgPlaying = title; profileChanged();
+}
+async function checkGame() {
+  if (!window.overlay?.processes || !$('showGame').checked) return setPlaying('');
+  const found = (await window.overlay.processes()).map(x => x.toLowerCase()).find(x => myGames[x] || GAMES[x]);
+  setPlaying(found ? myGames[found] || GAMES[found] : '');
+}
+$('showGame').onchange = () => { save('tg-showgame', $('showGame').checked); checkGame(); };
+function renderGames() {
+  $('gameList').replaceChildren(...Object.entries(myGames).map(([exe, title]) => {
+    const row = el('div', 'keyrow'), del = el('button', '', '✕');
+    del.type = 'button'; del.onclick = () => { delete myGames[exe]; save('tg-mygames', myGames); renderGames(); checkGame(); };
+    row.append(el('span', '', title + ' (' + exe + ')'), del);
+    return row;
+  }));
+}
+$('findGames').onclick = async () => {
+  const list = window.overlay?.windows ? await window.overlay.windows() : [];
+  $('gameExe').replaceChildren(...list.map(x => new Option(x.title.slice(0, 60), x.exe.toLowerCase())));
+  $('gameForm').hidden = !list.length;
+  if (!list.length) return say('Не нашёл запущенных программ с окном.');
+  $('gameExe').onchange();
+};
+$('gameExe').onchange = () => $('gameTitle').value = ($('gameExe').selectedOptions[0]?.textContent || '').slice(0, 30);
+$('gameForm').onsubmit = e => {
+  e.preventDefault();
+  const exe = $('gameExe').value, title = cleanText($('gameTitle').value, 30);
+  if (!exe || !title) return;
+  myGames[exe] = title; save('tg-mygames', myGames); $('gameForm').hidden = true; renderGames(); checkGame();
+};
+if (!window.overlay?.processes) $('gameBox').hidden = true;
+renderGames(); checkGame(); setInterval(checkGame, 15000);
+
+// ----- статистика -----
+let stats = load('tg-stats', {});
+const calls = new Map();
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function countTime() {
+  const now = Date.now();
+  let changed = false;
+  for (const p of peers.values()) {
+    if (!p.live) continue;
+    const s = stats[p.id] ||= { total: 0, count: 0, longest: 0, days: {}, games: {}, last: 0 };
+    let run = calls.get(p.id);
+    // перерыв меньше двух минут считается тем же звонком
+    if (!run || now - run.seen > 120000) { run = { seen: now, length: 0 }; calls.set(p.id, run); s.count++; }
+    const add = Math.min(now - run.seen, 10000);
+    run.seen = now; run.length += add; s.total += add; s.longest = Math.max(s.longest, run.length); s.last = now;
+    s.days[dayKey(now)] = (s.days[dayKey(now)] || 0) + add;
+    for (const day of Object.keys(s.days)) if (day < dayKey(now - 31 * 86400000)) delete s.days[day];
+    const game = window.tgPlaying;
+    if (game && profileOf(p.id).game === game) s.games[game] = (s.games[game] || 0) + add;
+    changed = true;
+  }
+  if (changed) { save('tg-stats', stats); if (currentView === 'stats') renderStats(); }
+}
+setInterval(countTime, 5000);
+function span(ms) {
+  const m = Math.floor(ms / 60000), en = document.documentElement.lang === 'en';
+  if (ms > 0 && !m) return tr('меньше минуты');
+  return (m >= 60 ? Math.floor(m / 60) + (en ? ' h ' : ' ч ') : '') + (m % 60) + (en ? ' min' : ' мин');
+}
+function renderStats() {
+  const list = Object.entries(stats).sort((a, b) => b[1].total - a[1].total).map(([code, s]) => {
+    const card = el('div', 'stat'), head = el('div', 'friend'), name = peerName(code);
+    head.append(avatarNode(profileOf(code), name), el('b', '', name));
+    const week = [0, 1, 2, 3, 4, 5, 6].reduce((sum, i) => sum + (s.days[dayKey(Date.now() - i * 86400000)] || 0), 0);
+    const line = (label, value) => { const row = el('div', 'keyrow'); row.append(el('span', '', label), el('b', '', value)); return row; };
+    card.append(head, line('Всего проговорили', span(s.total)), line('Сегодня', span(s.days[dayKey(Date.now())] || 0)), line('За 7 дней', span(week)),
+      line('Звонков', String(s.count)), line('Самый долгий', span(s.longest)), line('Последний раз', new Date(s.last).toLocaleDateString()),
+      ...Object.entries(s.games).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([game, ms]) => line('🎮 ' + game, span(ms))));
+    return card;
+  });
+  $('statList').replaceChildren(...(list.length ? list : [el('p', '', 'Пока пусто. Статистика копится во время звонков.')]));
+}
+$('statReset').onclick = () => { if (!confirm('Стереть всю статистику?')) return; stats = {}; calls.clear(); save('tg-stats', stats); renderStats(); };
+
+// ----- микрофон и наушники -----
+let testStream = null;
+const micMeter = {};
+async function listDevices() {
+  const all = await navigator.mediaDevices.enumerateDevices();
+  for (const [id, kind, key, word] of [['mics', 'audioinput', 'tg-mic', 'Микрофон'], ['outs', 'audiooutput', 'tg-out', 'Устройство']]) {
+    const list = all.filter(d => d.kind === kind && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications');
+    if (!list.length) continue; // до разрешения браузер не называет устройства
+    $(id).replaceChildren(new Option(tr('по умолчанию'), ''), ...list.map((d, i) => new Option(d.label || word + ' ' + (i + 1), d.deviceId)));
+    const saved = load(key, '');
+    $(id).value = list.some(d => d.deviceId === saved) ? saved : '';
+  }
+}
+for (const [id, key] of [['mics', 'tg-mic'], ['outs', 'tg-out']]) {
+  const saved = load(key, '');
+  if (saved) { $(id).append(new Option('…', saved)); $(id).value = saved; }
+}
+navigator.mediaDevices.addEventListener('devicechange', listDevices);
+listDevices();
+$('mics').onchange = async () => { save('tg-mic', $('mics').value); stopTest(); await $('noise').onchange(); };
+$('outs').onchange = () => { save('tg-out', $('outs').value); applyOutput(); };
+const playTo = node => { const id = $('outs').value; if (node.setSinkId && (node.sinkId || '') !== id) node.setSinkId(id).catch(() => {}); };
+function applyOutput() {
+  document.querySelectorAll('video').forEach(playTo);
+  if (audioCtx) playTo(audioCtx);
+}
+setInterval(applyOutput, 1000);
+function stopTest() {
+  if (testStream) testStream.getTracks().forEach(t => t.stop());
+  testStream = null; $('micTest').textContent = 'Проверить микрофон';
+}
+$('micTest').onclick = async () => {
+  if (testStream) return stopTest();
+  try {
+    testStream = await navigator.mediaDevices.getUserMedia({ audio: audioOptions() });
+    $('micTest').textContent = 'Остановить проверку'; listDevices();
+  } catch (e) { say('Не получилось открыть микрофон.'); }
+};
+setInterval(() => {
+  if (currentView !== 'set-sound') { if (testStream) stopTest(); return; }
+  const source = testStream || stream;
+  $('micLevel').value = source && source.getAudioTracks()[0]?.enabled ? loudness(micMeter, source) : 0;
+}, 150);
+
 </script>
 </body>
 </html>
