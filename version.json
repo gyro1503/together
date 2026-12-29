@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0",
-  "notes": "Звонок до 4 человек, друзья, профили, поиск GIF, YouTube вместе, колесо, 3 языка",
+  "version": "2.1.1",
+  "notes": "Исправлено: при демонстрации экрана не было звука. Ещё выбор звука и полоска уровня.",
   "files": {
-    "index.html": "6d9f571a8db64cfe03323a7844b7afcbfa686560d95ad8956bec8e49a3ee4fab",
-    "main.js": "7dce316fe15f1389f9b766bd2142b6d4eeb2316e06df3d786263bbef60be641a",
-    "preload.js": "72a2e45515601c3c35c158617215b1db5a547392ab25886c837182f6eea58c9d",
-    "package.json": "38803ff4b7af6fa97411875bc5c8cba9a26e86077bf55f5d0a7ab5bcac1047d7",
+    "index.html": "b008b8cd8cfefbe015c11a66d22586a73467d35e5140dc38e46c12aea890db57",
+    "main.js": "9a65f9bbd33b81570610240602b1f52166dfa771258141c13a6076b881dfee8a",
+    "preload.js": "0a9582090e1d9849ef73ba8d3f95372eeb1096e5097d76e5ffa1f189ef108da0",
+    "package.json": "a3b7e8dbb4606975ef83d307e9a15da116657f5e58482ddc3b79c39823cf26a5",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }

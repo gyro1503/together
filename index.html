@@ -209,9 +209,36 @@
   #grid.search{display:block} .found{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .found img{height:76px;border-radius:8px;cursor:pointer}
   body.mini #tiles{gap:0;grid-template-columns:1fr} body.mini #tiles[data-count="2"],body.mini #tiles[data-count="3"]{grid-template-columns:1fr 1fr}
   body.mini #stage .tile video{height:100vh;aspect-ratio:auto;max-height:none} body.mini #tiles[data-count="2"] video,body.mini #tiles[data-count="3"] video{height:auto}
-  body.mini .ctl,body.mini .tag,body.mini #tiles[data-count="0"]{display:none} body.mini.watching #tiles{position:fixed;left:6px;top:28px;width:40vw;margin:0;z-index:1} body.mini.watching #stage .tile video{height:auto}
+  body.mini .ctl,body.mini .tag{display:none} body.mini.watching #tiles{position:fixed;left:6px;top:28px;width:40vw;margin:0;z-index:1} body.mini.watching #stage .tile video{height:auto}
   html[lang="uk"] #tiles[data-count="0"]::before{content:"Тут з’являться інші"} html[lang="en"] #tiles[data-count="0"]::before{content:"Others will show up here"}
   html[lang="uk"] #view-chat #log:empty::before{content:"Тут будуть повідомлення"} html[lang="en"] #view-chat #log:empty::before{content:"Messages will appear here"}
+  /* камера выключена: аватарка и имя вместо чёрного экрана */
+  .camoff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:14px;background:var(--panel);border:1px solid var(--a);box-sizing:border-box;pointer-events:none;font-weight:700;overflow:hidden}
+  .camoff[hidden]{display:none}
+  .camoff .ava{width:96px;height:96px;font-size:42px}
+  .tile.speaking .camoff{border-color:#4ade80;box-shadow:0 0 18px #4ade80}
+  #stage #meOff{inset:auto;top:8px;right:8px;width:22%;max-width:220px;aspect-ratio:16/9;gap:4px;font-size:12px;box-shadow:0 0 12px var(--c)}
+  #meOff .ava{width:42px;height:42px;font-size:20px}
+  body.watching .camoff .ava{width:52px;height:52px;font-size:24px}
+  /* меню справа */
+  body.menu-right #rail{left:auto;right:0}
+  body.menu-right.sounds:not(.mini) #flags{left:202px}
+  body.menu-right #side{left:auto;right:68px;border-right:0;border-left:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+  body.menu-right:not(.mini) main{margin:0 244px 0 0}
+  body.menu-right.sounds:not(.mini) main{margin:0 244px 0 196px}
+  body.menu-right #sounds{right:auto;left:0;border-left:0;border-right:1px solid var(--a)}
+  body.menu-right:not(.mini) #dock{left:0;right:244px}
+  body.menu-right.sounds:not(.mini) #dock{left:196px;right:244px}
+  @media(max-width:700px){body.menu-right:not(.mini) main,body.menu-right.sounds:not(.mini) main{margin:0 120px 0 0}body.menu-right:not(.mini) #dock,body.menu-right.sounds:not(.mini) #dock{left:0;right:120px}}
+  /* клавиши */
+  .keyrow{display:flex;align-items:center;gap:8px;margin:6px 0} .keyrow span{flex:1}
+  .keybtn{min-width:44px;padding:4px 10px;font-size:12px;white-space:nowrap} .keybtn.wait{background:var(--c);box-shadow:0 0 14px var(--b)}
+  #soundList .keybtn{max-width:74px;overflow:hidden;text-overflow:ellipsis;padding:4px 6px;min-width:30px}
+  /* маленькое окно: только камера собеседника */
+  body.mini #stage #me,body.mini #stage #meOff,body.mini #dock,body.mini #stopShare{display:none}
+  body.mini #toast:not([hidden]){bottom:6px!important}
+  body.mini #back{padding:1px 8px;font-size:12px;opacity:.5}
+  body.mini #tiles[data-count="0"]{display:flex;height:100vh;min-height:0;border:0;text-align:center}
 </style>
 </head>
 <body>
@@ -237,8 +264,10 @@
     <video id="shared" autoplay playsinline hidden></video>
     <div id="tiles" data-count="0"></div>
     <video id="me" autoplay playsinline muted></video>
+    <div id="meOff" class="camoff" hidden></div>
   </div>
   <div class="row"><button id="stopShare" class="stop" hidden>⏹ Остановить показ</button><button id="talk" hidden>🎙️ Держи и говори (пробел)</button></div>
+  <div class="row vol" id="shareInfo" hidden>🔊 Что уходит из звука: <meter id="shareLevel" min="0" max="60"></meter><select id="soundMode"><option value="own">без голосов из звонка</option><option value="all">весь звук компьютера</option></select><small id="shareHint"></small></div>
   <div class="row">🎙️ Шумоподавление <select id="noise"><option value="off">Выключено</option><option value="normal">Обычное</option><option value="strong">Сильное</option></select></div>
   <div id="gateRow" hidden>
     <div class="row vol">Твой голос <meter id="level" min="0" max="100"></meter></div>
@@ -294,7 +323,12 @@
   <div class="row">Камера: <select id="cams"><option value="">по умолчанию</option></select><button id="test">Проверить камеру</button></div>
   <div class="row">Фон: <select id="theme"><option value="violet">Фиолетовый неон</option><option value="sunset">Закат</option><option value="ocean">Океан</option><option value="matrix">Матрица</option><option value="rose">Розовый</option><option value="picture">Своя картинка</option></select><button id="pick">Выбрать картинку</button><input type="file" id="file" accept="image/*" hidden></div>
   <div class="row">Надписи на фоне: <input id="words" maxlength="200" placeholder="через запятую"><button id="noWords">Убрать надписи</button></div>
-  <p id="hint">Клавиши (когда это окно активно): M — микрофон, V — камера, P — окно поверх игры, S — показать экран, Q — выйти из комнаты.</p>
+  <div class="row">Меню сбоку: <select id="menuSide"><option value="left">слева</option><option value="right">справа</option></select></div>
+  <div id="keyBox"><b>⌨️ Клавиши</b><div id="keyList"></div>
+    <p id="keyHelp"></p>
+    <p id="keyError"></p>
+    <button type="button" id="keyReset">Вернуть обычные клавиши</button>
+  </div>
   </details>
 </main>
 <aside id="sounds" hidden>
@@ -349,7 +383,10 @@ const WORDS = [
 ['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing']
 ];
 // куски фраз с именами и числами
+WORDS.push(["🔊 Что уходит из звука:", "🔊 Який звук іде:", "🔊 Sound being sent:"],["весь звук компьютера", "увесь звук комп’ютера", "all computer sound"],["без голосов из звонка", "без голосів із дзвінка", "without call voices"],["Звук выключен: поставь галочку «со звуком».", "Звук вимкнено: постав галочку «зі звуком».", "Sound is off: tick “with sound”."],["Windows не отдал звук этому показу.", "Windows не віддала звук цьому показу.", "Windows gave no sound for this share."],["Включи что-нибудь громкое: полоска должна двигаться.", "Увімкни щось гучне: смужка має рухатися.", "Play something loud: the bar should move."]);
+WORDS.push(["Меню сбоку:", "Меню збоку:", "Side menu:"],["слева", "ліворуч", "left"],["справа", "праворуч", "right"],["⌨️ Клавиши", "⌨️ Клавіші", "⌨️ Keys"],["Микрофон вкл / выкл", "Мікрофон увімк / вимк", "Mic on / off"],["Камера вкл / выкл", "Камера увімк / вимк", "Camera on / off"],["Маленькое окно", "Маленьке вікно", "Mini window"],["Показать экран", "Показати екран", "Share screen"],["Выйти из комнаты", "Вийти з кімнати", "Leave the room"],["Нажми…", "Натисни…", "Press…"],["Назначить клавишу", "Призначити клавішу", "Set a key"],["Убрать клавишу", "Прибрати клавішу", "Remove the key"],["Вернуть обычные клавиши", "Повернути звичайні клавіші", "Reset keys"],["Нажми на кнопку, потом на свою клавишу. Esc отменяет, Delete убирает. Клавиши работают и в игре. Одиночная буква перестанет печататься в других программах, поэтому лучше брать F1–F12, цифры на Num-блоке или сочетания с Ctrl.", "Натисни кнопку, потім свою клавішу. Esc скасовує, Delete прибирає. Клавіші працюють і в грі. Одна літера перестане друкуватися в інших програмах, тому краще брати F1–F12, цифри на Num-блоці або поєднання з Ctrl.", "Click a button, then press your key. Esc cancels, Delete removes. Keys work in games too. A single letter will stop typing in other programs, so prefer F1–F12, numpad digits or Ctrl combos."],["Нажми на кнопку, потом на свою клавишу. Esc отменяет, Delete убирает. В браузере клавиши работают, только когда это окно активно.", "Натисни кнопку, потім свою клавішу. Esc скасовує, Delete прибирає. У браузері клавіші працюють, лише коли це вікно активне.", "Click a button, then press your key. Esc cancels, Delete removes. In a browser keys work only while this window is active."]);
 const PARTS = [
+['Эти клавиши заняты другой программой: ','Ці клавіші зайняті іншою програмою: ','These keys are taken by another program: '],
 [' в комнате, твоя камера включена.',' у кімнаті, твоя камера увімкнена.',' joined, your camera is on.'],[' показывает экран. Колесо мыши приближает.',' показує екран. Коліщатко миші наближає.',' is sharing the screen. Scroll to zoom.'],[' хочет в друзья',' хоче в друзі',' wants to be friends'],[' включает видео',' вмикає відео',' started a video'],[' крутит колесо.',' крутить колесо.',' is spinning the wheel.'],[': стикер',': стікер',': sticker'],[': картинка',': картинка',': picture'],
 ['Хочет войти в твою комнату:','Хоче увійти у твою кімнату:','Wants to join your room:'],['Тебя ждут в комнате!','На тебе чекають у кімнаті!','Someone is waiting in the room!'],['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing'],
 ['Ошибка: ','Помилка: ','Error: '],['Камера не открылась: ','Камера не відкрилася: ','Camera failed: '],['Экран не показан: ','Екран не показано: ','Screen not shared: '],['Не получилось открыть окно: ','Не вдалося відкрити вікно: ','Could not open the window: '],['(сервер: ','(сервер: ','(server: '],['(новый код: ','(новий код: ','(new code: '],['Сервер: ','Сервер: ','Server: '],['Удалить сервер «','Видалити сервер «','Delete server “'],['Версия ','Версія ','Version '],['Звук «','Звук «','Sound “'],['» не добавлен: нужен аудиофайл до 1 МБ.','» не додано: потрібен аудіофайл до 1 МБ.','” not added: use audio up to 1 MB.'],['» не добавлен: в набор идут картинки и гифки до 500 КБ.','» не додано: у набір ідуть картинки та гіфки до 500 КБ.','” not added: pictures and GIFs up to 500 KB.'],
@@ -371,7 +408,7 @@ function tr(text) {
   return out;
 }
 // переводим всё, что появляется на экране, кроме чужих сообщений, имён и твоих надписей
-const SKIP = '#log, #rooms, #rail button:not(.add), .tag, .friend b, .friend .ava, #games, #bg, .sources span, #winner, #soundList, textarea, script, style';
+const SKIP = '#log, .camoff, #rooms, #rail button:not(.add), .tag, .friend b, .friend .ava, #games, #bg, .sources span, #winner, #soundList, textarea, script, style';
 const origin = new WeakMap();
 function put(node, key, value, write) {
   let store = origin.get(node);
@@ -497,11 +534,13 @@ function addMessage(who, text, node) {
 // ----- участники (до 4 человек вместе с тобой) -----
 const MAX_OTHERS = 3;
 const peers = new Map(), introduced = new Set();
+// кто сам вышел из комнаты, тому не перезваниваем; кого покинули мы, тот не пищит сразу после
+const gone = new Set(), leftPeers = new Map();
 const anyLive = () => [...peers.values()].some(p => p.live);
 const roomOf = code => rooms.find(r => r.code === code);
 const roomMembers = () => roomOf(friend)?.members || [];
 const isTrusted = code => code === friend || roomMembers().includes(code) || introduced.has(code) || isFriend(code);
-const targets = () => [...new Set([friend, ...roomMembers(), ...introduced])].filter(c => c && c !== id).slice(0, MAX_OTHERS);
+const targets = () => [...new Set([friend, ...roomMembers(), ...introduced])].filter(c => c && c !== id && !gone.has(c)).slice(0, MAX_OTHERS);
 const waiting = () => say('Ты в комнате, камера включена. Ждём остальных: связь соединится сама.');
 const share = msg => { for (const p of peers.values()) if (p.chat && p.chat.open) p.chat.send(msg); };
 const sendTo = (p, msg) => { if (p.chat && p.chat.open) p.chat.send(msg); };
@@ -525,7 +564,8 @@ function getPeer(code) {
   p.muteBtn.onclick = () => { p.muted = !p.muted; applyVolume(p); };
   p.slider.oninput = () => { save('tg-vol:' + code, Number(p.slider.value)); applyVolume(p); };
   ctl.append(p.muteBtn, p.slider, p.percent);
-  tile.append(p.video, p.tag, ctl); p.tile = tile; tile.hidden = true; $('tiles').append(tile);
+  p.off = document.createElement('div'); p.off.className = 'camoff'; p.off.hidden = true;
+  tile.append(p.video, p.off, p.tag, ctl); p.tile = tile; tile.hidden = true; $('tiles').append(tile);
   peers.set(code, p); showNames(); layoutTiles();
   return p;
 }
@@ -548,7 +588,11 @@ const layoutTiles = () => $('tiles').dataset.count = [...peers.values()].filter(
 function drop() { stopShare(); hideShared(); [...peers.values()].forEach(removePeer); }
 
 function leaveRoom() {
-  share({ bye: true }); inRoom = false; drop(); introduced.clear(); $('friend').disabled = false;
+  share({ bye: true }); inRoom = false;
+  // даём прощальному сообщению уйти, и только потом закрываем канал
+  for (const p of peers.values()) { leftPeers.set(p.id, Date.now()); const c = p.chat; p.chat = null; if (c) setTimeout(() => c.close(), 800); }
+  drop(); introduced.clear(); gone.clear(); $('friend').disabled = false;
+  $('cam').textContent = 'Выкл. камеру'; $('mic').textContent = 'Выкл. микрофон';
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; $('me').srcObject = null;
   if (document.pictureInPictureElement) document.exitPictureInPicture();
@@ -579,13 +623,13 @@ function setChat(p, c) {
   p.chat = c;
   const sync = () => { if (p.chat === c) greet(p); };
   if (c.open) sync(); else c.on('open', sync);
-  c.on('data', d => { if (p.chat === c) onData(p, d); });
+  c.on('data', d => { if (p.chat === c || d?.bye) onData(p, d); });
   c.on('close', () => { if (p.chat === c) p.chat = null; });
 }
 
 // новый участник: знакомимся и передаём, кто уже в комнате
 function greet(p) {
-  sendTo(p, profileMessage());
+  sendTo(p, profileMessage()); sendTo(p, camState());
   sendTo(p, { us }); sendTo(p, { board }); syncSounds(p);
   if (entrySound) sendTo(p, { entry: entrySound });
   const list = [...peers.keys()];
@@ -593,7 +637,8 @@ function greet(p) {
 }
 
 function onData(p, d) {
-  if (d && d.bye) { introduced.delete(p.id); return removePeer(p); }
+  if (d && d.bye) { introduced.delete(p.id); gone.add(p.id); return removePeer(p); }
+  if (d && d.cam) { p.off.hidden = d.cam !== 'off'; return; }
   if (d && d.screen === 'off') return screenFrom === p.id ? hideShared() : undefined;
   if (d && d.us) return mergeUs(d.us);
   if (d && d.peers) return meetPeers(d.peers);
@@ -615,7 +660,7 @@ function onData(p, d) {
 
 function meetPeers(list) {
   if (!inRoom || !Array.isArray(list)) return;
-  for (const code of list.slice(0, MAX_OTHERS)) if (/^v-[a-f0-9]{16}$/.test(code) && code !== id) introduced.add(code);
+  for (const code of list.slice(0, MAX_OTHERS)) if (/^v-[a-f0-9]{16}$/.test(code) && code !== id) { gone.delete(code); introduced.add(code); }
 }
 
 // чат работает только когда вы в комнате
@@ -660,9 +705,11 @@ function watch(call) {
   hideShared(); screenIn = call; screenFrom = call.peer;
   call.on('stream', s => {
     if (screenIn !== call) return;
-    $('shared').srcObject = s; $('shared').hidden = false; $('shared').muted = false;
-    // если браузер не даёт играть со звуком, показываем хотя бы картинку
-    $('shared').play().catch(() => { $('shared').muted = true; $('shared').play().catch(() => {}); });
+    // это событие приходит и для картинки, и для звука: второй раз плеер не перезагружаем
+    if ($('shared').srcObject !== s) $('shared').srcObject = s;
+    $('shared').hidden = false; $('shared').muted = false;
+    // выключаем звук, только если браузер правда запрещает его играть
+    $('shared').play().catch(e => { if (e.name !== 'NotAllowedError') return; $('shared').muted = true; $('shared').play().catch(() => {}); });
     document.body.classList.add('watching'); showView('call');
     say(peerName(call.peer) + ' показывает экран. Колесо мыши приближает.');
   });
@@ -678,7 +725,7 @@ async function startShare() {
     const shot = await navigator.mediaDevices.getDisplayMedia({
       video: videoLimits(),
       // без обработки голоса; restrictOwnAudio убирает из захвата звук самой программы
-      audio: $('shareSound').checked && { echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true }
+      audio: $('shareSound').checked && { echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: $('soundMode').value === 'own' }
     });
     if (!anyLive()) return shot.getTracks().forEach(t => t.stop());
     screenStream = shot;
@@ -747,7 +794,7 @@ async function enterRoom() {
   catch (e) { return say('Нет доступа к камере или микрофону.'); }
   finally { joining = false; }
   saveFriend(code);
-  inRoom = true; $('friend').disabled = true; waiting();
+  inRoom = true; gone.clear(); $('friend').disabled = true; waiting();
   const call = pending; hidePrompt();
   if (call && isTrusted(call.peer)) answer(call);
   targets().forEach(dial);
@@ -784,6 +831,7 @@ $('call').onclick = () => {
 
 peer.on('call', call => {
   if (call.metadata === 'screen') return inRoom && peers.has(call.peer) ? watch(call) : call.close();
+  gone.delete(call.peer);
   if (inRoom) {
     if (isTrusted(call.peer)) {
       const p = peers.get(call.peer);
@@ -801,6 +849,7 @@ peer.on('call', call => {
     return;
   }
   // не в комнате: камера не включается без твоего нажатия
+  if (Date.now() - (leftPeers.get(call.peer) || 0) < 12000) return call.close();
   if (Date.now() < quietUntil || (pending && pending.peer !== call.peer)) return call.close();
   if (!pending) { beep(); notify('call', 'Тебе звонят! Открой TOGETHER, чтобы зайти в комнату.'); }
   pending = call; pendingAt = Date.now(); askText(false);
@@ -844,6 +893,7 @@ function toggle(kind, button, name) {
   const t = stream && stream.getTracks().find(x => x.kind === kind);
   if (!t) return;
   t.enabled = !t.enabled;
+  if (kind === 'video') share(camState());
   $(button).textContent = (t.enabled ? 'Выкл. ' : 'Вкл. ') + name;
 }
 $('cam').onclick = () => toggle('video', 'cam', 'камеру');
@@ -852,24 +902,108 @@ $('mic').onclick = () => toggle('audio', 'mic', 'микрофон');
 // значки «выключено», чтобы было видно и в маленьком окне
 setInterval(() => {
   const off = kind => stream && stream.getTracks().some(t => t.kind === kind && !t.enabled);
-  $('flags').textContent = (off('audio') ? '🔇 микрофон выкл  ' : '') + (off('video') ? '🚫 камера выкл  ' : '') + (screenStream ? '🖥 ты показываешь экран' : '');
+  $('flags').textContent = document.body.classList.contains('mini')
+    ? (off('audio') ? '🔇 ' : '') + (off('video') ? '🚫' : '')
+    : (off('audio') ? '🔇 микрофон выкл  ' : '') + (off('video') ? '🚫 камера выкл  ' : '') + (screenStream ? '🖥 ты показываешь экран' : '');
 }, 200);
 
-// в приложении клавиши обрабатывает само приложение
-if (window.overlay) $('hint').textContent =
-  'Клавиши (работают и в игре): Ctrl+Alt+M — микрофон, Ctrl+Shift+V — камера, Ctrl+Shift+P — маленькое окно, Ctrl+Alt+S — показать экран, Ctrl+Shift+Q — выйти из комнаты.';
-
-// e.code не зависит от раскладки клавиатуры
-const keys = { KeyM: 'mic', KeyV: 'cam', KeyP: 'pip', KeyS: 'screen', KeyQ: 'end' };
-document.addEventListener('keydown', e => {
-  if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
-  if (window.overlay || !keys[e.code]) return;
-  e.preventDefault();
-  $(keys[e.code]).click();
-});
 // ===== общие данные: «Наше время» и доска =====
 const load = (key, def) => { try { return JSON.parse(localStorage.getItem(key)) || def; } catch (e) { return def; } };
 const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { say('Память программы переполнена: очисти доску.'); } };
+
+// ===== свои клавиши =====
+const ACTIONS = [['mic', 'Микрофон вкл / выкл'], ['cam', 'Камера вкл / выкл'], ['pip', 'Маленькое окно'], ['screen', 'Показать экран'], ['end', 'Выйти из комнаты']];
+// в программе клавиши работают и в игре, в браузере только когда окно активно
+const inApp = !!window.overlay?.keys;
+const DEFAULT_KEYS = inApp
+  ? { mic: 'Control+Alt+M', cam: 'Control+Shift+V', pip: 'Control+Shift+P', screen: 'Control+Alt+S', end: 'Control+Shift+Q' }
+  : { mic: 'M', cam: 'V', pip: 'P', screen: 'S', end: 'Q' };
+let binds = load('tg-keys', null) || { ...DEFAULT_KEYS };
+let capturing = null;
+
+const CODES = { Space: 'Space', Tab: 'Tab', Enter: 'Return', Backspace: 'Backspace', Delete: 'Delete', Insert: 'Insert',
+  Home: 'Home', End: 'End', PageUp: 'PageUp', PageDown: 'PageDown', ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right',
+  Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backquote: '`',
+  NumpadAdd: 'numadd', NumpadSubtract: 'numsub', NumpadMultiply: 'nummult', NumpadDivide: 'numdiv', NumpadDecimal: 'numdec', PrintScreen: 'PrintScreen', ScrollLock: 'Scrolllock' };
+// e.code не зависит от раскладки клавиатуры
+function accel(e) {
+  const c = e.code;
+  const key = /^Key[A-Z]$/.test(c) ? c.slice(3) : /^Digit\d$/.test(c) ? c.slice(5) : /^Numpad\d$/.test(c) ? 'num' + c.slice(6)
+    : /^F([1-9]|1\d|2[0-4])$/.test(c) ? c : CODES[c];
+  if (!key) return '';
+  return [e.ctrlKey && 'Control', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Super', key].filter(Boolean).join('+');
+}
+const keyName = k => k.replace('Control', 'Ctrl').replace('Super', 'Win').replace(/num(\d)$/, 'Num $1')
+  .replace('numadd', 'Num +').replace('numsub', 'Num -').replace('nummult', 'Num *').replace('numdiv', 'Num /').replace('numdec', 'Num .');
+
+function paintKeys() {
+  for (const b of document.querySelectorAll('.keybtn')) {
+    const wait = capturing === b.dataset.action, key = binds[b.dataset.action];
+    b.classList.toggle('wait', wait);
+    b.textContent = wait ? 'Нажми…' : key ? keyName(key) : '⌨️';
+    b.title = key ? keyName(key) : 'Назначить клавишу';
+  }
+}
+async function applyKeys() {
+  paintKeys();
+  if (!inApp) return;
+  const failed = await window.overlay.keys(capturing ? {} : { ...binds });
+  $('keyError').textContent = failed && failed.length ? 'Эти клавиши заняты другой программой: ' + failed.map(keyName).join(', ') : '';
+}
+function keyButton(action) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'keybtn'; b.dataset.action = action;
+  const key = binds[action];
+  b.textContent = key ? keyName(key) : '⌨️';
+  b.title = key ? keyName(key) : 'Назначить клавишу';
+  b.onclick = () => { capturing = capturing === action ? null : action; b.blur(); applyKeys(); };
+  return b;
+}
+$('keyList').replaceChildren(...ACTIONS.map(([action, text]) => {
+  const row = document.createElement('div'), label = document.createElement('span'), clear = document.createElement('button');
+  row.className = 'keyrow'; label.textContent = text;
+  clear.type = 'button'; clear.textContent = '✕'; clear.title = 'Убрать клавишу';
+  clear.onclick = () => { delete binds[action]; save('tg-keys', binds); capturing = null; applyKeys(); };
+  row.append(label, keyButton(action), clear);
+  return row;
+}));
+$('keyHelp').textContent = inApp
+  ? 'Нажми на кнопку, потом на свою клавишу. Esc отменяет, Delete убирает. Клавиши работают и в игре. Одиночная буква перестанет печататься в других программах, поэтому лучше брать F1–F12, цифры на Num-блоке или сочетания с Ctrl.'
+  : 'Нажми на кнопку, потом на свою клавишу. Esc отменяет, Delete убирает. В браузере клавиши работают, только когда это окно активно.';
+$('keyReset').onclick = () => { binds = { ...DEFAULT_KEYS }; capturing = null; save('tg-keys', binds); applyKeys(); };
+
+document.addEventListener('keydown', e => {
+  if (capturing) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (e.repeat) return;
+    if (e.code === 'Escape') capturing = null;
+    else if (e.code === 'Delete' && !e.ctrlKey && !e.altKey && !e.shiftKey) { delete binds[capturing]; capturing = null; }
+    else {
+      const key = accel(e);
+      if (!key) return; // нажат только Ctrl, Alt или Shift: ждём дальше
+      for (const other of Object.keys(binds)) if (binds[other] === key) delete binds[other];
+      binds[capturing] = key; capturing = null;
+    }
+    save('tg-keys', binds); applyKeys(); return;
+  }
+  // в программе клавиши обрабатывает само приложение
+  if (inApp || e.repeat || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const key = accel(e), action = key && Object.keys(binds).find(a => binds[a] === key);
+  if (!action) return;
+  e.preventDefault();
+  if (action.startsWith('snd:')) window.playBound(action.slice(4)); else $(action).click();
+}, true);
+window.playBound = async soundId => {
+  const sound = (await roomSounds()).find(x => x.id === soundId);
+  if (sound) fire(sound);
+};
+applyKeys();
+
+// сторона меню
+const setMenuSide = v => { document.body.classList.toggle('menu-right', v === 'right'); $('menuSide').value = v === 'right' ? 'right' : 'left'; };
+$('menuSide').onchange = () => { save('tg-menu', $('menuSide').value); setMenuSide($('menuSide').value); };
+setMenuSide(load('tg-menu', 'left'));
+
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 const key = base => friend ? base + ':' + friend : base;
@@ -1128,7 +1262,7 @@ function soundRow(sound) {
   play.textContent = sound.name; play.onclick = () => fire(sound);
   del.textContent = '✕'; del.title = 'Удалить у обоих';
   del.onclick = () => { removeSound(sound.id); share({ delSound: sound.id }); };
-  row.append(play, del);
+  row.append(play, keyButton('snd:' + sound.id), del);
   return row;
 }
 async function listSounds() {
@@ -1141,6 +1275,7 @@ function removeSound(soundId) {
   if (!db || !goodId(soundId)) return;
   const gone = load(goneKey(), []);
   if (!gone.includes(soundId)) save(goneKey(), [...gone, soundId].slice(-500));
+  if (binds['snd:' + soundId]) { delete binds['snd:' + soundId]; save('tg-keys', binds); applyKeys(); }
   const r = store('readonly').get(soundId);
   r.onsuccess = () => { if (r.result && r.result.room === friend) store('readwrite').delete(soundId).onsuccess = listSounds; };
 }
@@ -1361,6 +1496,24 @@ async function tuneShare() {
     try { await sender.setParameters(p); } catch (e) {}
   }
 }
+// звук показа: полоска у того, кто показывает, чтобы сразу видеть, идёт ли он
+$('soundMode').value = load('tg-share-mode', 'own');
+$('soundMode').onchange = async () => {
+  save('tg-share-mode', $('soundMode').value);
+  if (screenStream) { stopShare(); await startShare(); }
+};
+const shareMeter = {};
+setInterval(() => {
+  $('shareInfo').hidden = !screenStream;
+  if (!screenStream) return;
+  const track = screenStream.getAudioTracks()[0];
+  const level = track && track.enabled ? loudness(shareMeter, screenStream) : 0;
+  $('shareLevel').value = level;
+  const hint = !$('shareSound').checked ? 'Звук выключен: поставь галочку «со звуком».'
+    : !track ? 'Windows не отдал звук этому показу.'
+    : 'Включи что-нибудь громкое: полоска должна двигаться.';
+  if ($('shareHint').dataset.text !== hint) $('shareHint').textContent = $('shareHint').dataset.text = hint;
+}, 200);
 $('quality').value = load('tg-quality', 'medium');
 $('quality').onchange = () => { save('tg-quality', $('quality').value); tuneShare(); };
 $('shareSound').checked = load('tg-share-sound', true);
@@ -1479,7 +1632,7 @@ let currentView = 'call';
   const main = document.querySelector('main');
   const row = key => $(key).closest('.row');
   const parts = {
-    call: [$('incoming'), $('call'), $('stage'), $('watchRow'), row('talk')],
+    call: [$('incoming'), $('call'), $('stage'), $('watchRow'), row('talk'), $('shareInfo')],
     friends: [$('pageFriends')], video: [$('pageVideo')], wheel: [$('pageWheel')],
     chat: [$('log'), $('send')],
     us: [$('together').closest('details')],
@@ -1673,15 +1826,22 @@ function avatarNode(p, name) {
   else n.textContent = [...(name || '?')][0].toUpperCase();
   return n;
 }
+const camState = () => ({ cam: stream && stream.getVideoTracks().some(t => !t.enabled) ? 'off' : 'on' });
+function paintOff(box, info, name) {
+  const text = document.createElement('span'); text.textContent = name;
+  box.replaceChildren(avatarNode(info, name), text);
+}
 function showNames() {
   for (const p of peers.values()) {
     const info = profileOf(p.id), name = peerName(p.id);
     const text = document.createElement('span');
     text.textContent = [name, info.status && tr(info.status), info.game].filter(Boolean).join(' · ');
     p.tag.replaceChildren(avatarNode(info, name), text);
+    paintOff(p.off, info, name);
   }
   $('nick').value = myNick;
   $('myAvatar').replaceChildren(avatarNode({ avatar }, myNick));
+  paintOff($('meOff'), { avatar }, myNick);
 }
 function profileChanged() { share(profileMessage()); friendsBroadcast(profileMessage()); showNames(); }
 function setNick(v) {
@@ -1939,6 +2099,8 @@ setInterval(() => {
   $('cam').classList.toggle('off', off('video'));
   $('screen').classList.toggle('active', !!screenStream);
   $('me').classList.toggle('has', !!stream);
+  $('meOff').hidden = !off('video');
+  $('me').style.visibility = off('video') ? 'hidden' : '';
   $('call').hidden = inRoom;
   $('stopShare').hidden = !screenStream;
 }, 200);

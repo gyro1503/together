@@ -129,14 +129,21 @@ else app.whenReady().then(() => {
   ipcMain.on('overlay', toggleMini);
   ipcMain.handle('version', () => VERSION);
   ipcMain.handle('update', update);
-  const failed = Object.entries({
-    'CommandOrControl+Alt+M': () => click('mic'),
-    'CommandOrControl+Shift+V': () => click('cam'),
-    'CommandOrControl+Shift+P': toggleMini,
-    'CommandOrControl+Alt+S': () => click('screen'),
-    'CommandOrControl+Shift+Q': () => click('end')
-  }).filter(([key, run]) => !globalShortcut.register(key, run)).map(([key]) => key);
-  if (failed.length) dialog.showMessageBox(win, { message: 'Клавиши заняты другой программой: ' + failed.join(', ') });
+  // клавиши назначаются в настройках, окно присылает список целиком
+  ipcMain.handle('keys', (e, map) => {
+    globalShortcut.unregisterAll();
+    const failed = [];
+    for (const [action, key] of Object.entries(map || {}).slice(0, 100)) {
+      let run;
+      if (action === 'pip') run = toggleMini;
+      else if (['mic', 'cam', 'screen', 'end'].includes(action)) run = () => click(action);
+      else if (/^snd:[a-z0-9]{6,30}$/.test(action)) run = () => win.webContents.executeJavaScript(`window.playBound('${action.slice(4)}')`, true);
+      else continue;
+      try { if (!globalShortcut.register(String(key), run)) failed.push(String(key)); }
+      catch (err) { failed.push(String(key)); }
+    }
+    return failed;
+  });
   app.on('second-instance', show);
 });
 app.on('before-quit', () => { quitting = true; });
