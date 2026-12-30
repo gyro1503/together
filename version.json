@@ -1,11 +1,11 @@
 {
-  "version": "3.0.2",
-  "notes": "Таблица «Наше время» всегда сбоку, доска открыта прямо под звонком",
+  "version": "3.1.0",
+  "notes": "Микрофон чинит себя сам и предупреждает, если тебя не слышно; переписка сохраняется; видно поверх игры, кто говорит",
   "files": {
-    "index.html": "bf22335708183221472a532e49f90d4a75231379a753b75fb3f1c359929b2f67",
-    "main.js": "3399d97298d8ed8b5e0d55384ab66d160586a530eb99b660f817c99eb7e1233b",
-    "preload.js": "15e47a6ad7153cd881c890b802861f016ec5314ca676715e73b32f082e9ec771",
-    "package.json": "205b7591c2dfd2d8a07c6732bb59674d5cd6877a136180304828a18ab9f84ff6",
+    "index.html": "3647e5846f7d147c8ce640bc06816d5898065d4aa63bf458e5f5babc58a35832",
+    "main.js": "be0991bd7f63c3e254662b4587a5d73a00e83df3c148e0656c47631d121ca3f9",
+    "preload.js": "d042e7681be907dec84aad6ab89975471ca06edc2bb4be82c3f4f5e4851e7279",
+    "package.json": "a30ec39fe7538c90ab70b104e33ccb9f9f1eace515f869a66ad20eb4a82fc68d",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }

@@ -284,6 +284,10 @@
   body.uspanel.menu-right:not(.mini) #dock{left:292px}
   body.uspanel.menu-right.sounds:not(.mini) #usPanel{left:196px}
   body.uspanel.menu-right.sounds:not(.mini) #dock{left:488px}
+  #micWarn{position:fixed;z-index:20;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;max-width:92vw;padding:8px 14px;border-radius:12px;background:#8f1d2c;border:1px solid #ff5c7a;color:#fff;box-shadow:0 0 18px #ff2f5c88;white-space:nowrap}
+  #micWarn[hidden]{display:none} #micWarn b:empty{display:none}
+  body.mini #micWarn{top:auto;bottom:4px;font-size:11px;padding:4px 8px;white-space:normal}
+  #clearChat{font-size:12px;opacity:.6;margin-top:6px}
 </style>
 </head>
 <body>
@@ -440,6 +444,7 @@ const WORDS = [
 ['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing']
 ];
 // куски фраз с именами и числами
+WORDS.push(["Микрофон не открывается. Проверь, что он подключён.", "Мікрофон не відкривається. Перевір, що він підключений.", "The microphone will not open. Check that it is plugged in."],["Микрофон пропал, подключил заново.", "Мікрофон зник, підключив знову.", "The microphone dropped out, reconnected it."],["Подключил новый микрофон.", "Підключив новий мікрофон.", "Switched to the new microphone."],["Микрофон выключен, тебя не слышно.", "Мікрофон вимкнено, тебе не чути.", "Your mic is off, nobody can hear you."],["Включить", "Увімкнути", "Turn on"],["Твой голос тише порога, и его обрезает.", "Твій голос тихіший за поріг, і його обрізає.", "Your voice is below the threshold and gets cut off."],["Обычное шумоподавление", "Звичайне шумозаглушення", "Normal noise suppression"],["тебя не слышит. Перезапускаю микрофон.", "тебе не чує. Перезапускаю мікрофон.", "cannot hear you. Restarting the microphone."],["Очистить переписку", "Очистити листування", "Clear chat"],["Удалить всю переписку этого сервера на этом компьютере?", "Видалити все листування цього сервера на цьому комп’ютері?", "Delete the whole chat history of this server on this computer?"],[" Показывать поверх игры, кто говорит", " Показувати поверх гри, хто говорить", " Show who is talking over the game"],["Показывать поверх игры, кто говорит", "Показувати поверх гри, хто говорить", "Show who is talking over the game"]);
 WORDS.push(["меньше минуты", "менше хвилини", "under a minute"]);
 WORDS.push(["Отправляю файл… большой идёт чуть дольше.", "Надсилаю файл… великий іде трохи довше.", "Sending the file… big ones take longer."]);
 WORDS.push(["Вместе", "Разом", "Together"],["Статистика", "Статистика", "Stats"],["Звук", "Звук", "Sound"],["Камера", "Камера", "Camera"],["Клавиши", "Клавіші", "Keys"],["Вид", "Вигляд", "Look"],["Программа", "Програма", "App"],["Толкнуть", "Штовхнути", "Nudge"],["Кому звонить:", "Кому дзвонити:", "Call:"],["Отправить файл", "Надіслати файл", "Send a file"],["🎤 Микрофон:", "🎤 Мікрофон:", "🎤 Microphone:"],["🎧 Наушники или колонки:", "🎧 Навушники чи колонки:", "🎧 Headphones or speakers:"],["Проверить микрофон", "Перевірити мікрофон", "Test microphone"],["Остановить проверку", "Зупинити перевірку", "Stop test"],["Стереть статистику", "Стерти статистику", "Clear stats"],["Стереть всю статистику?", "Стерти всю статистику?", "Clear all stats?"],["Показывать друзьям, во что я играю", "Показувати друзям, у що я граю", "Show friends what I play"],["Сейчас вижу игру:", "Зараз бачу гру:", "Detected game:"],["+ Добавить свою игру", "+ Додати свою гру", "+ Add my game"],["Запусти игру, нажми «Добавить свою игру» и выбери её в списке.", "Запусти гру, натисни «Додати свою гру» і вибери її у списку.", "Start the game, press “Add my game” and pick it in the list."],["Не нашёл запущенных программ с окном.", "Не знайшов запущених програм з вікном.", "No running programs with a window."],["Всего проговорили", "Усього проговорили", "Total time"],["Сегодня", "Сьогодні", "Today"],["За 7 дней", "За 7 днів", "Last 7 days"],["Звонков", "Дзвінків", "Calls"],["Самый долгий", "Найдовший", "Longest"],["Последний раз", "Востаннє", "Last time"],["Пока пусто. Статистика копится во время звонков.", "Поки порожньо. Статистика збирається під час дзвінків.", "Nothing yet. Stats add up during calls."],["Файл больше 25 МБ, такой не отправить.", "Файл більший за 25 МБ, такий не надіслати.", "Files over 25 MB cannot be sent."],["Нужна картинка или гифка до 10 МБ.", "Потрібна картинка чи гіфка до 10 МБ.", "Pick an image or GIF up to 10 MB."],["Не так часто: подожди пару секунд.", "Не так часто: зачекай кілька секунд.", "Not so fast, wait a few seconds."],["Толчок отправлен.", "Штовхнув.", "Nudge sent."],["играет в", "грає в", "playing"],["Не получилось открыть микрофон.", "Не вдалося відкрити мікрофон.", "Could not open the microphone."]);
@@ -591,6 +596,7 @@ function addMessage(who, text, node) {
   line.append(name, node || text);
   $('log').append(line);
   $('log').scrollTop = $('log').scrollHeight;
+  if (friend) remember({ room: friend, who: own ? 'Ты' : who, text, saved: node?.saved, t: Date.now() });
   $('toast').textContent = label + ': ' + (node ? node.textContent || '🖼️ картинка' : text);
   $('toast').hidden = false;
   clearTimeout(toastTimer);
@@ -696,7 +702,7 @@ function setChat(p, c) {
 
 // новый участник: знакомимся и передаём, кто уже в комнате
 function greet(p) {
-  sendTo(p, profileMessage()); sendTo(p, camState());
+  sendTo(p, profileMessage()); sendTo(p, camState()); sendTo(p, { v31: 1 });
   sendTo(p, { us }); sendTo(p, { board }); syncSounds(p);
   if (entrySound) sendTo(p, { entry: entrySound });
   const list = [...peers.keys()];
@@ -707,6 +713,8 @@ function onData(p, d) {
   if (d && d.bye) { introduced.delete(p.id); gone.add(p.id); return removePeer(p); }
   if (d && d.cam) { p.off.hidden = d.cam !== 'off'; return; }
   if (d && d.point) return receivePoint(p, d.point);
+  if (d && d.v31) { p.can31 = true; return; }
+  if (d && d.hear) { p.hearsAt = Date.now(); return; }
   if (d && d.nudge) return receiveNudge(p);
   if (d && d.file) return receiveFile(p.id, d.file);
   if (d && d.screen === 'off') return screenFrom === p.id ? hideShared() : undefined;
@@ -1448,7 +1456,7 @@ setInterval(() => {
   $('me').classList.toggle('speaking', !!track && track.enabled && level > 6);
   if (level >= Number($('threshold').value)) gateAt = Date.now();
   // в фоновой вкладке браузера таймеры медленные, поэтому там не глушим
-  setSending($('noise').value !== 'strong' || Date.now() - gateAt < 500 || (!window.overlay && document.hidden));
+  setSending($('noise').value !== 'strong' || Date.now() - gateAt < 900 || (!window.overlay && document.hidden));
 }, 80);
 
 // «сильный» режим: пока ты молчишь, звук не отправляется
@@ -1631,7 +1639,7 @@ function renderRooms() {
     del.textContent = '✕';
     del.onclick = () => {
       if (!confirm('Удалить сервер «' + r.name + '»?')) return;
-      rooms = rooms.filter(x => x !== r); save('tg-rooms', rooms);
+      rooms = rooms.filter(x => x !== r); save('tg-rooms', rooms); forget(r.code);
       if (r.code === friend) { if (inRoom) leaveRoom(); $('log').replaceChildren(); friend = ''; useRoom(rooms[0] ? rooms[0].code : ''); }
       else renderRooms();
     };
@@ -1824,7 +1832,7 @@ renderRail();
 // счётчик непрочитанных у чата
 new MutationObserver(list => {
   if (currentView === 'chat') return;
-  const fresh = list.flatMap(m => [...m.addedNodes]).filter(n => !n.classList?.contains('mine'));
+  const fresh = list.flatMap(m => [...m.addedNodes]).filter(n => !n.classList?.contains('mine') && !n.classList?.contains('old'));
   const em = $('tab-chat').querySelector('em');
   if (fresh.length) em.textContent = Math.min(99, Number(em.textContent || 0) + fresh.length);
 }).observe($('log'), { childList: true });
@@ -1846,10 +1854,11 @@ const STICKERS = ['🥰', '😘', '🤗', '😂', '🥺', '😡', '😴', '🎮'
 let mine = load('tg-stickers', []);
 
 const textWith = (who, node) => addMessage(who, '', node);
-function stickerNode(emoji) { return el('span', 'bigsticker', emoji); }
+function stickerNode(emoji) { const n = el('span', 'bigsticker', emoji); n.saved = { sticker: emoji }; return n; }
 function imageNode(data, type) {
   const img = el('img', 'chatimg');
   img.src = URL.createObjectURL(new Blob([data], { type }));
+  img.saved = { image: data, type };
   img.onload = () => $('log').scrollTop = $('log').scrollHeight;
   img.onclick = () => img.classList.toggle('large');
   return img;
@@ -2107,7 +2116,7 @@ $('copyMine').onclick = () => navigator.clipboard.writeText(id).then(() => say('
 const KLIPY = 'ljgzgDNVsIVljCKORVTFa9oCietmihtkPFivqPdeAO9Goc9HakJ0TUwllocwCd7e';
 const goodGif = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname.endsWith('.klipy.com'); } catch (e) { return false; } };
 function gifNode(url) {
-  const img = document.createElement('img'); img.className = 'chatimg'; img.src = url; img.alt = 'GIF';
+  const img = document.createElement('img'); img.className = 'chatimg'; img.src = url; img.alt = 'GIF'; img.saved = { gif: url };
   img.onload = () => $('log').scrollTop = $('log').scrollHeight;
   img.onclick = () => img.classList.toggle('large');
   return img;
@@ -2311,7 +2320,7 @@ const FILE_MAX = 25e6, IMAGE_MAX = 10e6;
 const safeName = n => String(n || 'файл').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(-100);
 function fileNode(data, name) {
   const a = el('a', 'chatfile', '📄 ' + name + ' (' + (data.byteLength > 1e6 ? (data.byteLength / 1e6).toFixed(1) + ' MB' : Math.ceil(data.byteLength / 1e3) + ' KB') + ')');
-  a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' })); a.download = name;
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' })); a.download = name; a.saved = { file: data, name };
   return a;
 }
 async function sendFile(file) {
@@ -2498,6 +2507,168 @@ setInterval(() => {
   if (currentView !== 'set-sound') { if (testStream) stopTest(); return; }
   const source = testStream || stream;
   $('micLevel').value = source && source.getAudioTracks()[0]?.enabled ? loudness(micMeter, source) : 0;
+}, 150);
+
+// ===== 3.1: микрофон чинит себя сам, переписка сохраняется, «кто говорит» поверх игры =====
+
+// ----- присмотр за микрофоном -----
+const micTrack = () => stream && stream.getAudioTracks()[0];
+let micBusy = false, micLost = 0, micDefault = '', lastRepair = 0;
+async function repairMic(why) {
+  const mine = stream, old = micTrack();
+  if (micBusy || !old) return;
+  micBusy = true; lastRepair = Date.now();
+  try {
+    let track;
+    try { track = (await navigator.mediaDevices.getUserMedia({ audio: audioOptions() })).getAudioTracks()[0]; }
+    catch (e) { $('mics').value = ''; track = (await navigator.mediaDevices.getUserMedia({ audio: audioOptions() })).getAudioTracks()[0]; }
+    if (stream !== mine) return track.stop();
+    track.enabled = old.enabled;
+    mine.removeTrack(old); mine.addTrack(track);
+    await swapTrack(old, track); old.stop(); applyTalk();
+    if (why) say(why);
+  } catch (e) { say('Микрофон не открывается. Проверь, что он подключён.'); }
+  finally { micBusy = false; }
+}
+setInterval(async () => {
+  const t = micTrack();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  if (!t) { micLost = 0; return; }
+  if (t.muted) micLost ||= Date.now(); else micLost = 0;
+  if (Date.now() - lastRepair > 8000 && (t.readyState === 'ended' || (micLost && Date.now() - micLost > 4000)))
+    return repairMic('Микрофон пропал, подключил заново.');
+  // каждому участнику должен уходить именно нынешний микрофон
+  for (const p of peers.values()) {
+    const sender = p.call?.peerConnection?.getTransceivers().find(x => x.receiver.track.kind === 'audio')?.sender;
+    if (sender && sender.track !== t) { try { await sender.replaceTrack(t); } catch (e) {} }
+  }
+}, 2000);
+// сменился микрофон по умолчанию (воткнули наушники): переходим на новый
+async function defaultMic() {
+  const all = await navigator.mediaDevices.enumerateDevices();
+  return all.find(d => d.kind === 'audioinput' && d.deviceId === 'default')?.label || '';
+}
+defaultMic().then(v => micDefault = v);
+navigator.mediaDevices.addEventListener('devicechange', async () => {
+  const now = await defaultMic();
+  const changed = micDefault && now && now !== micDefault;
+  micDefault = now || micDefault;
+  if (changed && !$('mics').value) repairMic('Подключил новый микрофон.');
+});
+
+// ----- предупреждения: тебя сейчас не слышно -----
+const warnBox = el('div'); warnBox.id = 'micWarn'; warnBox.hidden = true;
+const warnName = el('b'), warnText = el('span'), warnFix = el('button'); warnFix.type = 'button';
+warnBox.append(warnName, warnText, warnFix); document.body.append(warnBox);
+let warnKind = '', warnUntil = 0;
+function warn(kind, name, text, button, run) {
+  warnKind = kind; warnUntil = Date.now() + 6000;
+  warnName.textContent = name; warnText.textContent = text;
+  warnFix.hidden = !button; warnFix.textContent = button || '';
+  warnFix.onclick = () => { run(); unwarn(kind); };
+  warnBox.hidden = false;
+}
+function unwarn(kind) { if (kind === warnKind) warnBox.hidden = true; }
+
+const spy = {};
+let mutedTalk = 0, quietTalk = 0, talkTime = 0;
+setInterval(() => {
+  const t = micTrack(), live = [...peers.values()].filter(p => p.live);
+  if (!warnBox.hidden && Date.now() > warnUntil) warnBox.hidden = true;
+  // выключен: слушаем копию микрофона, чтобы заметить, что ты говоришь в пустоту
+  const muted = !!t && !t.enabled && !ptt() && live.length > 0;
+  if (muted && !spy.track) { spy.track = t.clone(); spy.track.enabled = true; spy.src = new MediaStream([spy.track]); }
+  if (!muted && spy.track) { spy.track.stop(); spy.track = null; spy.src = null; unwarn('muted'); }
+  mutedTalk = muted && loudness(spy, spy.src) > 10 ? mutedTalk + 1 : Math.max(0, mutedTalk - 0.25);
+  if (mutedTalk > 4) warn('muted', '', 'Микрофон выключен, тебя не слышно.', 'Включить', () => { t.enabled = true; mutedTalk = 0; });
+
+  const level = t && t.enabled ? Number($('level').value) : 0;
+  const threshold = Number($('threshold').value), strong = $('noise').value === 'strong';
+  // сильное шумоподавление режет тихий голос
+  if (strong && level >= threshold) quietTalk = 0;
+  else if (strong && live.length && level > 6 && Date.now() - gateAt > 900) quietTalk++;
+  if (quietTalk > 15) {
+    quietTalk = 0;
+    warn('gate', '', 'Твой голос тише порога, и его обрезает.', 'Обычное шумоподавление', () => { $('noise').value = 'normal'; $('noise').onchange(); });
+  }
+  // собеседник отвечает «слышу»; если говоришь, а ответа нет, перезапускаем микрофон
+  if (live.length && level > Math.max(10, strong ? threshold : 0)) talkTime += 150;
+  const now = Date.now();
+  for (const p of live) {
+    if (p.hearsAt && now - p.hearsAt < 3000) { talkTime = 0; unwarn('deaf'); $('me').dataset.heard = '1'; continue; }
+    if (p.can31 && talkTime > 3000) {
+      talkTime = 0;
+      warn('deaf', peerName(p.id) + ' ', 'тебя не слышит. Перезапускаю микрофон.', '', () => {});
+      if (now - lastRepair > 30000) repairMic();
+    }
+  }
+}, 150);
+setInterval(() => { for (const p of peers.values()) if (p.loudAt && Date.now() - p.loudAt < 1200) sendTo(p, { hear: 1 }); }, 1000);
+
+// ----- переписка сохраняется на этом компьютере -----
+const HISTORY_MAX = 300;
+const historyDb = new Promise(done => {
+  const q = indexedDB.open('tg-history', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('m', { autoIncrement: true }).createIndex('room', 'room');
+  q.onsuccess = () => done(q.result); q.onerror = () => done(null);
+});
+async function remember(entry) {
+  const db = await historyDb;
+  if (!db) return;
+  const store = db.transaction('m', 'readwrite').objectStore('m');
+  store.add(entry).onsuccess = () => {
+    store.index('room').getAllKeys(entry.room).onsuccess = e => e.target.result.slice(0, -HISTORY_MAX).forEach(k => store.delete(k));
+  };
+}
+async function forget(room) {
+  const db = await historyDb;
+  if (!db) return;
+  const store = db.transaction('m', 'readwrite').objectStore('m');
+  store.index('room').getAllKeys(room).onsuccess = e => e.target.result.forEach(k => store.delete(k));
+}
+function savedNode(s) {
+  if (!s) return null;
+  if (s.sticker) return stickerNode(s.sticker);
+  if (s.gif) return gifNode(s.gif);
+  if (s.image) return imageNode(s.image, s.type);
+  if (s.file) return fileNode(s.file, s.name);
+  return null;
+}
+let historyRoom = null;
+async function showHistory() {
+  if (friend === historyRoom) return;
+  const room = historyRoom = friend, before = Date.now(), db = await historyDb;
+  if (!db || !room) return;
+  db.transaction('m').objectStore('m').index('room').getAll(room).onsuccess = e => {
+    if (friend !== room) return;
+    const lines = e.target.result.filter(m => m.t < before).map(m => {
+      const line = el('p', 'old' + (m.who === 'Ты' ? ' mine' : ''));
+      line.title = new Date(m.t).toLocaleString();
+      line.append(el('b', '', (m.who === 'Ты' ? myNick || tr('Ты') : m.who) + ': '), savedNode(m.saved) || m.text);
+      return line;
+    });
+    $('log').prepend(...lines);
+    $('log').scrollTop = $('log').scrollHeight;
+  };
+}
+setInterval(showHistory, 300);
+const clearChat = el('button', '', 'Очистить переписку'); clearChat.type = 'button'; clearChat.id = 'clearChat';
+clearChat.onclick = () => { if (confirm(tr('Удалить всю переписку этого сервера на этом компьютере?'))) { forget(friend); $('log').replaceChildren(); } };
+$('view-chat').append(clearChat);
+
+// ----- «кто говорит» поверх игры -----
+const talkersRow = el('div', 'row'), talkersLabel = el('label'), talkersBox = el('input');
+talkersBox.type = 'checkbox'; talkersBox.id = 'talkers'; talkersBox.checked = load('tg-talkers', true);
+talkersBox.onchange = () => save('tg-talkers', talkersBox.checked);
+talkersLabel.append(talkersBox, el('span', '', ' Показывать поверх игры, кто говорит'));
+talkersRow.append(talkersLabel); $('view-set-look').append(talkersRow);
+let talkersSent = '', talkersAt = 0;
+setInterval(() => {
+  const names = talkersBox.checked ? [...peers.values()].filter(p => p.live && p.tile.classList.contains('speaking')).map(p => peerName(p.id)) : [];
+  const key = names.join('\n');
+  if (key === talkersSent && (!key || Date.now() - talkersAt < 700)) return;
+  talkersSent = key; talkersAt = Date.now();
+  window.overlay?.talkers?.(names);
 }, 150);
 
 </script>

@@ -162,6 +162,27 @@ else app.whenReady().then(() => {
     clearTimeout(pointerHide);
     pointerHide = setTimeout(() => { if (!pointer.isDestroyed()) pointer.hide(); }, 1800);
   });
+  // список говорящих поверх игры: окно не берёт ни мышь, ни фокус
+  let talkers = null, talkersHide;
+  ipcMain.on('talkers', (e, names) => {
+    const list = Array.isArray(names) ? names.slice(0, 3).map(n => String(n).slice(0, 20)) : [];
+    clearTimeout(talkersHide);
+    const hide = () => { if (talkers && !talkers.isDestroyed()) talkers.hide(); };
+    if (!list.length || win.isFocused()) return hide();
+    if (!talkers || talkers.isDestroyed()) {
+      talkers = new BrowserWindow({ width: 240, height: 130, show: false, frame: false, transparent: true, resizable: false, focusable: false, skipTaskbar: true, hasShadow: false });
+      talkers.setIgnoreMouseEvents(true);
+      talkers.setAlwaysOnTop(true, 'screen-saver');
+      talkers.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent('<meta charset="utf-8"><style>body{margin:0;overflow:hidden;font:600 14px Segoe UI,sans-serif;color:#fff}div{display:table;margin:0 0 6px;padding:5px 12px;border-radius:20px;background:rgba(20,8,35,.8);border:2px solid #4ade80}</style><body></body>'));
+      talkers.webContents.once('did-finish-load', () => talkers.webContents.executeJavaScript(talkers.fill || ''));
+    }
+    talkers.fill = 'document.body.replaceChildren(...' + JSON.stringify(list) + '.map(n=>{const d=document.createElement("div");d.textContent="🎙️ "+n;return d}))';
+    if (!talkers.webContents.isLoading()) talkers.webContents.executeJavaScript(talkers.fill);
+    const area = screen.getPrimaryDisplay().workArea;
+    talkers.setBounds({ x: area.x + 12, y: area.y + 12, width: 240, height: 130 });
+    talkers.showInactive();
+    talkersHide = setTimeout(hide, 1500);
+  });
   ipcMain.on('shake', () => {
     if (shaking) return;
     if (!win.isVisible()) win.showInactive(); // не отбираем фокус у игры
