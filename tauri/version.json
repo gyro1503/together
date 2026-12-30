@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
-  "notes": "TOGETHER на Tauri",
-  "sha256": "54bb338dc5ccf1ffe6ae17febee96e207cb134ef1c2a95f255ecde15385c8f07"
+  "version": "3.3.0",
+  "notes": "Кнопка «Скучаю» со счётчиком и режим свидания",
+  "sha256": "011378810ecee8cf63435e7adabd4646c48b9d9b5fc4b5b8c2db0d1ecba040c8"
 }

@@ -144,7 +144,7 @@ else app.whenReady().then(() => {
     for (const [action, key] of Object.entries(map || {}).slice(0, 100)) {
       let run;
       if (action === 'pip') run = toggleMini;
-      else if (['mic', 'cam', 'screen', 'end'].includes(action)) run = () => click(action);
+      else if (['mic', 'cam', 'screen', 'end', 'miss'].includes(action)) run = () => click(action);
       else if (/^snd:[a-z0-9]{6,30}$/.test(action)) run = () => win.webContents.executeJavaScript(`window.playBound('${action.slice(4)}')`, true);
       else continue;
       try { if (!globalShortcut.register(String(key), run)) failed.push(String(key)); }

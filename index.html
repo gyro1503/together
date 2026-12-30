@@ -288,6 +288,20 @@
   #micWarn[hidden]{display:none} #micWarn b:empty{display:none}
   body.mini #micWarn{top:auto;bottom:4px;font-size:11px;padding:4px 8px;white-space:normal}
   #clearChat{font-size:12px;opacity:.6;margin-top:6px}
+  #coupleBox{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+  #miss{font-size:20px;padding:12px;background:linear-gradient(90deg,#c2185b,#9d4edd);color:#fff} #missCount{margin:0;text-align:center}
+  .flyheart{position:fixed;bottom:-50px;z-index:30;pointer-events:none;animation:fly 2.6s ease-in forwards}
+  @keyframes fly{to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+  #dateExit{display:none} body.date:not(.mini) #dateExit{display:block;position:fixed;right:12px;top:8px;z-index:12}
+  body.date:not(.mini) #side,body.date:not(.mini) #usPanel,body.date:not(.mini) header,body.date:not(.mini) #view-call>*:not(#stage):not(#incoming){display:none!important}
+  body.date:not(.mini) main{margin:0!important;padding:44px 14px 110px!important}
+  body.date:not(.mini) #dock{left:0!important;right:0!important}
+  body.date:not(.mini):not(.watching) #view-video{max-width:none;margin-right:322px}
+  body.date:not(.mini):not(.watching) #yt{width:100%;height:calc(100vh - 230px);aspect-ratio:auto}
+  body.date:not(.mini):not(.watching) #view-call{display:block!important;position:fixed;right:12px;bottom:106px;width:300px;margin:0;z-index:6}
+  body.date:not(.mini):not(.watching) #view-call #stage .tile video{max-height:none;min-height:0}
+  body.date:not(.mini):not(.watching) #view-call .ctl,body.date:not(.mini):not(.watching) #view-call .tag{display:none}
+  body.date:not(.mini).watching #view-call{max-width:none}
 </style>
 </head>
 <body>
@@ -444,6 +458,7 @@ const WORDS = [
 ['🔇 микрофон выкл','🔇 мікрофон вимк.','🔇 mic off'],['🚫 камера выкл','🚫 камера вимк.','🚫 camera off'],['🖥 ты показываешь экран','🖥 ти показуєш екран','🖥 you are sharing']
 ];
 // куски фраз с именами и числами
+WORDS.push(["💗 Скучаю", "💗 Сумую", "💗 Miss you"],["Скучаю", "Сумую", "Miss you"],["🎬 Свидание", "🎬 Побачення", "🎬 Date"],["✕ Выйти из свидания", "✕ Вийти з побачення", "✕ End the date"],["Сегодня", "Сьогодні", "Today"],["Всего", "Усього", "Total"],["💗 ты, 💜 тебе", "💗 ти, 💜 тобі", "💗 you, 💜 to you"],["Сейчас не дойдёт: вы не в звонке и не на связи как друзья.", "Зараз не дійде: ви не в дзвінку і не на зв’язку як друзі.", "Cannot deliver now: you are not in a call or connected as friends."],["зовёт на свидание 🎬", "кличе на побачення 🎬", "invites you on a date 🎬"],["Пойти", "Піти", "Join"]);
 WORDS.push(["Микрофон не открывается. Проверь, что он подключён.", "Мікрофон не відкривається. Перевір, що він підключений.", "The microphone will not open. Check that it is plugged in."],["Микрофон пропал, подключил заново.", "Мікрофон зник, підключив знову.", "The microphone dropped out, reconnected it."],["Подключил новый микрофон.", "Підключив новий мікрофон.", "Switched to the new microphone."],["Микрофон выключен, тебя не слышно.", "Мікрофон вимкнено, тебе не чути.", "Your mic is off, nobody can hear you."],["Включить", "Увімкнути", "Turn on"],["Твой голос тише порога, и его обрезает.", "Твій голос тихіший за поріг, і його обрізає.", "Your voice is below the threshold and gets cut off."],["Обычное шумоподавление", "Звичайне шумозаглушення", "Normal noise suppression"],["тебя не слышит. Перезапускаю микрофон.", "тебе не чує. Перезапускаю мікрофон.", "cannot hear you. Restarting the microphone."],["Очистить переписку", "Очистити листування", "Clear chat"],["Удалить всю переписку этого сервера на этом компьютере?", "Видалити все листування цього сервера на цьому комп’ютері?", "Delete the whole chat history of this server on this computer?"],[" Показывать поверх игры, кто говорит", " Показувати поверх гри, хто говорить", " Show who is talking over the game"],["Показывать поверх игры, кто говорит", "Показувати поверх гри, хто говорить", "Show who is talking over the game"]);
 WORDS.push(["меньше минуты", "менше хвилини", "under a minute"]);
 WORDS.push(["Отправляю файл… большой идёт чуть дольше.", "Надсилаю файл… великий іде трохи довше.", "Sending the file… big ones take longer."]);
@@ -715,6 +730,8 @@ function onData(p, d) {
   if (d && d.point) return receivePoint(p, d.point);
   if (d && d.v31) { p.can31 = true; return; }
   if (d && d.hear) { p.hearsAt = Date.now(); return; }
+  if (d && d.miss) return window.gotMiss?.(p.id);
+  if (d && d.date) return window.gotDate?.(p.id);
   if (d && d.nudge) return receiveNudge(p);
   if (d && d.file) return receiveFile(p.id, d.file);
   if (d && d.screen === 'off') return screenFrom === p.id ? hideShared() : undefined;
@@ -990,7 +1007,7 @@ const load = (key, def) => { try { return JSON.parse(localStorage.getItem(key)) 
 const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { say('Память программы переполнена: очисти доску.'); } };
 
 // ===== свои клавиши =====
-const ACTIONS = [['mic', 'Микрофон вкл / выкл'], ['cam', 'Камера вкл / выкл'], ['pip', 'Маленькое окно'], ['screen', 'Показать экран'], ['end', 'Выйти из комнаты']];
+const ACTIONS = [['miss', 'Скучаю'], ['mic', 'Микрофон вкл / выкл'], ['cam', 'Камера вкл / выкл'], ['pip', 'Маленькое окно'], ['screen', 'Показать экран'], ['end', 'Выйти из комнаты']];
 // в программе клавиши работают и в игре, в браузере только когда окно активно
 const inApp = !!window.overlay?.keys;
 const DEFAULT_KEYS = inApp
@@ -2048,6 +2065,8 @@ function friendConnection(c) {
     }
     if (d.accepted && wanted.has(code)) { accept(code); receiveProfile(code, d.accepted); return c.send(profileMessage()); }
     if (d.profile && isFriend(code)) return receiveProfile(code, d.profile);
+    if (d.miss && isFriend(code)) return window.gotMiss?.(code);
+    if (d.date && isFriend(code)) return window.gotDate?.(code);
   });
   const gone = () => { if (links.get(code) === c) { links.delete(code); renderFriends(); } };
   c.on('close', gone); c.on('error', gone);
@@ -2672,6 +2691,81 @@ setInterval(() => {
   talkersSent = key; talkersAt = Date.now();
   window.overlay?.talkers?.(names);
 }, 150);
+
+// ===== 3.3: «скучаю» и режим свидания (только в версии для пар) =====
+if ($('together')) (() => {
+  const box = el('div'); box.id = 'coupleBox';
+  const missBtn = el('button', '', '💗 Скучаю'); missBtn.type = 'button'; missBtn.id = 'miss';
+  const count = el('p'); count.id = 'missCount';
+  const dateBtn = el('button', '', '🎬 Свидание'); dateBtn.type = 'button'; dateBtn.id = 'dateBtn';
+  box.append(missBtn, count, dateBtn);
+  $('together').closest('details').querySelector('summary').after(box);
+
+  const today = () => new Date().toDateString();
+  let miss = load('tg-miss', {});
+  const fresh = () => {
+    if (miss.day !== today()) miss = { day: today(), mine: 0, theirs: 0, allMine: miss.allMine || 0, allTheirs: miss.allTheirs || 0 };
+  };
+  const paint = () => {
+    fresh();
+    count.replaceChildren(el('span', '', 'Сегодня'), el('b', '', ` 💗 ${miss.mine} · 💜 ${miss.theirs} `), el('br'), el('span', '', 'Всего'), el('small', '', ` 💗 ${miss.allMine} · 💜 ${miss.allTheirs}`));
+    count.title = tr('💗 ты, 💜 тебе');
+  };
+  const hearts = () => {
+    for (let i = 0; i < 14; i++) {
+      const h = el('span', 'flyheart', '💗');
+      h.style.left = 5 + Math.random() * 90 + 'vw'; h.style.animationDelay = Math.random() * 0.8 + 's'; h.style.fontSize = 18 + Math.random() * 26 + 'px';
+      document.body.append(h); setTimeout(() => h.remove(), 3500);
+    }
+  };
+  // в звонке шлём участникам, вне звонка тому, чей сервер выбран, по дружескому каналу
+  const reach = msg => {
+    const inCall = [...peers.values()].filter(p => p.chat && p.chat.open);
+    if (inCall.length) { inCall.forEach(p => p.chat.send(msg)); return true; }
+    const link = links.get(friend);
+    if (link && link.open && isFriend(friend)) { link.send(msg); return true; }
+    return false;
+  };
+  let sentAt = 0;
+  missBtn.onclick = () => {
+    if (Date.now() - sentAt < 1500) return;
+    if (!reach({ miss: 1 })) return say('Сейчас не дойдёт: вы не в звонке и не на связи как друзья.');
+    sentAt = Date.now(); fresh(); miss.mine++; miss.allMine++; save('tg-miss', miss); paint(); hearts();
+  };
+  let gotAt = 0;
+  window.gotMiss = code => {
+    if (Date.now() - gotAt < 1000) return;
+    gotAt = Date.now(); fresh(); miss.theirs++; miss.allTheirs++; save('tg-miss', miss); paint(); hearts(); beep();
+    notify('join', '💗 ' + peerName(code) + ' скучает');
+    say('💗 ' + peerName(code) + ' скучает');
+  };
+
+  // свидание: видео или демка крупно, камеры в углу, остальное спрятано
+  const leave = el('button', '', '✕ Выйти из свидания'); leave.type = 'button'; leave.id = 'dateExit';
+  document.body.append(leave);
+  let shown = '';
+  const arrange = () => {
+    if (!document.body.classList.contains('date')) return;
+    const want = document.body.classList.contains('watching') ? 'call' : 'video';
+    if (want !== shown || currentView !== want) showView(shown = want);
+  };
+  const enter = invite => {
+    if (document.body.classList.contains('date')) return;
+    document.body.classList.add('date'); shown = ''; arrange();
+    if (invite) reach({ date: 1 });
+  };
+  const exit = () => { if (!document.body.classList.contains('date')) return; document.body.classList.remove('date'); showView('call'); };
+  dateBtn.onclick = () => enter(true);
+  leave.onclick = exit;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement) exit(); });
+  setInterval(arrange, 500);
+  window.gotDate = code => {
+    if (document.body.classList.contains('date')) return;
+    warn('date', peerName(code) + ' ', 'зовёт на свидание 🎬', 'Пойти', () => enter(false));
+    warnUntil = Date.now() + 15000; beep(); notify('join', peerName(code) + ' зовёт на свидание 🎬');
+  };
+  paint(); setInterval(paint, 60000);
+})();
 
 </script>
 </body>

@@ -1,11 +1,11 @@
 {
-  "version": "3.1.1",
-  "notes": "Подготовка к новой версии: код, друзья и настройки перенесутся сами",
+  "version": "3.3.0",
+  "notes": "Кнопка «Скучаю» со счётчиком и режим свидания",
   "files": {
-    "index.html": "444d9a98052fe25e86d7ff642e03f8667dd8817a83d3af319574d9a76973b68d",
-    "main.js": "34f48daad2655ab3b9dfc1eb589e7e8ef4ac9d95aa6a30f9ff714bcd2f89f03f",
+    "index.html": "0e45aed60400d6ddb2aef4051288d9b58bcee028775944f47aca74432de92d3f",
+    "main.js": "e39595e23e704306a76f9334a33fe374a6f9a09169524f05b5a768b9c10f0857",
     "preload.js": "1deb227cc4bfe288e762a6c362911fa0da31e973af000205e9008c269e261bb8",
-    "package.json": "327bd76b811812dcb98163e817c7073e55e056a0dd691da0ba33a218699ee9d5",
+    "package.json": "55267159cc70d86218c852e76c61bbb876313dfe090a2ba26750d7eab9a8f8b1",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }
