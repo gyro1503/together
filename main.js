@@ -131,6 +131,10 @@ else app.whenReady().then(() => {
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.loadFile('index.html');
   ipcMain.on('overlay', toggleMini);
+  // копия кода, друзей и настроек на этом же компьютере: новая версия на Tauri заберёт их при первом запуске
+  ipcMain.on('transfer', (e, data) => {
+    if (typeof data === 'string' && data.length < 8e6) fs.writeFile(path.join(app.getPath('appData'), 'TOGETHER-transfer.json'), data, () => {});
+  });
   ipcMain.handle('version', () => VERSION);
   ipcMain.handle('update', update);
   // клавиши назначаются в настройках, окно присылает список целиком

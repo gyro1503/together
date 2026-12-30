@@ -1730,6 +1730,8 @@ $('check').onclick = async () => {
 };
 
 renderUs(); redraw(); setInterval(tick, 1000);
+const sendTransfer = () => window.overlay?.transfer?.(JSON.stringify(localStorage));
+setTimeout(sendTransfer, 3000); setInterval(sendTransfer, 60000);
 // ===== раскладка: серверы слева, разделы, основная область =====
 const VIEWS = [['call', '🔊', 'Звонок'], ['friends', '👥', 'Друзья'], ['chat', '💬', 'Чат'],
   ['video', '📺', 'YouTube', 'together'], ['wheel', '🎡', 'Колесо', 'together'],

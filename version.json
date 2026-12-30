@@ -1,11 +1,11 @@
 {
-  "version": "3.1.0",
-  "notes": "Микрофон чинит себя сам и предупреждает, если тебя не слышно; переписка сохраняется; видно поверх игры, кто говорит",
+  "version": "3.1.1",
+  "notes": "Подготовка к новой версии: код, друзья и настройки перенесутся сами",
   "files": {
-    "index.html": "3647e5846f7d147c8ce640bc06816d5898065d4aa63bf458e5f5babc58a35832",
-    "main.js": "be0991bd7f63c3e254662b4587a5d73a00e83df3c148e0656c47631d121ca3f9",
-    "preload.js": "d042e7681be907dec84aad6ab89975471ca06edc2bb4be82c3f4f5e4851e7279",
-    "package.json": "a30ec39fe7538c90ab70b104e33ccb9f9f1eace515f869a66ad20eb4a82fc68d",
+    "index.html": "444d9a98052fe25e86d7ff642e03f8667dd8817a83d3af319574d9a76973b68d",
+    "main.js": "34f48daad2655ab3b9dfc1eb589e7e8ef4ac9d95aa6a30f9ff714bcd2f89f03f",
+    "preload.js": "1deb227cc4bfe288e762a6c362911fa0da31e973af000205e9008c269e261bb8",
+    "package.json": "327bd76b811812dcb98163e817c7073e55e056a0dd691da0ba33a218699ee9d5",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }
