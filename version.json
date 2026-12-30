@@ -1,11 +1,11 @@
 {
-  "version": "3.3.0",
-  "notes": "Кнопка «Скучаю» со счётчиком и режим свидания",
+  "version": "3.4.0",
+  "notes": "Новое тёмное оформление и выбор цвета",
   "files": {
-    "index.html": "0e45aed60400d6ddb2aef4051288d9b58bcee028775944f47aca74432de92d3f",
+    "index.html": "c96d3057836a039128276dc8f8e678d69446bf5d1a0f7fe0496bf6d2a4ad17a7",
     "main.js": "e39595e23e704306a76f9334a33fe374a6f9a09169524f05b5a768b9c10f0857",
     "preload.js": "1deb227cc4bfe288e762a6c362911fa0da31e973af000205e9008c269e261bb8",
-    "package.json": "55267159cc70d86218c852e76c61bbb876313dfe090a2ba26750d7eab9a8f8b1",
+    "package.json": "d929559e5a5325bc38bdceb6c18202ca376bd26ca2e625bb876b73c48d19148d",
     "sounds.js": "129c3e0d0fe51d81cfe874a55049c66fd062426326e0852f545a8167652884de"
   }
 }
